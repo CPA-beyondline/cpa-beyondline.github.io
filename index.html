@@ -3,58 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>비욘드라인 · Beyond the bottom line.</title>
-<meta name="description" content="순이익 너머를 읽는 회계사의 기업 분석. DART 공시와 주석으로 기업을 읽어요.">
+<title>비욘드라인 · 현직 회계사가 말아주는 기업 분석</title>
+<meta name="description" content="공시 한 장, 주석 한 줄까지. 공인회계사가 DART 공시와 재무제표 주석으로 기업을 읽어 드려요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.home{max-width:1080px;margin:0 auto 48px;padding:0 max(4vw,16px)}
-.intro{background:var(--main);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px)}
-.intro h1{font-size:clamp(30px,4.6vw,48px);line-height:1.2;margin:0 0 10px}
-.intro h1 em{font-style:normal;color:var(--acc)}
-.intro p{margin:0;max-width:40em;opacity:.95}
-.home .motto{margin:20px 0 36px;background:#fff;box-shadow:0 0 0 1px var(--line)}
-.home h2{font-size:26px;margin:0 0 14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{display:block;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);overflow:hidden;text-decoration:none;color:var(--tx);transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--sub),0 10px 26px rgba(40,40,58,.1)}
-.card .top{background:var(--main);color:#fff;padding:20px}
-.card .top .pill{font-size:12.5px}
-.card .top b{display:block;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:23px;line-height:1.3;margin-top:10px}
-.card .top b em{font-style:normal;color:var(--acc)}
-.card .bot{padding:16px 20px 18px;font-size:15px;color:var(--mute)}
-.card .bot span{display:block;font-size:13px;margin-top:8px}
+/* home: "현직 회계사가 말아주는 기업 분석" — a working desk: headline + an annotated audit sheet */
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(32px,5vw,64px)}
+@media(max-width:900px){.hero2{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;box-shadow:0 0 0 1px var(--line);font-size:14px;font-weight:600}
+.badge i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:12px}
+.hero2 h1{font-size:clamp(40px,6.2vw,76px);line-height:1.12;margin:18px 0 18px;letter-spacing:-.035em}
+.hero2 h1 .hl{position:relative;white-space:nowrap;z-index:0}
+.hero2 h1 .hl:after{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:.38em;background:var(--acc);opacity:.55;border-radius:6px;z-index:-1;transform:rotate(-1.2deg)}
+.hero2 h1 em{font-style:normal;color:var(--main)}
+.hero2 .sub{font-size:clamp(17px,1.9vw,20px);color:var(--tx);max-width:30em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:13px 20px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.pri{background:var(--main);color:#fff}
+.btn.sec{background:#fff;color:var(--tx);box-shadow:0 0 0 1px var(--line)}
+.cred{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:14px;color:var(--mute)}
+.cred b{color:var(--tx)}
+
+/* the annotated sheet */
+.desk{position:relative;padding:14px 10px 96px}
+.sheet{background:#fff;border-radius:18px;box-shadow:0 1px 0 var(--line),0 18px 40px rgba(40,40,58,.12);padding:20px 22px 22px;transform:rotate(-1.6deg)}
+.sheet .hd{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);border-bottom:1.5px solid var(--tx);padding-bottom:8px;margin-bottom:6px}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.sheet td{padding:8px 2px;border-bottom:1px solid var(--line)}
+.sheet td:last-child{text-align:right}
+.sheet tr.op td{font-weight:700}
+.sheet tr.ni td{font-weight:700;border-bottom:0}
+.sheet .circ{position:relative;display:inline-block}
+.sheet .circ:after{content:"";position:absolute;inset:-6px -10px;border:2.5px solid #D2403A;border-radius:50%;transform:rotate(-4deg)}
+.sheet .gap td{color:#D2403A;font-weight:700}
+.sticky{position:absolute;right:-4px;bottom:0;width:min(58%,250px);background:var(--acc);color:var(--tx);border-radius:6px 6px 6px 22px;padding:14px 16px 16px;transform:rotate(3deg);box-shadow:0 10px 24px rgba(181,122,14,.28);font-size:14.5px;line-height:1.55}
+.sticky b{display:block;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:19px;margin-bottom:2px}
+.stamp{position:absolute;left:-2px;top:-8px;border:3px solid var(--main);color:var(--main);border-radius:10px;padding:2px 10px;font-weight:800;font-size:14px;letter-spacing:.08em;transform:rotate(-10deg);background:rgba(255,255,255,.85)}
+@media(max-width:520px){.sticky{position:relative;right:auto;bottom:auto;width:auto;margin:-8px 10px 0 30px}}
+
+/* method */
+.band{background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line);padding:clamp(24px,4vw,48px)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-h h2{font-size:clamp(26px,3.2vw,36px);margin:4px 0 0;line-height:1.25}
+.sec-h p{margin:0;color:var(--mute);max-width:28em}
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.method{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.method{grid-template-columns:minmax(0,1fr)}}
+.m{background:var(--bg);border-radius:18px;padding:18px}
+.m svg{width:44px;height:44px;display:block;margin-bottom:12px}
+.m b{display:block;font-size:18px;margin-bottom:4px}
+.m p{margin:0;font-size:15px;color:var(--mute);line-height:1.6}
+
+/* featured post */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;text-decoration:none;color:var(--tx);background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .15s,box-shadow .15s}
+.feat:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--sub),0 14px 30px rgba(40,40,58,.1)}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat .l{background:var(--main);color:#fff;padding:clamp(24px,3.6vw,40px);display:flex;flex-direction:column;gap:14px}
+.feat .l h3{font-size:clamp(26px,3vw,34px);line-height:1.28;margin:0}
+.feat .l h3 em{font-style:normal;color:var(--acc)}
+.feat .l p{margin:0;opacity:.92}
+.feat .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+.feat .kpis div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.feat .kpis b{display:block;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:22px}
+.feat .r{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.feat .r svg{width:100%;height:auto}
+.feat .r small{color:var(--mute);font-size:13px}
+.more{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--acc)}
+
+/* series */
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.series{grid-template-columns:minmax(0,1fr)}}
+.s{border-radius:20px;padding:20px;background:#fff;box-shadow:0 0 0 1px var(--line);position:relative}
+.s .k{font-size:13px;font-weight:700;color:var(--acc2)}
+.s b{display:block;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:24px;margin:4px 0}
+.s p{margin:0;font-size:15px;color:var(--mute)}
+.s .soon{position:absolute;top:18px;right:18px;font-size:12px;font-weight:700;background:var(--soft);color:var(--acc2);border-radius:999px;padding:2px 10px}
+
+/* author */
+.author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--main);color:#fff;border-radius:28px;padding:clamp(22px,4vw,40px)}
+@media(max-width:600px){.author{grid-template-columns:minmax(0,1fr)}}
+.author .av{width:96px;height:96px;border-radius:24px;background:#fff;display:grid;place-items:center}
+.author h2{font-size:clamp(24px,2.8vw,30px);margin:0 0 6px}
+.author p{margin:0 0 10px;opacity:.93}
+.author ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.author li{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:14px}
+.gapY{height:clamp(36px,5vw,64px)}
+.home-motto{margin:0}
+.home-motto.motto{background:#fff;box-shadow:0 0 0 1px var(--line)}
 </style>
 </head>
 <body>
-<header class="sitebar">
+<header class="sitebar" style="max-width:1180px">
  <a class="brand" href="./">
   <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3E4DA8"/><path d="M7 21h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="21" r="3.2" fill="#F2B33D"/><path d="M7 13h20" stroke="#C5CBEA" stroke-width="3" stroke-linecap="round"/></svg>
   <span><b>비욘드라인</b><small>Beyond the bottom line.</small></span>
  </a>
- <nav><a href="./">기업 해부</a><a href="./">실적 리뷰</a><a href="./">산업 지도</a><a href="./">소개</a></nav>
+ <nav><a href="#posts">기업 해부</a><a href="#series">실적 리뷰</a><a href="#series">산업 지도</a><a href="#about">소개</a></nav>
 </header>
-<main class="home">
- <section class="intro">
-  <h1>순이익 <em>너머</em>를 읽는<br>회계사의 기업 분석</h1>
-  <p>DART 공시와 재무제표 주석을 공인회계사의 눈으로 읽어요. 지분 구조, 돈 버는 방식, 재무제표 3종, 밸류에이션까지 한 글에 담아요.</p>
+
+<main>
+ <section class="wrap hero2">
+  <div>
+   <span class="badge"><i>CPA</i>Big 4 감사 · 딜 출신 공인회계사</span>
+   <h1><span class="hl">현직 회계사</span>가<br>말아주는<br><em>기업 분석</em></h1>
+   <p class="sub">공시 한 장, 주석 한 줄까지. 감사와 딜 현장에서 숫자를 뜯어보던 방식 그대로, 회사가 진짜 어떻게 돈을 버는지 쉽게 풀어 드려요.</p>
+   <div class="cta"><a class="btn pri" href="posts/sk-hynix-3q26/">첫 글 읽기 · SK하이닉스 →</a><a class="btn sec" href="#how">어떻게 읽나요?</a></div>
+   <div class="cred"><span><b>DART</b> 공시 원문</span><span><b>주석</b>까지 정독</span><span><b>재무제표 3종</b> 시각화</span><span>투자 권유 <b>없음</b></span></div>
+  </div>
+
+  <div class="desk" aria-hidden="true">
+   <span class="stamp">검토 완료</span>
+   <div class="sheet">
+    <div class="hd"><span>SK하이닉스 · 3Q26 손익 (연결)</span><span>단위 조원</span></div>
+    <table>
+     <tr><td>매출</td><td>104.6</td></tr>
+     <tr><td>매출원가 · 판관비</td><td>(21.3)</td></tr>
+     <tr class="op"><td>영업이익</td><td><span class="circ">83.3</span></td></tr>
+     <tr class="gap"><td>영업외 손실 ← 어디서?</td><td>(32.6)</td></tr>
+     <tr><td>법인세</td><td>(10.9)</td></tr>
+     <tr class="ni"><td>순이익</td><td>39.8</td></tr>
+    </table>
+   </div>
+   <div class="sticky"><b>주석 24에 답이 있어요</b>키옥시아 평가손실 22.9조, 외환손실 11.6조. 현금이 나간 손실은 아니에요.</div>
+  </div>
  </section>
- <figure class="motto">
-  <blockquote lang="en">Every story has to have numbers attached to it, and every number has to have a story behind it.</blockquote>
-  <figcaption>Aswath Damodaran · NYU Stern 교수, "밸류에이션의 대가"<span>모든 이야기에는 숫자가, 모든 숫자에는 이야기가 있어야 해요. 비욘드라인이 기업을 읽는 방식이에요.</span></figcaption>
- </figure>
- <h2>최근 글</h2>
- <div class="cards">
-  <a class="card" href="posts/sk-hynix-3q26/">
-   <div class="top"><span class="pill">기업 해부 · 반도체 · 3Q26</span><b>SK하이닉스, 영업이익률 <em>80%</em>인데 순이익은 왜 절반일까</b></div>
-   <div class="bot">사라진 43조원은 주석에 있었어요. 지분 구조부터 재무제표 3종, 밸류에이션, 주요 이슈까지.<span>2026.12.05 · 재무 기준 2026.9.30</span></div>
+
+ <section class="wrap">
+  <figure class="motto home-motto">
+   <blockquote lang="en">Every story has to have numbers attached to it, and every number has to have a story behind it.</blockquote>
+   <figcaption>Aswath Damodaran · NYU Stern 교수, "밸류에이션의 대가"<span>모든 이야기에는 숫자가, 모든 숫자에는 이야기가 있어야 해요. 비욘드라인이 기업을 읽는 방식이에요.</span></figcaption>
+  </figure>
+ </section>
+ <div class="gapY"></div>
+
+ <section class="wrap" id="how">
+  <div class="band">
+   <div class="sec-h"><div><span class="kicker">비욘드라인의 분석 공식</span><h2>모든 글에 이 네 가지가 들어가요</h2></div><p>증권사 리포트 요약이 아니라, 회사가 직접 낸 공시와 주석에서 출발해요.</p></div>
+   <div class="method">
+    <div class="m"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#3E4DA8"/><circle cx="22" cy="12" r="5" fill="#fff"/><circle cx="12" cy="32" r="5" fill="#C5CBEA"/><circle cx="32" cy="32" r="5" fill="#F2B33D"/><path d="M22 17v6M22 23l-10 4M22 23l10 4" stroke="#fff" stroke-width="2"/></svg><b>지분 구조</b><p>누가 이 회사를 지배하고, 아래에 어떤 자회사가 있는지 지분도로 그려요.</p></div>
+    <div class="m"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#3E4DA8"/><rect x="9" y="24" width="6" height="11" rx="2" fill="#C5CBEA"/><rect x="19" y="17" width="6" height="18" rx="2" fill="#fff"/><rect x="29" y="10" width="6" height="25" rx="2" fill="#F2B33D"/></svg><b>돈 버는 방식</b><p>사업부별 매출 비중과 이익률. 무엇이 이 회사를 먹여 살리는지 숫자로 보여 드려요.</p></div>
+    <div class="m"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#3E4DA8"/><path d="M9 14c10 0 10 10 26 10" stroke="#C5CBEA" stroke-width="7" fill="none"/><path d="M9 14c10 0 12-4 26-4" stroke="#fff" stroke-width="4" fill="none"/><path d="M9 14c12 0 10 18 26 18" stroke="#F2B33D" stroke-width="3" fill="none"/></svg><b>재무제표 3종 시각화</b><p>손익은 흐름도, 재무상태는 트리맵, 현금은 폭포 차트로 한눈에.</p></div>
+    <div class="m"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#F2B33D"/><rect x="10" y="9" width="24" height="27" rx="3" fill="#fff"/><path d="M14 16h16M14 21h16M14 26h9" stroke="#C5CBEA" stroke-width="2.5" stroke-linecap="round"/><circle cx="29" cy="29" r="6" fill="none" stroke="#3E4DA8" stroke-width="3"/><path d="M33 33l4 4" stroke="#3E4DA8" stroke-width="3" stroke-linecap="round"/></svg><b>주석에서 찾은 것</b><p>본문엔 안 보이는 숫자. 회계사가 주석에서 건져 올린 진짜 포인트예요.</p></div>
+   </div>
+  </div>
+ </section>
+ <div class="gapY"></div>
+
+ <section class="wrap" id="posts">
+  <div class="sec-h"><div><span class="kicker">최신 기업 해부</span><h2>이번 글</h2></div></div>
+  <a class="feat" href="posts/sk-hynix-3q26/">
+   <div class="l">
+    <span class="pill" style="align-self:flex-start">기업 해부 · 반도체 · 3Q26</span>
+    <h3>SK하이닉스, 영업이익률 <em>80%</em>인데 순이익은 왜 절반일까</h3>
+    <p>104조원을 팔아 83조원을 남겼는데, 순이익은 40조원. 사라진 43조원을 주석에서 찾았어요.</p>
+    <div class="kpis"><div><b>104.6조</b>3분기 매출</div><div><b>79.7%</b>영업이익률</div><div><b>98.7조</b>순현금</div></div>
+   </div>
+   <div class="r">
+    <svg viewBox="0 0 420 220" role="img" aria-label="매출 104.6조에서 순이익 39.8조까지의 흐름 미리보기">
+     <rect x="20" y="20" width="10" height="180" rx="2" fill="#3E4DA8"/>
+     <path d="M30 20C90 20 90 20 150 20L150 163C90 163 90 163 30 163Z" fill="#3E4DA8" fill-opacity=".25"/>
+     <path d="M30 163C90 163 90 182 150 182L150 200C90 200 90 200 30 200Z" fill="#F2B33D" fill-opacity=".5"/>
+     <rect x="150" y="20" width="10" height="143" rx="2" fill="#3E4DA8"/><rect x="150" y="182" width="10" height="36" rx="2" fill="#F2B33D"/>
+     <path d="M160 20C220 20 220 20 280 20L280 107C220 107 220 107 160 107Z" fill="#3E4DA8" fill-opacity=".25"/>
+     <path d="M160 107C220 107 220 128 280 128L280 184C220 184 220 163 160 163Z" fill="#B57A0E" fill-opacity=".35"/>
+     <rect x="280" y="20" width="10" height="87" rx="2" fill="#3E4DA8"/><rect x="280" y="128" width="10" height="56" rx="2" fill="#B57A0E"/>
+     <path d="M290 20C340 20 340 20 380 20L380 88C340 88 340 88 290 88Z" fill="#3E4DA8" fill-opacity=".25"/>
+     <path d="M290 88C340 88 340 104 380 104L380 123C340 123 340 107 290 107Z" fill="#B57A0E" fill-opacity=".35"/>
+     <rect x="380" y="20" width="10" height="68" rx="2" fill="#3E4DA8"/><rect x="380" y="104" width="10" height="19" rx="2" fill="#B57A0E"/>
+     <text x="36" y="14" font-size="12" font-weight="700" fill="#28283A">매출 104.6</text>
+     <text x="166" y="14" font-size="12" font-weight="700" fill="#28283A">영업이익 83.3</text>
+     <text x="296" y="150" font-size="12" fill="#B57A0E">영업외 −32.6</text>
+     <text x="330" y="14" font-size="12" font-weight="700" fill="#28283A">순이익 39.8</text>
+    </svg>
+    <small>손익 흐름도 미리보기 · 단위 조원 · DART 3분기보고서</small>
+    <span class="more">글 읽기 →</span>
+   </div>
   </a>
- </div>
+ </section>
+ <div class="gapY"></div>
+
+ <section class="wrap" id="series">
+  <div class="sec-h"><div><span class="kicker">시리즈</span><h2>이렇게 읽어 드려요</h2></div></div>
+  <div class="series">
+   <div class="s"><span class="k">기업 해부</span><b>한 회사를 끝까지</b><p>지분부터 주석까지, 한 기업을 처음부터 끝까지 읽어요. 첫 글: SK하이닉스.</p></div>
+   <div class="s"><span class="soon">준비 중</span><span class="k">실적 리뷰</span><b>분기마다 숫자 체크</b><p>실적이 나오면 지난 글에서 짚은 숫자가 어떻게 바뀌었는지 확인해요.</p></div>
+   <div class="s"><span class="soon">준비 중</span><span class="k">산업 지도</span><b>판을 먼저 보기</b><p>산업 구조와 경쟁사 지도. 한국과 미국 기업을 함께 다뤄요.</p></div>
+  </div>
+ </section>
+ <div class="gapY"></div>
+
+ <section class="wrap" id="about">
+  <div class="author">
+   <div class="av"><svg viewBox="0 0 34 34" width="64" height="64" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3E4DA8"/><path d="M7 21h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="21" r="3.2" fill="#F2B33D"/><path d="M7 13h20" stroke="#C5CBEA" stroke-width="3" stroke-linecap="round"/></svg></div>
+   <div>
+    <h2>글쓴이 · 비욘드라인</h2>
+    <p>Big 4 회계법인에서 감사와 딜(재무실사·가치평가)을 해 온 공인회계사예요. 감사인은 숫자가 맞는지를, 딜 담당자는 그 숫자가 얼마짜리인지를 봐요. 비욘드라인은 그 두 눈으로 기업을 읽어요.</p>
+    <ul><li>공인회계사 (KICPA)</li><li>회계감사</li><li>재무실사 · 가치평가</li><li>DART 공시 · 주석 분석</li></ul>
+   </div>
+  </div>
+ </section>
+ <div class="gapY"></div>
 </main>
-<footer class="foot">
+
+<footer class="foot" style="max-width:1180px">
  <p class="fq">“Every story has to have numbers attached to it, and every number has to have a story behind it.” <span>— Aswath Damodaran</span></p>
- <p>© 2026 비욘드라인 · Beyond the bottom line. 이 블로그의 글은 투자 권유가 아니에요.</p>
+ <p>© 2026 비욘드라인 · Beyond the bottom line. 이 블로그의 글은 기업 이해를 돕기 위한 분석이며 투자 권유가 아니에요.</p>
 </footer>
 </body>
 </html>
