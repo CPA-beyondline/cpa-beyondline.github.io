@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK하이닉스 3Q26 해부: 영업이익률 80%인데 순이익은 왜 절반일까 | 비욘드라인</title>
+<meta name="description" content="DART 3분기보고서와 주석으로 읽은 SK하이닉스: 지분 구조, 돈 버는 방식, 재무제표 3종 시각화, 밸류에이션, 주요 이슈.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="sitebar">
+ <a class="brand" href="../../">
+  <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3E4DA8"/><path d="M7 21h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="21" r="3.2" fill="#F2B33D"/><path d="M7 13h20" stroke="#C5CBEA" stroke-width="3" stroke-linecap="round"/></svg>
+  <span><b>비욘드라인</b><small>Beyond the bottom line.</small></span>
+ </a>
+ <nav><a href="#">기업 해부</a><a href="#">실적 리뷰</a><a href="#">산업 지도</a><a href="#">소개</a></nav>
+</header>
+
+<article class="article">
+ <div class="hero">
+  <span class="pill">기업 해부 · 반도체 · 3Q26</span>
+  <h1>SK하이닉스, 영업이익률 <span style="white-space:nowrap"><em>80%</em>인데</span><br>순이익은 왜 절반일까</h1>
+  <p class="lead">2026년 3분기 SK하이닉스는 104조원을 팔아 83조원을 남겼어요. 그런데 손익계산서 맨 아래 순이익은 40조원이에요. 사라진 43조원은 주석에 있었어요. DART 분기보고서와 주석으로 이 회사를 처음부터 끝까지 읽어 볼게요.</p>
+  <div class="byline"><span>글 비욘드라인 · 공인회계사</span><span>2026.12.05 작성</span><span>재무 기준 2026.9.30 (연결)</span><span>주가 기준 2026.12.04 종가</span></div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><span>3분기 매출</span><b class="num">104.6조</b><small>1년 전보다 <span class="up">+328%</span> · 분기 첫 100조</small></div>
+  <div class="stat"><span>3분기 영업이익률</span><b class="num">79.7%</b><small>100원 팔아 80원이 영업이익</small></div>
+  <div class="stat"><span>순현금 (9월 말)</span><b class="num">98.7조</b><small>현금성 자산 114.5조 − 차입금 15.8조</small></div>
+ </div>
+
+ <div class="body">
+  <figure class="motto">
+   <blockquote lang="en">Every story has to have numbers attached to it, and every number has to have a story behind it.</blockquote>
+   <figcaption>Aswath Damodaran · NYU Stern 교수, "밸류에이션의 대가"<span>모든 이야기에는 숫자가, 모든 숫자에는 이야기가 있어야 해요. 비욘드라인이 기업을 읽는 방식이에요.</span></figcaption>
+  </figure>
+
+  <section>
+   <span class="kicker">한눈에 보기</span>
+   <h2>이 회사는 이렇게 돈을 벌어요</h2>
+   <div class="steps">
+    <div class="step"><i>1</i><b>D램이 매출의 75%</b><p>AI 서버용 HBM과 서버 DDR5가 중심이에요. 3분기 D램 매출 78.2조원, 1년 전의 4.1배예요.</p></div>
+    <div class="step"><i>2</i><b>낸드가 나머지 25%</b><p>데이터센터용 SSD(eSSD)가 커졌어요. 미국 자회사 솔리다임(지분 97.24%)이 이 사업의 한 축이에요.</p></div>
+    <div class="step"><i>3</i><b>소수의 큰 손님에게 팔아요</b><p>이천·청주·중국 공장에서 만들어 GPU 회사와 클라우드 기업에 팔아요. 1·2위 고객이 9개월 매출의 25%를 차지해요.</p></div>
+   </div>
+   <nav class="toc"><b>목차</b><a href="#own">1. 지분 구조</a><a href="#biz">2. 돈 버는 방식</a><a href="#is">3. 손익계산서</a><a href="#bs">4. 재무상태표</a><a href="#cf">5. 현금흐름표</a><a href="#val">6. 밸류에이션</a><a href="#comp">7. 산업과 경쟁사</a><a href="#issue">8. 주요 이슈</a><a href="#src">출처</a></nav>
+  </section>
+
+  <!-- 1. OWNERSHIP -->
+  <section id="own">
+   <span class="kicker">1. 지분 구조</span>
+   <h2>최태원 회장 → SK㈜ → SK스퀘어 → SK하이닉스</h2>
+   <p>SK하이닉스의 최대주주는 SK스퀘어(20.00%)예요. SK스퀘어의 최대주주는 지주회사 SK㈜(32.18%), SK㈜의 최대주주는 최태원 회장(17.90%)이에요. 그룹이 20%만으로 경영권을 쥐고 있고, 나머지 약 80%는 국민연금, 외국인, 개인 투자자가 나눠 갖고 있어요.</p>
+   <div class="fig">
+    <p class="t">SK하이닉스 지분도</p>
+    <p class="s">2026.9.30 기준 (5% 이상 주주는 반기보고서 기준), 지분율은 보통주 기준</p>
+    <div class="own">
+     <div class="chain">
+      <div class="ent"><b>최태원 회장</b><small>SK㈜ 최대주주</small></div>
+      <div class="arrow">17.90%</div>
+      <div class="ent"><b>SK㈜</b><small>SK그룹 지주회사</small></div>
+      <div class="arrow">32.18%</div>
+      <div class="ent"><b>SK스퀘어</b><small>투자형 중간지주회사</small></div>
+      <div class="arrow">20.00%</div>
+      <div class="ent core"><b>SK하이닉스</b><small>메모리반도체 · 유가증권시장, 뉴욕(ADR) 상장</small></div>
+      <div class="arrow">주요 종속·투자회사</div>
+      <div class="subs">
+       <div class="ent"><b>솔리다임 97.24%</b><small>SK hynix NAND Product Solutions(미국). 옛 인텔 낸드 사업, eSSD</small></div>
+       <div class="ent"><b>SK키파운드리 100%</b><small>8인치 파운드리</small></div>
+       <div class="ent"><b>SK하이닉스시스템아이씨 100%</b><small>시스템반도체 연구개발·서비스</small></div>
+       <div class="ent"><b>중국 생산법인</b><small>다롄(100%, 낸드) 등 · 우시·충칭 공장</small></div>
+       <div class="ent inv"><b>키옥시아 (간접)</b><small>BCPE Pangea 펀드 경유. 장기투자자산, 공정가치 평가</small></div>
+       <div class="ent inv"><b>펭귄솔루션스</b><small>미국 메모리 모듈·AI 인프라 기업, 전환우선주 투자</small></div>
+      </div>
+     </div>
+     <div>
+      <p class="t" style="font-size:16px">누가 SK하이닉스를 갖고 있나</p>
+      <div class="stack" role="img" aria-label="주주 구성: SK스퀘어 20.00%, 국민연금 8.06%, 블랙록 5.11%, 자기주식 2.65%, 기타 64.18%">
+       <span style="width:20%;background:#3E4DA8"></span><span style="width:8.06%;background:#8D97D6"></span><span style="width:5.11%;background:#C5CBEA"></span><span style="width:2.65%;background:#F2B33D"></span><span style="width:64.18%;background:#EFE5CC"></span>
+      </div>
+      <ul class="holders">
+       <li><span><i style="background:#3E4DA8"></i>SK스퀘어 (최대주주)</span><b>20.00%</b></li>
+       <li><span><i style="background:#8D97D6"></i>국민연금공단 <small class="mute">(2025.12.31)</small></span><b>8.06%</b></li>
+       <li><span><i style="background:#C5CBEA"></i>블랙록 <small class="mute">(2026.2.10)</small></span><b>5.11%</b></li>
+       <li><span><i style="background:#F2B33D"></i>자기주식 <small class="mute">(11/5 소각)</small></span><b>2.65%</b></li>
+       <li><span><i style="background:#EFE5CC"></i>기타 (외국인·기관·개인·ADR)</span><b>64.18%</b></li>
+      </ul>
+      <div class="note"><div class="h">주석에서 찾은 것 · 주석 32 (보고기간 후 사건)</div>
+       <p>11월 5일 자기주식 2,369만주를 소각했어요. 9월 말 보유분(1,938만주)보다 많은데, 10월에 더 사서 함께 없앤 거예요. 소각 후 발행주식은 약 7억 680만주, SK스퀘어 지분율은 약 20.7%로 저절로 올라가요.</p>
+      </div>
+      <p class="small mute">7월 뉴욕 ADR 상장 때 신주 1,779만주를 새로 발행해서, SK스퀘어 지분율이 연초 20.07%에서 20.00%로 살짝 낮아졌어요.</p>
+     </div>
+    </div>
+   </div>
+   <p>투자자 입장에서 볼 점은 두 가지예요. 첫째, SK스퀘어는 자산 대부분이 하이닉스 지분이라 사실상 "하이닉스 지주회사"예요. 그래서 하이닉스 주주환원이 SK스퀘어와 SK㈜의 현금흐름으로 이어지고, 그룹 차원에서도 배당을 늘릴 이유가 있어요. 둘째, 그룹 지분이 20%뿐이라 국민연금과 외국인 투자자의 목소리가 큰 회사예요.</p>
+  </section>
+
+  <!-- 2. BUSINESS -->
+  <section id="biz">
+   <span class="kicker">2. 돈 버는 방식</span>
+   <h2>D램 75%, 낸드 25%. 그리고 "사업부별 영업이익률"은 공시되지 않아요</h2>
+   <p>SK하이닉스는 연결재무제표에서 영업부문을 <b>"반도체" 하나</b>로만 보고해요(K-IFRS 1108호). 경영진이 회사를 하나로 보고 의사결정하기 때문이에요. 그래서 삼성전자(DS·DX 등)처럼 부문별 영업이익이 나오지 않고, 주석에는 <b>제품별 매출</b>만 나와요. 이 글에서는 공시되지 않은 D램·낸드별 이익률을 추정하지 않을게요. 대신 공시된 숫자로 볼 수 있는 것을 정리했어요.</p>
+
+   <div class="fig">
+    <p class="t">제품별 매출 비중 (주석 21)</p>
+    <p class="s">3개월 매출, 단위 조원</p>
+    <div class="scroll"><svg id="mix" viewBox="0 0 900 190" role="img" aria-label="3Q25 D램 19.08조 낸드 4.99조, 3Q26 D램 78.23조 낸드 26.00조"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>D램 (HBM·서버 DDR5·모바일 등)</span><span><i style="background:#F2B33D"></i>낸드 (eSSD·모바일 저장장치 등)</span><span><i style="background:#C5CBEA"></i>기타</span></div>
+   </div>
+
+   <div class="fig">
+    <p class="t">분기 매출과 영업이익률</p>
+    <p class="s">연결 기준, 3개월 실적. 막대는 매출(조원), 선은 영업이익률</p>
+    <div class="scroll"><svg id="qtr" viewBox="0 0 900 330" role="img" aria-label="분기 매출과 영업이익률 추이"></svg></div>
+    <p class="cap">4Q25는 사업보고서 연간 실적에서 3분기 누적을 빼서 계산했어요.</p>
+   </div>
+
+   <h3>회사 전체로 보면 이렇게 남아요</h3>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>3Q26 (3개월)</th><th>금액</th><th>매출 대비</th><th>1년 전 (3Q25)</th></tr></thead>
+    <tbody>
+     <tr><td>매출</td><td>104.6조</td><td>100%</td><td>24.4조</td></tr>
+     <tr><td>매출총이익</td><td>89.7조</td><td>85.7%</td><td>—</td></tr>
+     <tr class="hl"><td>영업이익</td><td>83.3조</td><td>79.7%</td><td>11.4조 (46.6%)</td></tr>
+     <tr><td>세전이익</td><td>50.7조</td><td>48.5%</td><td>—</td></tr>
+     <tr><td>순이익</td><td>39.8조</td><td>38.0%</td><td>—</td></tr>
+    </tbody></table></div>
+
+   <div class="notes" style="margin-top:18px">
+    <div class="note"><div class="h">주석에서 찾은 것 · 주석 4 (주요 고객)</div>
+     <p>9개월 누적 매출에서 고객 A가 14.79%, 고객 B가 10.08%를 차지해요. 1년 전에는 고객 A 한 곳이 26.98%였어요. 이름은 공시되지 않지만, 한 고객에 대한 의존도가 눈에 띄게 낮아졌다는 건 숫자로 확인돼요.</p></div>
+    <div class="note"><div class="h">회사가 말하는 유망 부문 (3Q26 실적 발표)</div>
+     <p>회사는 4분기에 HBM4가 출하량과 매출 모두에서 HBM3E를 앞설 거라고 밝혔어요. 주요 고객 14곳과 맺은 장기공급계약(LTA) 물량이 2027·2028년 생산능력의 50%를 넘고, 향후 3년 D램·HBM 물량은 사실상 다 팔렸다고 했어요.</p></div>
+   </div>
+  </section>
+
+  <!-- 3. IS -->
+  <section id="is">
+   <span class="kicker">3. 손익계산서 · 3Q26 (3개월)</span>
+   <h2>83조원 영업이익이 40조원 순이익이 되기까지</h2>
+   <div class="fig">
+    <p class="t">손익 흐름도 (샌키 다이어그램)</p>
+    <p class="s">연결 기준, 단위 조원. 띠의 굵기가 금액이에요</p>
+    <div class="scroll"><svg id="sankey" viewBox="0 0 1060 470" role="img" aria-label="매출 104.6조에서 매출원가 15.0조, 판관비 6.3조를 빼면 영업이익 83.3조, 영업외 손실 32.6조와 법인세 10.9조를 빼면 순이익 39.8조"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>매출·이익</span><span><i style="background:#F2B33D"></i>영업비용</span><span><i style="background:#B57A0E"></i>영업외 손실·법인세</span></div>
+   </div>
+   <p>매출원가율이 14%밖에 안 돼요. 공장과 장비는 이미 깔려 있고 가격이 크게 오르면, 늘어난 매출이 거의 그대로 이익이 되는 구조예요. 반도체 산업이 "고정비 산업"이라고 불리는 이유예요. 거꾸로 가격이 내리면 이익도 빠르게 줄어요.</p>
+   <div class="note"><div class="h">주석에서 찾은 것 · 주석 24 (금융수익·금융비용)</div>
+    <p>영업이익과 세전이익 사이에서 32.6조원이 빠졌어요. 가장 큰 건 <b>금융상품 평가손실 22.9조원</b>이에요. 키옥시아에 간접 투자한 펀드 지분(BCPE Pangea)을 공정가치로 다시 재는데, 상반기에 크게 났던 평가이익이 3분기에 일부 되돌려졌어요. 두 번째는 <b>외환차이 손실 11.6조원(순)</b>이에요. 원화가 강해지면서 달러로 가진 자산의 원화 가치가 줄었어요.</p>
+    <p>둘 다 현금이 나간 손실이 아니에요. 그래서 이 회사의 "본업 실력"은 순이익보다 영업이익으로 보는 게 정확하고, 반대로 순이익(과 PER)은 키옥시아 주가와 환율에 따라 분기마다 크게 출렁일 수 있어요.</p>
+   </div>
+   <div class="note"><div class="h">주석에서 찾은 것 · 주석 23 (비용의 성격별 분류)</div>
+    <p>3분기 종업원급여가 <b>10.56조원</b>으로, 1년 전(2.96조원)의 3.6배예요. 이익에 연동되는 성과급(PS)이 커진 영향으로 보여요. 매출원가와 판관비 안에 들어 있어서 손익계산서 본문에서는 안 보이는 숫자예요. 이익이 줄면 같이 줄어드는 비용이라 이익 변동을 조금 완충해 줘요.</p>
+   </div>
+  </section>
+
+  <!-- 4. BS -->
+  <section id="bs">
+   <span class="kicker">4. 재무상태표 · 2026.9.30</span>
+   <h2>9개월 만에 자산이 2.2배가 됐어요</h2>
+   <div class="fig">
+    <p class="t">자산 = 부채 + 자본 (좌우 대칭 트리맵)</p>
+    <p class="s">연결 기준, 단위 조원. 칸의 넓이가 금액이고, 괄호는 2025년 말 대비 변화예요</p>
+    <div class="scroll"><svg id="bs-map" viewBox="0 0 960 470" role="img" aria-label="자산 391.8조: 현금성 114.5, 유형자산 97.2, 장기투자자산 84.0, 매출채권 59.1, 재고 19.4, 기타 17.7. 부채와 자본: 자본 309.1, 매입·미지급 29.1, 법인세부채 27.6, 차입금 15.8, 기타 10.2"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>자산</span><span><i style="background:#D9D6E4"></i>부채</span><span><i style="background:#F2B33D"></i>자본</span></div>
+    <p class="cap">현금성 자산 = 현금및현금성자산 + 단기금융상품 + 단기투자자산. 매입·미지급 = 매입채무 + 미지급금 + 기타지급채무.</p>
+   </div>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>항목 (조원)</th><th>2025.12.31</th><th>2026.9.30</th><th>변화</th></tr></thead>
+    <tbody>
+     <tr><td>자산총계</td><td>176.1</td><td>391.8</td><td>+215.7</td></tr>
+     <tr><td>현금성 자산</td><td>34.9</td><td>114.5</td><td>+79.5</td></tr>
+     <tr><td>장기투자자산<small>키옥시아 간접투자 등</small></td><td>14.6</td><td>84.0</td><td>+69.5</td></tr>
+     <tr><td>매출채권</td><td>18.2</td><td>59.1</td><td>+40.9</td></tr>
+     <tr><td>재고자산</td><td>14.3</td><td>19.4</td><td>+5.1</td></tr>
+     <tr><td>차입금</td><td>22.3</td><td>15.8</td><td>−6.5</td></tr>
+     <tr><td>당기 법인세부채</td><td>7.0</td><td>27.6</td><td>+20.6</td></tr>
+     <tr class="hl"><td>자본총계</td><td>120.7</td><td>309.1</td><td>+188.4</td></tr>
+     <tr><td>부채비율</td><td>45.9%</td><td>26.8%</td><td>−19.1%p</td></tr>
+    </tbody></table></div>
+   <div class="notes" style="margin-top:18px">
+    <div class="note"><div class="h">회계사의 눈 · 법인세부채 27.6조</div>
+     <p>올해 번 이익에 대한 법인세 중 아직 안 낸 돈이 27.6조원 쌓여 있어요. 내년 3월 법인세 신고 때 큰 현금이 한 번에 나가요. 순현금 98.7조원을 볼 때 이 돈은 "이미 주인이 정해진 현금"이라고 생각하는 게 안전해요.</p></div>
+    <div class="note"><div class="h">회계사의 눈 · 매출채권 +40.9조</div>
+     <p>매출이 늘면서 받을 돈도 같이 늘었어요. 3분기 매출 대비로 보면 약 52일치예요. 고객이 대형 빅테크 위주라 떼일 위험은 크지 않지만, 영업이익만큼 현금이 바로 들어오지 않는 이유 중 하나예요.</p></div>
+   </div>
+  </section>
+
+  <!-- 5. CF -->
+  <section id="cf">
+   <span class="kicker">5. 현금흐름표 · 3Q26 (3개월)</span>
+   <h2>번 돈 54조, ADR로 받은 돈 39조, 어디에 썼나</h2>
+   <div class="fig">
+    <p class="t">현금 폭포 차트</p>
+    <p class="s">현금및현금성자산 기준, 단위 조원. 3분기 누적에서 반기 누적을 빼서 계산</p>
+    <div class="scroll"><svg id="wf" viewBox="0 0 960 380" role="img" aria-label="6월 말 현금 26.8조, 영업활동 +53.9, 설비투자 −13.0, 장기투자자산 −23.7, 기타 투자 −14.6, ADR 증자 +39.1, 자사주 −28.8, 배당 −0.3, 기타 재무 +0.8, 환율 −1.9, 9월 말 현금 38.3조"></svg></div>
+    <p class="cap">"기타 투자"에는 단기금융상품 순증 등이 들어 있어요. 현금을 예금·단기상품으로 옮긴 것이라, 앞의 재무상태표 "현금성 자산"(114.5조)으로 보면 사라진 돈이 아니에요.</p>
+   </div>
+   <p>3분기 영업활동 현금흐름은 53.9조원으로 영업이익(83.3조원)의 65%예요. 매출채권 증가와 법인세 납부가 차이를 만들어요. 설비투자(유형·무형자산 취득) 13.0조원을 빼면 <b>잉여현금흐름(FCF)은 40.9조원</b>이에요. 9개월 누적으로는 영업활동 145.6조원, 설비투자 32.0조원, FCF 113.7조원이에요.</p>
+   <p>7월 ADR 상장으로 들어온 39.1조원(유상증자)은 대부분 그대로 남아 있고, 같은 분기에 자사주 매입에 28.8조원을 썼어요. 새 주식을 팔아 돈을 모으고 동시에 기존 주식을 사서 없애는, 흔치 않은 조합이에요. 회사는 ADR 자금을 용인·청주 팹 건설과 장비 투자에 쓰겠다고 밝혔어요.</p>
+  </section>
+
+  <!-- 6. VALUATION -->
+  <section id="val">
+   <span class="kicker">6. 밸류에이션</span>
+   <h2>PER 4.7배. 싸 보이는데, 무엇을 같이 봐야 할까</h2>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>지표</th><th>값</th><th>계산 방법</th></tr></thead>
+    <tbody>
+     <tr><td>주가</td><td>1,253,000원</td><td><small>2026.12.04 종가 (한경 마켓)</small></td></tr>
+     <tr><td>시가총액</td><td>885.6조</td><td><small>주가 × 발행주식 7억 680만주 (11/5 소각 후)</small></td></tr>
+     <tr class="hl"><td>PER (최근 4개 분기)</td><td>4.7배</td><td><small>시가총액 ÷ 4Q25~3Q26 순이익 189.3조</small></td></tr>
+     <tr><td>PBR</td><td>2.87배</td><td><small>시가총액 ÷ 지배주주 자본 308.5조</small></td></tr>
+     <tr><td>ROE (최근 4개 분기)</td><td>92.5%</td><td><small>순이익 189.3조 ÷ 평균 자본 (3Q25·3Q26)</small></td></tr>
+     <tr><td>순현금</td><td>98.7조</td><td><small>현금성 자산 114.5조 − 차입금 15.8조 (장기투자자산 84.0조 제외)</small></td></tr>
+     <tr><td>EV (기업가치)</td><td>787.5조</td><td><small>시가총액 − 순현금 + 비지배지분</small></td></tr>
+     <tr class="hl"><td>EV/EBITDA</td><td>2.2배</td><td><small>3Q26 EBITDA 87.7조 (영업이익 83.3 + 감가상각 4.3) × 4로 연환산</small></td></tr>
+     <tr><td>EV/영업이익 (최근 4개 분기)</td><td>3.9배</td><td><small>영업이익 200.7조</small></td></tr>
+     <tr><td>FCF 수익률 (9개월)</td><td>12.8%</td><td><small>9개월 FCF 113.7조 ÷ 시가총액 (연환산 안 함)</small></td></tr>
+     <tr><td>3분기 주당배당금</td><td>20,000원</td><td><small>보통 1만원 + 특별 1만원 · 분기 시가배당률 1.6%</small></td></tr>
+     <tr><td>부채비율</td><td>26.8%</td><td><small>부채 82.7조 ÷ 자본 309.1조</small></td></tr>
+    </tbody></table></div>
+   <div class="tip"><b class="h">회계사의 한마디</b>
+    <p>메모리 회사의 PER은 이익이 가장 클 때 가장 낮아 보여요. 지금 숫자는 "최근 4개 분기"라는 사상 최대 이익 위에서 계산한 값이라, 시장이 4.7배만 쳐주는 건 이 이익이 계속되지 않을 거라고 보는 거예요. 그래서 이 회사는 PER보다 <b>PBR과 순현금</b>, 그리고 <b>이익이 얼마나 오래 가는지(LTA 물량, HBM 점유율)</b>를 같이 봐야 해요.</p>
+    <p>또 하나. 최근 4개 분기 순이익 189.3조원에는 키옥시아 평가손익과 외환손익이 섞여 있어요. 본업만 보려면 EV/영업이익(3.9배)이 더 깔끔해요.</p>
+   </div>
+  </section>
+
+  <!-- 7. INDUSTRY -->
+  <section id="comp">
+   <span class="kicker">7. 산업과 경쟁사</span>
+   <h2>메모리는 사실상 3강. 셋 다 영업이익률 80% 안팎이에요</h2>
+   <p>D램 시장은 SK하이닉스, 삼성전자, 마이크론 세 회사가 대부분을 나눠 가져요. AI 서버가 HBM과 고용량 서버 D램을 빨아들이면서 일반 D램까지 공급이 모자라졌고, 세 회사 모두 역대 최대 실적을 냈어요.</p>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>최근 분기</th><th>매출</th><th>영업이익</th><th>영업이익률</th></tr></thead>
+    <tbody>
+     <tr class="hl"><td>SK하이닉스<small>3Q26 (7~9월), 연결</small></td><td>104.6조원</td><td>83.3조원</td><td>79.7%</td></tr>
+     <tr><td>삼성전자 DS부문<small>3Q26, 메모리 외 파운드리·시스템LSI 포함</small></td><td>미확인</td><td>106.5조원</td><td>—</td></tr>
+     <tr><td>마이크론<small>FY26 4분기 (6~8월), GAAP</small></td><td>542.3억달러</td><td>437.5억달러</td><td>80.7%</td></tr>
+    </tbody></table></div>
+   <p class="small mute">회계 기준(K-IFRS·US GAAP)과 분기 기간이 달라 단순 비교에는 한계가 있어요. 삼성전자 DS부문 매출은 확인한 자료에 없어 비워 뒀어요.</p>
+   <h3>SK하이닉스의 강점과 약점</h3>
+   <div class="notes">
+    <div class="note"><div class="h">강점</div>
+     <p><b>HBM 1위.</b> 카운터포인트리서치에 따르면 2026년 2분기 HBM 매출 점유율은 SK하이닉스 50%로 1위예요. <b>물량 가시성.</b> 고객 14곳과의 장기공급계약이 2027·2028년 생산능력의 절반 이상을 채워요. <b>재무 체력.</b> 순현금 98.7조원, 부채비율 26.8%로 증설 경쟁을 버틸 돈이 있어요.</p></div>
+    <div class="note"><div class="h">약점과 위험</div>
+     <p><b>점유율 하락.</b> 같은 자료에서 HBM 점유율은 1년 전 64%에서 50%로 내려왔고, 삼성전자가 33%로 올라왔어요. 삼성은 3분기 HBM 매출이 전분기의 3배를 넘었다고 밝혔어요. <b>고객 집중.</b> 상위 2개 고객이 매출의 25%예요. <b>사이클.</b> 이익의 대부분이 가격에서 나와서, 가격이 꺾이면 이익률도 빠르게 내려와요.</p></div>
+   </div>
+  </section>
+
+  <!-- 8. ISSUES -->
+  <section id="issue">
+   <span class="kicker">8. 주요 이슈</span>
+   <h2>지금 이 회사를 둘러싼 일곱 가지</h2>
+   <div class="issues">
+    <div class="issue"><span class="tag neu">자본시장</span><b>뉴욕 ADR 상장, 약 40조원 조달</b><p>7월 10일 상장, 공모가 ADR 1주당 149달러(ADR 10주 = 보통주 1주). 신주 1,779만주를 바탕으로 발행했어요. 현금흐름표상 3분기 유상증자 유입은 39.1조원이에요.</p><span class="src">뉴시스 2026.7.10 · DART 3분기보고서</span></div>
+    <div class="issue"><span class="tag pos">수요</span><b>"향후 3년 D램·HBM 사실상 완판"</b><p>고객 14곳과 장기공급계약, 2027·2028년 생산능력의 50% 이상. 회사가 제시한 2027년 수요 증가율은 D램 20%대 중반, 낸드 10%대 후반이에요.</p><span class="src">디지털데일리 2026.10.28 (3Q26 컨퍼런스콜)</span></div>
+    <div class="issue"><span class="tag pos">제품</span><b>HBM4로 세대교체</b><p>3분기부터 HBM4 본격 양산·출하. 4분기에는 HBM4가 출하량·매출 모두에서 HBM3E를 넘어설 전망이에요. 청주 M15X는 연말까지 최대 가동을 목표로 해요.</p><span class="src">SK하이닉스 3Q26 실적 발표 · 디지털데일리</span></div>
+    <div class="issue"><span class="tag pos">주주환원</span><b>특별배당과 대규모 자사주 매입·소각</b><p>3분기 주당배당금 2만원(특별 1만원 포함). 3분기에만 자사주 매입에 28.8조원을 썼고, 11월 5일 2,369만주를 소각했어요.</p><span class="src">비즈워치 2026.10.28 · DART 3분기보고서 주석 32</span></div>
+    <div class="issue"><span class="tag neg">회계</span><b>키옥시아 평가손익이 순이익을 흔들어요</b><p>3분기 금융상품 평가손실 22.9조원. 장기투자자산은 연초 14.6조원에서 84.0조원으로 불어나 있어서, 키옥시아 주가가 움직일 때마다 순이익이 크게 바뀔 수 있어요.</p><span class="src">DART 3분기보고서 주석 24</span></div>
+    <div class="issue"><span class="tag neg">주가</span><b>실적은 최대, 주가는 고점 대비 큰 조정</b><p>ADR 공모가 산정 기준이 된 7월 9일 종가는 218만6천원이었고, 12월 4일 종가는 125만3천원이에요(−43%). "메모리 가격 상승이 둔화되고 증설 경쟁이 이어질 것"이라는 고점 논쟁이 계속되고 있어요.</p><span class="src">뉴시스 · 한경 마켓 · 머니투데이 · 주간경향</span></div>
+    <div class="issue"><span class="tag neu">투자</span><b>설비투자 대폭 확대 예고</b><p>용인 1기 팹 가동 준비와 선단 공정 전환으로 내년 설비투자를 올해보다 크게 늘릴 계획이에요(구체 금액 미제시). 3분기 설비투자는 13.0조원이었어요.</p><span class="src">디지털데일리 2026.10.28 · DART 3분기보고서</span></div>
+    <div class="issue"><span class="tag neu">비용</span><b>성과급이 커지는 구조</b><p>3분기 종업원급여 10.56조원으로 1년 전의 3.6배. 이익이 클수록 같이 커지는 비용이라 영업이익률 상단을 누르는 요인이에요.</p><span class="src">DART 3분기보고서 주석 23</span></div>
+   </div>
+  </section>
+
+  <section>
+   <div class="tip"><b class="h">회계사의 한마디: 이 글의 결론</b>
+    <p>SK하이닉스의 3분기는 "본업은 역대 최고, 장부 아래쪽은 시끄러움"으로 요약돼요. 영업이익률 80%와 순현금 99조원은 진짜 체력이에요. 반면 순이익은 키옥시아와 환율 때문에 분기마다 출렁이고, 이익의 크기 자체는 메모리 가격에 달려 있어요.</p>
+    <p>그래서 다음 분기에 제가 볼 숫자는 세 가지예요. ① D램 매출 증가율(가격이 아직 오르는지), ② 영업활동 현금흐름 대비 설비투자(증설 경쟁이 얼마나 센지), ③ 장기투자자산과 금융손익(키옥시아가 순이익을 얼마나 흔드는지).</p>
+   </div>
+  </section>
+
+  <section id="src">
+   <span class="kicker">출처</span>
+   <h2 style="font-size:24px">이 글에 쓴 자료</h2>
+   <ol class="sources">
+    <li>SK하이닉스 2026년 3분기보고서 (연결재무제표 및 주석 4·21·23·24·32), DART, 2026.11.16 제출 — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715">원문</a></li>
+    <li>SK하이닉스 2026년 반기보고서 (5% 이상 주주), DART — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003509">원문</a></li>
+    <li>SK㈜·SK스퀘어 2026년 3분기보고서 (최대주주 및 출자 현황), DART, 2026.11.16 제출</li>
+    <li>SK하이닉스 2025년 사업보고서·3분기보고서, 2026년 1분기보고서 (분기 실적 비교), DART</li>
+    <li>SK하이닉스 뉴스룸, "2026년 3분기 경영실적", 2026.10.28 — <a href="https://news.skhynix.co.kr/q3-2026-business-results/">링크</a></li>
+    <li>디지털데일리, "[종합] SK하이닉스, HBM4 공급 확대 본격화…향후 3년 물량 사실상 '완판'", 2026.10.28 — <a href="https://www.ddaily.co.kr/page/view/2026102810515586037">링크</a></li>
+    <li>비즈워치, SK하이닉스 3분기 실적 기사, 2026.10.28 — <a href="https://news.bizwatch.co.kr/article/industry/2026/10/28/0011/">링크</a></li>
+    <li>뉴시스, "ADR 공모가 1주당 149달러" 외, 2026.7.9~10 — <a href="https://www.newsis.com/view/NISX20260710_0003703865">링크</a></li>
+    <li>카운터포인트리서치, SK하이닉스 3Q26 분석 (HBM 점유율) — <a href="https://counterpointresearch.com/cn/insights/sk-hynix-q3-2026-record-profit">링크</a></li>
+    <li>전자신문, 삼성전자 3Q26 실적 (DS부문 영업이익), 2026.10.29 — <a href="https://www.etnews.com/20261029000251">링크</a></li>
+    <li>Micron Technology, FY2026 4분기 실적 보도자료 (Form 8-K) — <a href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm">링크</a></li>
+    <li>한경 마켓, SK하이닉스 종목 시세 (2026.12.04 종가) — <a href="https://markets.hankyung.com/stock/000660">링크</a></li>
+    <li>머니투데이, "삼전닉스, 지금이 제일 비싸다?" 2026.7.13 · 주간경향, 2026.11.23 (주가 고점 논쟁)</li>
+   </ol>
+   <div class="disc">
+    <p><b>보유 여부:</b> [작성자 기재 예정]</p>
+    <p>이 글은 공시 자료와 언론 보도를 바탕으로 기업을 이해하기 위해 쓴 분석이며, 특정 종목의 매수·매도를 권유하지 않아요. 투자 판단과 그 결과는 투자자 본인에게 있어요. 숫자는 DART 연결재무제표 원 단위 금액을 조원으로 바꿔 반올림했어요. 밸류에이션 지표는 글쓴이가 직접 계산한 값이고, 계산 방법은 표에 적어 두었어요.</p>
+   </div>
+  </section>
+ </div>
+</article>
+<footer class="foot">
+ <p class="fq">“Every story has to have numbers attached to it, and every number has to have a story behind it.” <span>— Aswath Damodaran</span></p>
+ <p>© 2026 비욘드라인 · Beyond the bottom line.</p>
+</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const C={main:'#3E4DA8',main2:'#5A68BC',main3:'#8D97D6',sub:'#C5CBEA',acc:'#F2B33D',acc2:'#B57A0E',tx:'#28283A',mute:'#6E6C80',line:'#EFE5CC',liab:'#D9D6E4',up:'#D2403A'};
+const el=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const f1=v=>(Math.round(v*10)/10).toFixed(1);
+
+/* ---------- product mix ---------- */
+{
+ const s=document.getElementById('mix');
+ const rows=[{q:'3Q25',d:19.08,n:4.99,o:0.38},{q:'3Q26',d:78.23,n:26.00,o:0.39}];
+ const x0=70,k=7.2;
+ rows.forEach((r,i)=>{
+  const y=24+i*84;
+  el(s,'text',{x:0,y:y+30,'font-size':16,'font-weight':700,fill:C.tx},r.q);
+  let x=x0;
+  [[r.d,C.main,'D램','#fff'],[r.n,C.acc,'낸드',C.tx],[r.o,C.sub,'',C.tx]].forEach(([v,c,n,tc])=>{
+   const w=v*k;el(s,'rect',{x,y,width:Math.max(w,1.5),height:46,fill:c,rx:3});
+   const tot=r.d+r.n+r.o;
+   if(n&&w>110){el(s,'text',{x:x+10,y:y+20,'font-size':14,'font-weight':700,fill:tc},`${n} ${f1(v)}조`);el(s,'text',{x:x+10,y:y+38,'font-size':13,fill:tc},`${f1(v/tot*100)}%`)}
+   else if(n){el(s,'text',{x:x+w+6,y:y+20,'font-size':13,'font-weight':700,fill:C.tx},`${n} ${f1(v)}조`);el(s,'text',{x:x+w+6,y:y+38,'font-size':12,fill:C.mute},`${f1(v/tot*100)}%`)}
+   x+=w;
+  });
+ });
+ el(s,'text',{x:x0+104.62*7.2+10,y:24+84+28,'font-size':14,fill:C.mute},'합계 104.6조');
+}
+
+/* ---------- quarterly bars + OPM line ---------- */
+{
+ const s=document.getElementById('qtr');
+ const Q=[{q:'3Q25',r:24.45,m:46.56},{q:'4Q25',r:32.83,m:58.40},{q:'1Q26',r:52.58,m:71.53},{q:'2Q26',r:79.32,m:76.33},{q:'3Q26',r:104.62,m:79.66}];
+ const L=60,R=840,T=40,B=280,bw=76,step=(R-L)/Q.length,ky=(B-T)/120,km=(B-T)/100;
+ [0,25,50,75,100].forEach(g=>{const y=B-g*km;el(s,'line',{x1:L,x2:R,y1:y,y2:y,stroke:C.line});el(s,'text',{x:R+8,y:y+4,'font-size':12,fill:C.acc2},g+'%')});
+ const pts=[];
+ Q.forEach((d,i)=>{
+  const cx=L+step*i+step/2,h=d.r*ky;
+  el(s,'rect',{x:cx-bw/2,y:B-h,width:bw,height:h,rx:6,fill:i===Q.length-1?C.main:C.sub});
+  el(s,'text',{x:cx,y:B-h-8,'text-anchor':'middle','font-size':14,'font-weight':700,fill:C.tx},f1(d.r)+'조');
+  el(s,'text',{x:cx,y:B+22,'text-anchor':'middle','font-size':14,fill:C.mute},d.q);
+  pts.push([cx,B-d.m*km,d.m]);
+ });
+ el(s,'polyline',{points:pts.map(p=>p[0]+','+p[1]).join(' '),fill:'none',stroke:C.acc,'stroke-width':3});
+ pts.forEach(p=>{el(s,'circle',{cx:p[0],cy:p[1],r:5,fill:'#fff',stroke:C.acc2,'stroke-width':2.5});
+  const lab=el(s,'text',{x:p[0]+10,y:p[1]-10,'font-size':13,'font-weight':700,fill:C.acc2},f1(p[2])+'%')});
+ el(s,'text',{x:L,y:18,'font-size':13,fill:C.mute},'매출 (조원)');
+ el(s,'text',{x:R+40,y:18,'text-anchor':'end','font-size':13,fill:C.acc2},'영업이익률');
+}
+
+/* ---------- sankey (income statement) ---------- */
+{
+ const s=document.getElementById('sankey');
+ const k=3.0,w=14,top=62,gap=34;
+ const X=[110,268,426,584,742,890];
+ const N={}; // id -> {x,y,h,c,label}
+ const add=(id,col,y,v,c)=>N[id]={x:X[col],y,h:v*k,v,c};
+ // column 1..5 (profit chain on top, costs below)
+ add('rev',1,top,104.62,C.main);
+ add('gp',2,top,89.65,C.main); add('cogs',2,top+89.65*k+gap,14.96,C.acc);
+ add('op',3,top,83.33,C.main); add('sga',3,top+83.33*k+gap,6.32,C.acc);
+ add('pbt',4,top,50.71,C.main); add('nonop',4,top+50.71*k+gap,32.62,C.acc2);
+ add('ni',5,top,39.78,C.main); add('tax',5,top+39.78*k+gap,10.93,C.acc2);
+ // column 0: products, stacked with gaps, centred on revenue
+ const prods=[['dram',78.23,C.main],['nand',26.00,C.acc],['etc',0.39,C.sub]];
+ let y0=top-((2*16))/2;
+ prods.forEach(([id,v,c])=>{add(id,0,y0,v,c);y0+=v*k+16});
+ const out={},inn={};
+ const band=(a,b,v,c,op)=>{
+  const A=N[a],B=N[b],h=v*k;
+  const sy=A.y+(out[a]||0),ty=B.y+(inn[b]||0);out[a]=(out[a]||0)+h;inn[b]=(inn[b]||0)+h;
+  const x0=A.x+w,x1=B.x,m=(x0+x1)/2;
+  el(s,'path',{d:`M${x0},${sy}C${m},${sy} ${m},${ty} ${x1},${ty}L${x1},${ty+h}C${m},${ty+h} ${m},${sy+h} ${x0},${sy+h}Z`,fill:c,'fill-opacity':op});
+ };
+ band('dram','rev',78.23,C.main,.28);band('nand','rev',26.00,C.acc,.45);band('etc','rev',0.39,C.sub,.8);
+ band('rev','gp',89.65,C.main,.28);band('rev','cogs',14.96,C.acc,.45);
+ band('gp','op',83.33,C.main,.28);band('gp','sga',6.32,C.acc,.45);
+ band('op','pbt',50.71,C.main,.28);band('op','nonop',32.62,C.acc2,.35);
+ band('pbt','ni',39.78,C.main,.28);band('pbt','tax',10.93,C.acc2,.35);
+ for(const id in N){const n=N[id];el(s,'rect',{x:n.x,y:n.y,width:w,height:Math.max(n.h,1.5),fill:n.c,rx:2})}
+ const lab=(id,lines,pos)=>{const n=N[id];let x,y,anc='start';
+  if(pos==='top'){x=n.x-2;y=n.y-30}else if(pos==='left'){x=n.x-8;y=n.y+n.h/2-8;anc='end'}else{x=n.x+w+8;y=n.y+Math.min(n.h,40)/2-6}
+  lines.forEach((t,i)=>el(s,'text',{x,y:y+i*17,'text-anchor':anc,'font-size':i?13:14.5,'font-weight':i?400:700,fill:i?C.mute:C.tx},t));};
+ lab('dram',['D램','78.2조 · 74.8%'],'left');lab('nand',['낸드','26.0조 · 24.9%'],'left');
+ el(s,'text',{x:X[0]-8,y:N.etc.y+12,'text-anchor':'end','font-size':12,fill:C.mute},'기타 0.4조');
+ lab('rev',['매출','104.6조'],'top');lab('gp',['매출총이익','89.7조 · 85.7%'],'top');lab('op',['영업이익','83.3조 · 79.7%'],'top');
+ lab('pbt',['세전이익','50.7조 · 48.5%'],'top');lab('ni',['순이익','39.8조 · 38.0%'],'top');
+ lab('cogs',['매출원가','15.0조 · 14.3%'],'right');lab('sga',['판매비와관리비','6.3조 · 6.0%'],'right');
+ lab('nonop',['영업외 손실(순)','32.6조','평가손실 22.9 · 외환 11.6'],'right');lab('tax',['법인세','10.9조','유효세율 21.6%'],'right');
+}
+
+/* ---------- balance sheet treemap ---------- */
+{
+ const s=document.getElementById('bs-map');
+ const A=[['현금성 자산',114.46,34.94],['유형자산',97.21,77.50],['장기투자자산',84.00,14.55],['매출채권',59.12,18.20],['재고자산',19.36,14.29],['기타 자산',17.66,16.63]];
+ const LE=[['자본',309.09,120.67],['매입·미지급',29.12,15.57],['법인세부채',27.57,7.02],['차입금',15.80,22.25],['기타 부채',10.22,10.60]];
+ const acol=['#3E4DA8','#4F5DB5','#6470C0','#7F89CB','#9AA2D6','#B2B8E0'];
+ function squarify(items,x,y,W,H){ // items sorted desc, returns rects
+  const tot=items.reduce((a,b)=>a+b.v,0),sc=W*H/tot,res=[];
+  let rest=items.map(i=>({...i,a:i.v*sc}));
+  while(rest.length){
+   const short=Math.min(W,H);let row=[rest[0]],best=worst(row,short),i=1;
+   while(i<rest.length){const nr=row.concat(rest[i]);const wv=worst(nr,short);if(wv<=best){row=nr;best=wv;i++}else break}
+   const ra=row.reduce((a,b)=>a+b.a,0);
+   if(W>=H){const cw=ra/H;let yy=y;row.forEach(r=>{const h=r.a/cw;res.push({...r,x,y:yy,w:cw,h});yy+=h});x+=cw;W-=cw}
+   else{const ch=ra/W;let xx=x;row.forEach(r=>{const w=r.a/ch;res.push({...r,x:xx,y,w,h:ch});xx+=w});y+=ch;H-=ch}
+   rest=rest.slice(row.length);
+  }
+  return res;
+  function worst(r,sd){const sum=r.reduce((a,b)=>a+b.a,0),mx=Math.max(...r.map(z=>z.a)),mn=Math.min(...r.map(z=>z.a));return Math.max(sd*sd*mx/(sum*sum),sum*sum/(sd*sd*mn))}
+ }
+ const draw=(list,x,y,W,H,colorOf,txtOf)=>{
+  squarify(list,x,y,W,H).forEach(r=>{
+   el(s,'rect',{x:r.x+1.5,y:r.y+1.5,width:r.w-3,height:r.h-3,rx:8,fill:colorOf(r)});
+   const tc=txtOf(r),d=r.v-r.p,ds=(d>=0?'+':'−')+f1(Math.abs(d));
+   if(r.w>96&&r.h>60){el(s,'text',{x:r.x+12,y:r.y+24,'font-size':14.5,'font-weight':700,fill:tc},r.n);
+    el(s,'text',{x:r.x+12,y:r.y+(r.h>110&&r.w>150?58:46),'font-size':r.h>110&&r.w>150?26:18,'font-family':'Gowun Dodum,sans-serif',fill:tc},f1(r.v)+'조');
+    el(s,'text',{x:r.x+12,y:r.y+(r.h>110&&r.w>150?80:64),'font-size':12.5,fill:tc,'fill-opacity':.85},'('+ds+')')}
+   else if(r.w>70&&r.h>36){el(s,'text',{x:r.x+8,y:r.y+18,'font-size':12.5,'font-weight':700,fill:tc},r.n);el(s,'text',{x:r.x+8,y:r.y+33,'font-size':12,fill:tc},f1(r.v)+' ('+ds+')')}
+   else{el(s,'text',{x:r.x+6,y:r.y+16,'font-size':11.5,'font-weight':700,fill:tc},r.n);el(s,'text',{x:r.x+6,y:r.y+30,'font-size':11,fill:tc},f1(r.v))}
+  });
+ };
+ const toItems=l=>l.map(([n,v,p],i)=>({n,v,p,i}));
+ const H=400,W=440,y=48;
+ draw(toItems(A).sort((a,b)=>b.v-a.v),10,y,W,H,r=>acol[r.i],r=>r.i<4?'#fff':C.tx);
+ draw(toItems(LE).sort((a,b)=>b.v-a.v),510,y,W,H,r=>r.n==='자본'?C.acc:['#E4E1EC','#D9D6E4','#CCC8DA','#BFBBCF'][r.i-1],()=>C.tx);
+ el(s,'text',{x:10,y:30,'font-size':16,'font-weight':700,fill:C.tx},'자산 391.8조');
+ el(s,'text',{x:510,y:30,'font-size':16,'font-weight':700,fill:C.tx},'부채 82.7조 + 자본 309.1조');
+ el(s,'text',{x:480,y:y+H/2+6,'text-anchor':'middle','font-size':24,fill:C.mute},'=');
+}
+
+/* ---------- cash waterfall ---------- */
+{
+ const s=document.getElementById('wf');
+ const D=[['6월 말\n현금',26.84,'t'],['영업\n활동',53.89],['설비\n투자',-12.97],['장기투자\n자산',-23.68],['기타\n투자',-14.61],['ADR\n증자',39.14],['자사주\n매입',-28.84],['배당',-0.27],['기타\n재무',0.75],['환율\n효과',-1.93],['9월 말\n현금',38.32,'t']];
+ const L=20,R=950,T=40,B=300,k=(B-T)/120,step=(R-L)/D.length,bw=step*0.62;
+ [0,30,60,90].forEach(g=>{const y=B-g*k;el(s,'line',{x1:L,x2:R,y1:y,y2:y,stroke:C.line})});
+ let run=0,prevTop=null;
+ D.forEach(([n,v,t],i)=>{
+  const cx=L+step*i+step/2;let y1,y2,c;
+  if(t){y1=B-v*k;y2=B;c=C.main;run=v}else{const a=run,b=run+v;y1=B-Math.max(a,b)*k;y2=B-Math.min(a,b)*k;c=v>=0?C.main3:C.acc;run=b}
+  el(s,'rect',{x:cx-bw/2,y:y1,width:bw,height:Math.max(y2-y1,1.5),rx:4,fill:c});
+  if(i<D.length-1){const ny=B-run*k;el(s,'line',{x1:cx+bw/2,x2:cx+step-bw/2,y1:ny,y2:ny,stroke:C.mute,'stroke-dasharray':'3 3'})}
+  const lab=t?f1(v):(v>=0?'+':'−')+f1(Math.abs(v));
+  el(s,'text',{x:cx,y:y1-8,'text-anchor':'middle','font-size':14,'font-weight':700,fill:t?C.main:(v>=0?C.tx:C.acc2)},lab);
+  n.split('\n').forEach((ln,j)=>el(s,'text',{x:cx,y:B+22+j*17,'text-anchor':'middle','font-size':13,fill:C.mute},ln));
+ });
+ const fx=L+step*1.5,fy=B-(26.84+53.89)*k;
+ el(s,'text',{x:L+step*2.2,y:26,'font-size':13,fill:C.mute},'FCF 40.9조 = 영업활동 53.9 − 설비투자 13.0');
+}
+}
+</script>
+</body>
+</html>
