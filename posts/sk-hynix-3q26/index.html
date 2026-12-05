@@ -162,7 +162,6 @@
    <span class="kicker">4. 재무상태표 · 2026.9.30</span>
    <h2>9개월 만에 자산이 2.2배가 됐어요</h2>
    <div class="fig">
-    <p class="t">자산 = 부채 + 자본 (좌우 대칭 트리맵)</p>
     <p class="s">연결 기준, 단위 조원. 칸의 넓이가 금액이고, 괄호는 2025년 말 대비 변화예요</p>
     <div class="scroll"><svg id="bs-map" viewBox="0 0 960 470" role="img" aria-label="자산 391.8조: 현금성 114.5, 유형자산 97.2, 장기투자자산 84.0, 매출채권 59.1, 재고 19.4, 기타 17.7. 부채와 자본: 자본 309.1, 매입·미지급 29.1, 법인세부채 27.6, 차입금 15.8, 기타 10.2"></svg></div>
     <div class="legend"><span><i style="background:#3E4DA8"></i>자산</span><span><i style="background:#D9D6E4"></i>부채</span><span><i style="background:#F2B33D"></i>자본</span></div>
@@ -194,10 +193,10 @@
    <span class="kicker">5. 현금흐름표 · 3Q26 (3개월)</span>
    <h2>번 돈 54조, ADR로 받은 돈 39조, 어디에 썼나</h2>
    <div class="fig">
-    <p class="t">현금 폭포 차트</p>
     <p class="s">현금및현금성자산 기준, 단위 조원. 3분기 누적에서 반기 누적을 빼서 계산</p>
-    <div class="scroll"><svg id="wf" viewBox="0 0 960 380" role="img" aria-label="6월 말 현금 26.8조, 영업활동 +53.9, 설비투자 −13.0, 장기투자자산 −23.7, 기타 투자 −14.6, ADR 증자 +39.1, 자사주 −28.8, 배당 −0.3, 기타 재무 +0.8, 환율 −1.9, 9월 말 현금 38.3조"></svg></div>
-    <p class="cap">"기타 투자"에는 단기금융상품 순증 등이 들어 있어요. 현금을 예금·단기상품으로 옮긴 것이라, 앞의 재무상태표 "현금성 자산"(114.5조)으로 보면 사라진 돈이 아니에요.</p>
+    <div class="scroll"><svg id="wf" viewBox="0 0 960 400" role="img" aria-label="6월 말 현금 26.8조, 영업활동 +53.9, 설비투자 −13.0, 장기투자자산 −23.7, 기타 투자 −14.6, ADR 증자 +39.1, 자사주 −28.8, 배당 −0.3, 기타 재무 +0.8, 환율 −1.9, 9월 말 현금 38.3조"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>기초·기말 현금</span><span><i style="background:#8D97D6"></i>들어온 돈</span><span><i style="background:#F2B33D"></i>나간 돈</span></div>
+    <p class="cap">잉여현금흐름(FCF) 40.9조 = 영업활동 53.9조 − 설비투자 13.0조. "기타 투자"에는 단기금융상품 순증 등이 들어 있어요. 현금을 예금·단기상품으로 옮긴 것이라, 앞의 재무상태표 "현금성 자산"(114.5조)으로 보면 사라진 돈이 아니에요.</p>
    </div>
    <p>3분기 영업활동 현금흐름은 53.9조원으로 영업이익(83.3조원)의 65%예요. 매출채권 증가와 법인세 납부가 차이를 만들어요. 설비투자(유형·무형자산 취득) 13.0조원을 빼면 <b>잉여현금흐름(FCF)은 40.9조원</b>이에요. 9개월 누적으로는 영업활동 145.6조원, 설비투자 32.0조원, FCF 113.7조원이에요.</p>
    <p>7월 ADR 상장으로 들어온 39.1조원(유상증자)은 대부분 그대로 남아 있고, 같은 분기에 자사주 매입에 28.8조원을 썼어요. 새 주식을 팔아 돈을 모으고 동시에 기존 주식을 사서 없애는, 흔치 않은 조합이에요. 회사는 ADR 자금을 용인·청주 팹 건설과 장비 투자에 쓰겠다고 밝혔어요.</p>
@@ -433,24 +432,29 @@ const f1=v=>(Math.round(v*10)/10).toFixed(1);
  el(s,'text',{x:480,y:y+H/2+6,'text-anchor':'middle','font-size':24,fill:C.mute},'=');
 }
 
-/* ---------- cash waterfall ---------- */
+/* ---------- cash waterfall, grouped by activity ---------- */
 {
  const s=document.getElementById('wf');
- const D=[['6월 말\n현금',26.84,'t'],['영업\n활동',53.89],['설비\n투자',-12.97],['장기투자\n자산',-23.68],['기타\n투자',-14.61],['ADR\n증자',39.14],['자사주\n매입',-28.84],['배당',-0.27],['기타\n재무',0.75],['환율\n효과',-1.93],['9월 말\n현금',38.32,'t']];
- const L=20,R=950,T=40,B=300,k=(B-T)/120,step=(R-L)/D.length,bw=step*0.62;
- [0,30,60,90].forEach(g=>{const y=B-g*k;el(s,'line',{x1:L,x2:R,y1:y,y2:y,stroke:C.line})});
- let run=0,prevTop=null;
+ const D=[['6월 말\n현금',26.84,'b'],['영업활동\n현금흐름',53.89,'o'],['설비\n투자',-12.97,'i'],['장기투자\n자산',-23.68,'i'],['기타\n투자',-14.61,'i'],['ADR\n증자',39.14,'f'],['자사주\n매입',-28.84,'f'],['배당',-0.27,'f'],['기타\n재무',0.75,'f'],['환율\n효과',-1.93,'x'],['9월 말\n현금',38.32,'b']];
+ const G={o:['영업활동',53.89,'#E6E9F8',C.main],i:['투자활동',-51.26,'#FFF1D2',C.acc2],f:['재무활동',10.78,'#EEEDF3',C.tx]};
+ const L=20,R=950,T=92,B=330,k=(B-T)/90,step=(R-L)/D.length,bw=step*0.58;
+ // group panels
+ for(const g in G){const idx=D.map((d,i)=>d[2]===g?i:-1).filter(i=>i>=0);
+  const x1=L+step*idx[0]+4,x2=L+step*(idx[idx.length-1]+1)-4,[n,v,bg,tc]=G[g];
+  el(s,'rect',{x:x1,y:8,width:x2-x1,height:B-8+52,rx:12,fill:bg});
+  el(s,'text',{x:(x1+x2)/2,y:32,'text-anchor':'middle','font-size':15,'font-weight':700,fill:tc},n);
+  el(s,'text',{x:(x1+x2)/2,y:52,'text-anchor':'middle','font-size':14,fill:tc},(v>=0?'+':'−')+f1(Math.abs(v))+'조');}
+ el(s,'line',{x1:L,x2:R,y1:B,y2:B,stroke:C.mute,'stroke-opacity':.4});
+ let run=0;
  D.forEach(([n,v,t],i)=>{
   const cx=L+step*i+step/2;let y1,y2,c;
-  if(t){y1=B-v*k;y2=B;c=C.main;run=v}else{const a=run,b=run+v;y1=B-Math.max(a,b)*k;y2=B-Math.min(a,b)*k;c=v>=0?C.main3:C.acc;run=b}
+  if(t==='b'){y1=B-v*k;y2=B;c=C.main;run=v}else{const a=run,b=run+v;y1=B-Math.max(a,b)*k;y2=B-Math.min(a,b)*k;c=v>=0?C.main3:C.acc;run=b}
   el(s,'rect',{x:cx-bw/2,y:y1,width:bw,height:Math.max(y2-y1,1.5),rx:4,fill:c});
   if(i<D.length-1){const ny=B-run*k;el(s,'line',{x1:cx+bw/2,x2:cx+step-bw/2,y1:ny,y2:ny,stroke:C.mute,'stroke-dasharray':'3 3'})}
-  const lab=t?f1(v):(v>=0?'+':'−')+f1(Math.abs(v));
-  el(s,'text',{x:cx,y:y1-8,'text-anchor':'middle','font-size':14,'font-weight':700,fill:t?C.main:(v>=0?C.tx:C.acc2)},lab);
+  const lab=t==='b'?f1(v):(v>=0?'+':'−')+f1(Math.abs(v));
+  el(s,'text',{x:cx,y:y1-8,'text-anchor':'middle','font-size':14,'font-weight':700,fill:t==='b'?C.main:(v>=0?C.tx:C.acc2)},lab);
   n.split('\n').forEach((ln,j)=>el(s,'text',{x:cx,y:B+22+j*17,'text-anchor':'middle','font-size':13,fill:C.mute},ln));
  });
- const fx=L+step*1.5,fy=B-(26.84+53.89)*k;
- el(s,'text',{x:L+step*2.2,y:26,'font-size':13,fill:C.mute},'FCF 40.9조 = 영업활동 53.9 − 설비투자 13.0');
 }
 }
 </script>
