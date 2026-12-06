@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔비디아, 사상 최대 실적을 내고도 분기보고서를 못 냈다 | 비욘드라인</title>
+<meta name="description" content="SEC 공시로 읽은 엔비디아 FY27 3분기: CEO 사임과 복귀, 내부통제 중대한 취약점, 장부 밖 6,360억 달러 약정, 재무제표 3종, 밸류에이션.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* timeline of the three weeks */
+.tl{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:92px;top:6px;bottom:6px;width:2px;background:var(--sub)}
+.tl li{display:grid;grid-template-columns:80px 24px minmax(0,1fr);gap:0 10px;align-items:start;padding:8px 0}
+.tl .d{font-weight:700;color:var(--main);font-variant-numeric:tabular-nums;text-align:right;font-size:15px;padding-top:1px}
+.tl .dot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--main);margin:4px 0 0 5px;position:relative;z-index:1}
+.tl li.hot .dot{background:var(--acc);border-color:var(--acc2)}
+.tl li.bad .dot{background:#D2403A;border-color:#D2403A}
+.tl b{display:block;font-size:16.5px;line-height:1.45}
+.tl p{margin:2px 0 0;font-size:14.5px;color:var(--mute);line-height:1.6}
+.tl .src{font-size:12.5px}
+@media(max-width:520px){.tl:before{left:70px}.tl li{grid-template-columns:58px 24px minmax(0,1fr)}.tl .d{font-size:13.5px}}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:720px){.big3{grid-template-columns:minmax(0,1fr)}}
+.big3 div{border-radius:16px;padding:16px;background:var(--bg)}
+.big3 b{display:block;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:28px;color:var(--main);line-height:1.2}
+.big3 span{font-size:14px;color:var(--mute)}
+.mw{border-radius:18px;background:#FDF1EE;padding:18px 20px;margin:18px 0}
+.mw .h{font-weight:700;color:#A2401B;font-size:15px;margin-bottom:6px}
+.mw ol{margin:6px 0 0;padding-left:20px}
+.mw li{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="sitebar">
+ <a class="brand" href="../../">
+  <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3E4DA8"/><path d="M7 21h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="21" r="3.2" fill="#F2B33D"/><path d="M7 13h20" stroke="#C5CBEA" stroke-width="3" stroke-linecap="round"/></svg>
+  <span><b>비욘드라인</b><small>Beyond the bottom line.</small></span>
+ </a>
+ <nav><a href="../../">기업 해부</a><a href="../../">실적 리뷰</a><a href="../../">산업 지도</a><a href="../../">소개</a></nav>
+</header>
+
+<article class="article">
+ <div class="hero">
+  <span class="pill">기업 해부 · 반도체 · FY27 3Q</span>
+  <h1>엔비디아, 사상 최대 실적을 내고도<br><span style="white-space:nowrap"><em>분기보고서</em>를</span> 못 냈다</h1>
+  <p class="lead">석 달 동안 1,158억 달러를 팔았어요. 1년 전의 두 배예요. 그런데 이 숫자를 발표한 사람은 젠슨 황이 아니었고, 12월 4일 엔비디아는 "내부통제에 중대한 취약점이 있다"며 분기보고서(10-Q) 제출을 미뤘어요. 역대급 숫자와, 그 숫자를 지키는 시스템의 균열. 둘을 같이 읽어 볼게요.</p>
+  <div class="byline"><span>글 비욘드라인 · 공인회계사</span><span>2026.12.06 작성</span><span>재무 기준 2026.10.25 (FY27 3분기, 연결)</span><span>주가 기준 2026.12.04 종가</span></div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><span>3분기 매출</span><b class="num">1,158억$</b><small>1년 전보다 <span class="up">+103%</span> · 데이터센터 93%</small></div>
+  <div class="stat"><span>3분기 영업이익률</span><b class="num">66.9%</b><small>100달러 팔아 67달러가 영업이익</small></div>
+  <div class="stat"><span>장부 밖 약정·보증</span><b class="num">6,360억$</b><small>공급·임대 약정 5,180억 + 지급보증 1,180억</small></div>
+ </div>
+
+ <div class="body">
+  <figure class="motto">
+   <blockquote lang="en">Every story has to have numbers attached to it, and every number has to have a story behind it.</blockquote>
+   <figcaption>Aswath Damodaran · NYU Stern 교수<span>모든 이야기에는 숫자가, 모든 숫자에는 이야기가 있어야 해요. 비욘드라인이 기업을 읽는 방식이에요.</span></figcaption>
+  </figure>
+
+  <section>
+   <span class="kicker">한눈에 보기</span>
+   <h2>이 회사는 이렇게 돈을 벌어요</h2>
+   <div class="steps">
+    <div class="step"><i>1</i><b>데이터센터가 매출의 93%</b><p>3분기 데이터센터 매출 1,076억 달러. 아마존·MS·구글 같은 초대형 클라우드(하이퍼스케일) 601억, 코어위브 같은 신생 AI 클라우드·기업 475억으로 나뉘어요.</p></div>
+    <div class="step"><i>2</i><b>칩이 아니라 "AI 공장"을 팔아요</b><p>GPU 한 장이 아니라 GPU·CPU·네트워킹을 묶은 랙(Vera Rubin NVL72)과 CUDA 소프트웨어를 한 세트로 팔아요.</p></div>
+    <div class="step"><i>3</i><b>손님은 소수, 주문은 거대</b><p>직접 고객 세 곳이 3분기 매출의 14%·11%·11%를 차지해요. 셋만 합쳐도 36%예요.</p></div>
+   </div>
+   <nav class="toc"><b>목차</b><a href="#story">0. 11월의 4주</a><a href="#own">1. 지분 구조</a><a href="#biz">2. 돈 버는 방식</a><a href="#is">3. 손익계산서</a><a href="#bs">4. 재무상태표</a><a href="#cf">5. 현금흐름표</a><a href="#off">6. 돈의 순환</a><a href="#val">7. 밸류에이션</a><a href="#comp">8. 산업과 경쟁사</a><a href="#issue">9. 주요 이슈</a><a href="#src">출처</a></nav>
+  </section>
+
+  <!-- 0. STORY -->
+  <section id="story">
+   <span class="kicker">0. 이야기의 시작</span>
+   <h2>11월 8일부터 12월 4일까지, 엔비디아에 일어난 일</h2>
+   <p>보통 실적 글은 숫자부터 보지만, 이번 분기 엔비디아는 숫자보다 사건이 먼저예요. 사건이 숫자의 "신뢰도"를 건드렸기 때문이에요. 날짜순으로 공시와 보도를 정리했어요.</p>
+   <div class="fig">
+    <ol class="tl">
+     <li><span class="d">11.08</span><span class="dot"></span><div><b>이사회, 젠슨 황 CEO에 대한 독립 조사 착수</b><p>언론 보도 이후, 싱가포르 데이터센터 기업 메가스피드(Megaspeed)의 전직 임원과의 관계가 미국 법이나 회사 행동강령·이해상충 정책 위반인지 조사해요. 수출통제 위반 여부도 조사 대상이에요.</p><span class="src mute">SEC NT 10-Q (2026.12.04)</span></div></li>
+     <li class="bad"><span class="d">11.11</span><span class="dot"></span><div><b>젠슨 황 사임. CFO 콜레트 크레스가 임시 CEO</b><p>창업 33년 만의 사임이에요. 하비 존스 이사가 엔비디아 역사상 첫 이사회 의장이 됐어요.</p><span class="src mute">SEC 8-K (2026.11.12)</span></div></li>
+     <li class="hot"><span class="d">11.17</span><span class="dot"></span><div><b>사상 최대 분기 실적 발표 (임시 CEO 명의)</b><p>매출 1,158억 달러(+103%), 순이익 653억 달러. Vera Rubin 출하 시작. 다만 "10-Q는 수 주 안에 내겠다"고 밝혔어요.</p><span class="src mute">SEC 8-K 실적 보도자료·CFO 코멘터리</span></div></li>
+     <li class="hot"><span class="d">11.22</span><span class="dot"></span><div><b>이사회, 만장일치로 젠슨 황 복귀 결정</b><p>"미국 정부 고위급의 의견을 들었고 국가안보 위험이 없다고 확신한다"고 밝혔어요. 조사는 끝까지 진행하고, 국가안보·수출통제 위원회와 최고준법책임자(CCO) 자리를 새로 만들어요.</p><span class="src mute">SEC 8-K (2026.11.23)</span></div></li>
+     <li><span class="d">12.01~03</span><span class="dot"></span><div><b>의회 청문회</b><p>하원 외교위원회와 상원 은행위원회에서 수출통제 준수 여부를 집중 추궁받았어요. 황 CEO는 엔비디아 칩이 들어간 컴퓨터가 중국으로 밀반입되고 있다고 인정하면서도, 엔비디아의 직접 출하가 아니라 유통망 아래쪽에서 일어난 일이라고 주장했어요.</p><span class="src mute">알자지라·OPB·PBS 보도</span></div></li>
+     <li class="bad"><span class="d">12.04</span><span class="dot"></span><div><b>10-Q 제출 연기, "내부통제 중대한 취약점" 공시</b><p>2026 회계연도 내부통제가 유효했다는 경영진 결론과 감사인(PwC)의 내부통제 감사의견을 "더 이상 신뢰하지 말라"고 밝혔어요. 이날 주가는 약 7.8% 내렸어요.</p><span class="src mute">SEC NT 10-Q · 모틀리풀 보도</span></div></li>
+     <li><span class="d">12.09</span><span class="dot"></span><div><b>연장된 10-Q 제출 기한</b><p>규정상 원래 기한에서 5일 연장돼요. 이날 실제로 10-Q가 나오는지가 다음 관전 포인트예요.</p><span class="src mute">SEC Rule 12b-25</span></div></li>
+    </ol>
+   </div>
+   <div class="warn"><b>이 글의 숫자에 대해:</b> 3분기 재무제표는 실적 보도자료에 실린 <b>미감사·미검토</b> 수치예요. 원래는 감사인의 분기 검토를 거친 10-Q로 확정되는데, 그 10-Q가 아직 나오지 않았어요. 10-Q에서 숫자가 바뀌면 이 글도 고칠게요.</div>
+  </section>
+
+  <!-- 1. OWNERSHIP -->
+  <section id="own">
+   <span class="kicker">1. 지분 구조</span>
+   <h2>창업자 지분 3.6%. 그래서 이사회가 CEO를 내보낼 수 있었어요</h2>
+   <p>젠슨 황의 지분은 3.58%예요. 최대주주는 블랙록(7.43%)과 뱅가드(7.31%) 같은 인덱스 운용사고, 80% 넘게는 수많은 기관과 개인이 나눠 갖고 있어요. 차등의결권(창업자에게 의결권을 더 주는 주식)도 없어요. 창업자라도 이사회가 사임을 받아들이고 다시 불러들이는 구조예요. 11월의 사건이 그걸 보여줬어요.</p>
+   <div class="fig">
+    <p class="t">엔비디아 지분도</p>
+    <p class="s">주주는 2026.3.23 기준(2026 주주총회 안내서), 투자회사는 2026.9.30 기준(13F)</p>
+    <div class="own">
+     <div class="chain">
+      <div class="subs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+       <div class="ent"><b>블랙록 7.43%</b><small>인덱스·운용사</small></div>
+       <div class="ent"><b>뱅가드 7.31%</b><small>인덱스·운용사</small></div>
+       <div class="ent"><b>젠슨 황 3.58%</b><small>창업자·CEO, 8.7억주</small></div>
+      </div>
+      <div class="arrow">보통주 1종류, 1주 1표</div>
+      <div class="ent core"><b>NVIDIA Corporation</b><small>나스닥 상장 · 미국 델라웨어 법인</small></div>
+      <div class="arrow">주요 종속회사 (모두 100%)</div>
+      <div class="subs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+       <div class="ent"><b>멜라녹스</b><small>이스라엘. 네트워킹 (2020년 인수)</small></div>
+       <div class="ent"><b>NVIDIA International</b><small>미국 델라웨어</small></div>
+       <div class="ent"><b>NVIDIA Singapore</b><small>싱가포르</small></div>
+      </div>
+      <div class="arrow">주요 투자 상장사 (13F, 9월 말 평가액)</div>
+      <div class="subs">
+       <div class="ent inv"><b>스페이스X 197억$</b><small>Class A 1.3억주</small></div>
+       <div class="ent inv"><b>인텔 194억$</b><small>보통주 1.6억주</small></div>
+       <div class="ent inv"><b>코어위브 41억$</b><small>GPU 클라우드. 고객이기도 해요</small></div>
+       <div class="ent inv"><b>코히어런트·시놉시스 등</b><small>광모듈·설계SW·노키아·네비우스</small></div>
+      </div>
+     </div>
+     <div>
+      <p class="t" style="font-size:16px">누가 엔비디아를 갖고 있나</p>
+      <div class="stack" role="img" aria-label="블랙록 7.43%, 뱅가드 7.31%, 젠슨 황 3.58%, 기타 임원·이사 0.36%, 기타 81.32%">
+       <span style="width:7.43%;background:#3E4DA8"></span><span style="width:7.31%;background:#8D97D6"></span><span style="width:3.58%;background:#F2B33D"></span><span style="width:.36%;background:#B57A0E"></span><span style="width:81.32%;background:#EFE5CC"></span>
+      </div>
+      <ul class="holders">
+       <li><span><i style="background:#3E4DA8"></i>블랙록</span><b>7.43%</b></li>
+       <li><span><i style="background:#8D97D6"></i>뱅가드</span><b>7.31%</b></li>
+       <li><span><i style="background:#F2B33D"></i>젠슨 황 (가족 신탁·재단 포함)</span><b>3.58%</b></li>
+       <li><span><i style="background:#B57A0E"></i>다른 임원·이사 13명</span><b>0.36%</b></li>
+       <li><span><i style="background:#EFE5CC"></i>기타 기관·개인</span><b>81.32%</b></li>
+      </ul>
+      <div class="note"><div class="h">🔍 회계사의 돋보기 · 투자처가 곧 고객</div>
+       <p>엔비디아가 가진 투자 주식은 상장사 442억 달러, 비상장사 655억 달러예요. 비상장 투자는 CFO 코멘터리 표현으로 "프런티어 AI 랩, 인프라 금융사" 중심이에요. 코어위브·네비우스처럼 투자한 회사가 엔비디아 칩을 사는 고객인 경우가 있어요. 돈이 엔비디아 → 투자처 → 다시 엔비디아 매출로 도는 구조라, 시장에서 "순환 거래" 논란이 나오는 지점이에요.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 2. BUSINESS -->
+  <section id="biz">
+   <span class="kicker">2. 돈 버는 방식</span>
+   <h2>사업부 두 개, 그중 하나가 매출의 92%를 벌어요</h2>
+   <p>엔비디아는 공시상 사업부(보고부문)를 <b>컴퓨트&네트워킹</b>과 <b>그래픽스</b> 두 개로 나눠요. 데이터센터용 GPU·네트워킹·자율주행이 앞쪽이고, 게임용 GeForce와 워크스테이션용 RTX가 뒤쪽이에요. 이번 분기부터 시장 구분은 <b>데이터센터</b>와 <b>엣지 컴퓨팅</b>(PC·게임·자동차·로봇) 두 개로 바뀌었어요.</p>
+
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>보고부문</th><th>3분기 매출</th><th>매출 비중</th><th>전년 대비</th><th>영업이익률 <small style="display:inline">(2분기)</small></th></tr></thead>
+    <tbody>
+     <tr class="hl"><td>컴퓨트&네트워킹<small>데이터센터 GPU·CPU·네트워킹, 자동차</small></td><td>1,060억$</td><td>91.5%</td><td>+108%</td><td>71.0%</td></tr>
+     <tr><td>그래픽스<small>GeForce, RTX 워크스테이션</small></td><td>98억$</td><td>8.5%</td><td>+62%</td><td>49.2%</td></tr>
+     <tr><td>합계</td><td>1,158억$</td><td>100%</td><td>+103%</td><td>66.2% <small style="display:inline">(회사 전체)</small></td></tr>
+    </tbody></table></div>
+   <p class="small mute">부문 영업이익은 10-Q 주석에만 나와요. 3분기 10-Q가 아직 나오지 않아서, 공시된 가장 최근 값인 2분기(5~7월) 부문 영업이익률을 적었어요. 2분기 부문 영업이익은 컴퓨트&네트워킹 627억 달러, 그래픽스 39억 달러예요. 부문 이익에는 주식보상비용 등 일부 공통비가 빠져 있어서, 합치면 회사 전체 영업이익보다 커요.</p>
+
+   <div class="fig">
+    <p class="t">분기 매출과 영업이익률</p>
+    <p class="s">GAAP 연결, 3개월 실적. 막대는 매출(억 달러), 선은 영업이익률. 엔비디아 회계연도는 1월 말 결산(FY27 3분기 = 2026년 8~10월)</p>
+    <div class="scroll"><svg id="qtr" viewBox="0 0 900 330" role="img" aria-label="분기 매출과 영업이익률 추이"></svg></div>
+    <p class="cap">FY26 4분기는 10-K 연간 실적에서 3분기 누적을 빼서, FY27 1분기는 SEC XBRL 공시값으로 계산했어요.</p>
+   </div>
+
+   <div class="fig">
+    <p class="t">어디에 팔았나: 고객 본사 소재지별 매출</p>
+    <p class="s">3분기, 억 달러. 직접 고객의 본사 기준이라 최종 사용처와는 달라요</p>
+    <div class="scroll"><svg id="geo" viewBox="0 0 900 120" role="img" aria-label="미국 729억, 대만 303억, 중국·홍콩 111억, 기타 16억"></svg></div>
+   </div>
+   <div class="notes">
+    <div class="note"><div class="h">🔍 회계사의 돋보기 · 대만 매출이 2.2배</div>
+     <p>대만 본사 고객 매출이 1년 전 138억에서 303억 달러로 늘었어요. 엔비디아의 랙을 조립하는 대만 ODM(위탁생산) 업체들이 직접 고객이기 때문이에요. NT 10-Q에서 엔비디아가 "대만에서의 통제 품목 출하가 미국 규정에 맞았는지 재검토 중"이라고 밝힌 게 이 숫자와 겹쳐 보이는 부분이에요.</p></div>
+    <div class="note"><div class="h">🔍 회계사의 돋보기 · 중국은 "0"으로 가정</div>
+     <p>3분기 중국 데이터센터용 호퍼(Hopper) 출하는 24억 달러였어요. 하지만 4분기 가이던스(1,300억 달러 ±3%)에는 중국 데이터센터 컴퓨트 매출을 아예 넣지 않았어요. IDC에 따르면 2026년 상반기 중국 AI 가속기 시장에서 엔비디아 점유율은 34%, 화웨이는 28%까지 올라왔어요.</p></div>
+   </div>
+  </section>
+
+  <!-- 3. IS -->
+  <section id="is">
+   <span class="kicker">3. 손익계산서 · FY27 3분기 (3개월)</span>
+   <h2>1,158억 달러가 653억 달러의 순이익이 되기까지</h2>
+   <div class="fig">
+    <p class="t">손익 흐름도</p>
+    <p class="s">GAAP 연결, 단위 억 달러. 띠의 굵기가 금액이에요</p>
+    <div class="scroll"><svg id="sankey" viewBox="0 0 1060 470" role="img" aria-label="매출 1,158억에서 매출원가 292억, 연구개발비 75억, 판관비 17억을 빼면 영업이익 775억, 기타수익 15억을 더하고 법인세 137억을 빼면 순이익 653억"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>매출·이익</span><span><i style="background:#F2B33D"></i>영업비용</span><span><i style="background:#8D97D6"></i>기타수익(유입)</span><span><i style="background:#B57A0E"></i>법인세</span></div>
+   </div>
+   <p>매출원가율 25%, 연구개발비 6%, 판관비 1.5%. 영업비용이 매출의 8%밖에 안 되는 회사예요. 매출이 1년 사이 두 배가 되는 동안 영업비용은 57% 늘었어요. 매출이 비용보다 빨리 크면서 이익률이 계속 올라가는 "영업 레버리지"가 그대로 보여요.</p>
+   <div class="notes">
+    <div class="note"><div class="h">🔍 회계사의 돋보기 · 9개월 순이익의 14%는 주식 평가이익</div>
+     <p>9개월 누적 "기타수익" 256억 달러 중 255억 달러가 투자 주식 평가·처분이익이에요. 9개월 순이익 1,833억 달러 중 세전 기준 14%가 본업이 아니라 투자 주식에서 나온 셈이에요. 그래서 엔비디아는 이 손익을 뺀 비GAAP 이익을 따로 보여줘요. 3분기만 보면 상장주식 +28억, 비상장주식 −10억(손상 18억 포함)이에요.</p></div>
+    <div class="note"><div class="h">🔍 회계사의 돋보기 · 4분기 매출총이익률은 내려가요</div>
+     <p>가이던스상 4분기 매출총이익률은 71~72%로, 3분기(74.8%)보다 3%p 안팎 낮아요. 새 제품 Vera Rubin을 처음 대량으로 만들 때는 수율과 원가가 안정되지 않아서예요. 4분기는 한 주가 더 있는 14주짜리 분기라 매출 비교 때도 감안해야 해요.</p></div>
+   </div>
+  </section>
+
+  <!-- 4. BS -->
+  <section id="bs">
+   <span class="kicker">4. 재무상태표 · 2026.10.25</span>
+   <h2>9개월 만에 자산 1.8배. 가장 많이 는 건 "받을 돈"과 "투자 주식"이에요</h2>
+   <div class="fig">
+    <p class="s">GAAP 연결, 단위 억 달러. 칸의 넓이가 금액이고, 괄호는 회계연도 초(2026.1.25) 대비 변화예요</p>
+    <div class="scroll"><svg id="bs-map" viewBox="0 0 960 470" role="img" aria-label="자산 3,722억 달러, 부채 1,055억, 자본 2,667억"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>자산</span><span><i style="background:#D9D6E4"></i>부채</span><span><i style="background:#F2B33D"></i>자본</span></div>
+    <p class="cap">현금·채권 = 현금성자산 + 시장성 채무증권. 영업권·무형 = 영업권 + 무형자산. 기타 자산 = 이연법인세자산, 리스자산, 선급금 등.</p>
+   </div>
+   <div class="notes">
+    <div class="note"><div class="h">🔍 회계사의 돋보기 · 매출채권 회수기간 64일</div>
+     <p>매출채권이 384억에서 810억 달러로 늘었어요. 회수기간(DSO)도 전 분기 60일에서 64일로 길어졌어요. 회사는 "신용등급 좋은 일부 고객과의 다분기 대형 계약에 결제 기간을 늘려줬다"고 설명했어요. 매출 두 곳이 매출채권의 18%·17%를 차지해요. 잘 팔리는 회사가 결제 기간을 늘려준다는 건, 고객의 자금 사정도 함께 봐야 한다는 신호예요.</p></div>
+    <div class="note"><div class="h">🔍 회계사의 돋보기 · 원재료 재고 4.2배</div>
+     <p>재고 397억 달러 중 원재료가 158억 달러로, 연초(38억)의 4.2배예요. Rubin 양산을 앞두고 HBM 같은 부품을 미리 쌓아 둔 거예요. 3분기에도 재고 평가손실 6.8억 달러를 매출원가에 반영했어요. 세대교체가 빠른 회사라 재고는 늘 "다음 분기의 손실 후보"예요.</p></div>
+   </div>
+  </section>
+
+  <!-- 5. CF -->
+  <section id="cf">
+   <span class="kicker">5. 현금흐름표 · FY27 3분기 (3개월)</span>
+   <h2>번 돈 483억 달러, 주주에게 돌려준 돈 281억 달러</h2>
+   <div class="fig">
+    <p class="s">현금및현금성자산 기준, 단위 억 달러</p>
+    <div class="scroll"><svg id="wf" viewBox="0 0 960 400" role="img" aria-label="7월 말 현금 224억, 영업활동 +483, 설비투자 −44, 채권 순매도 +98, 주식 투자 −134, 인수 −27, 자사주 −221, 배당 −60, 기타 재무 −28, 10월 말 현금 291억"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>기초·기말 현금</span><span><i style="background:#8D97D6"></i>들어온 돈</span><span><i style="background:#F2B33D"></i>나간 돈</span></div>
+    <p class="cap">잉여현금흐름(FCF) 438억 = 영업활동 483억 − 설비투자 44억 − 설비 원금상환 0.5억. "기타 재무"는 직원 주식보상 관련 세금 납부 17억, 사채 상환 10억 등이에요.</p>
+   </div>
+   <p>3분기 영업활동 현금흐름은 483억 달러로 전 분기(241억)의 두 배예요. 회사는 미국 연방 법인세 납부 시점 차이를 이유로 들었어요. 순이익(653억)보다는 적은데, 매출채권(−181억)과 재고(−81억)에 현금이 묶였기 때문이에요.</p>
+   <p>눈에 띄는 건 배당이에요. 3분기 배당금 지급액이 60억 달러로, 1년 전(2.4억)의 25배예요. 분기 주당배당금을 0.01달러에서 0.25달러로 올렸기 때문이에요. 자사주 매입 221억 달러를 더해 3분기에만 281억 달러를 주주에게 돌려줬고, 남은 자사주 매입 한도는 2,273억 달러예요.</p>
+  </section>
+
+  <!-- 6. OFF BALANCE -->
+  <section id="off">
+   <span class="kicker">6. 돈의 순환 · 이 글의 핵심</span>
+   <h2>엔비디아는 칩만 팔지 않아요. 칩을 살 돈과 그 뒤의 위험까지 떠안아요</h2>
+   <p>이번 분기 엔비디아 공시에서 회계사가 가장 오래 본 부분이에요. 매출 숫자만 보면 "AI 수요가 엄청나다"로 끝나요. 그런데 주석과 CFO 코멘터리를 같이 읽으면 다른 그림이 보여요. <b>엔비디아가 고객에게 돈을 넣고(투자), 고객이 그 돈으로 엔비디아 칩을 사고, 고객이 못 쓰는 용량은 엔비디아가 되사 주고(약정), 고객이 임대료를 못 내면 엔비디아가 대신 내주는(보증)</b> 구조예요.</p>
+   <p>흔히 "순환출자"라고 부르지만, 엄밀히 순환출자는 A→B→C→A처럼 <b>지분</b>이 돌고 도는 구조예요. 엔비디아의 경우는 공급자가 고객의 구매 자금과 신용을 대 주는 <b>벤더 파이낸싱</b>, 시장 표현으로는 <b>"순환 거래(circular deal)"</b>에 가까워요. 2000년 닷컴 버블 때 통신장비 회사들이 고객사에 돈을 빌려주고 장비를 팔다가, 고객사가 무너지자 손실을 같이 떠안은 일이 있었어요. 그래서 시장이 이 구조에 민감한 거예요.</p>
+
+   <div class="fig">
+    <p class="t">돈이 도는 길</p>
+    <p class="s">2026.10.25 기준, 억 달러. 숫자는 최대 금액이고, 대부분은 아직 재무상태표에 없어요</p>
+    <div class="scroll"><svg id="loop" viewBox="0 60 960 370" role="img" aria-label="엔비디아가 고객에게 지분투자 1,097억과 투자 약정 200억, 남는 용량 되사주기 약정 600억, 임대인에게 지급보증 1,180억, 공급사에게 공급 약정 3,900억을 하고, 고객은 칩을 사서 엔비디아 매출이 되는 구조"></svg></div>
+    <p class="cap">고객 이름은 공시와 13F에 나온 곳만 적었어요. 엔비디아는 비상장 투자처의 이름을 공시하지 않아요. 코어위브·네비우스는 13F상 보유 종목이면서 GPU 클라우드 회사예요.</p>
+   </div>
+
+   <h3>왜 이런 구조가 생겼나: 하이퍼스케일 +71%, AI 클라우드 +195%</h3>
+   <p>엔비디아 데이터센터 매출은 두 종류의 고객으로 나뉘어요. <b>하이퍼스케일</b>은 아마존(AWS), 마이크로소프트(애저), 구글, 메타처럼 전 세계에 초대형 데이터센터를 직접 짓고 운영하는 빅테크예요. 엔비디아는 구체적인 고객 명단을 공시하지 않지만, 보통 이 회사들을 가리켜요. 이 회사들은 신용등급이 높고 현금도 많아서 칩값을 스스로 낼 수 있어요.</p>
+   <p>반면 <b>AI 클라우드(네오클라우드)</b>는 코어위브처럼 GPU 임대만 전문으로 하는 신생 클라우드 회사, 그리고 오픈AI 같은 AI 모델 회사예요. 3분기 성장률을 보면 하이퍼스케일이 1년 전보다 71% 늘 때 AI 클라우드·산업·기업 매출은 <b>195%</b> 늘었어요. 성장의 무게중심이 돈이 덜 넉넉한 고객 쪽으로 옮겨 가고 있어요.</p>
+   <p>엔비디아도 이걸 숨기지 않아요. CFO 코멘터리에 이렇게 적었어요. "네오클라우드와 프런티어 랩은 엄청난 수요를 보고 있지만, 상당수는 <b>재무상태표와 장기 신용도가 감당할 수 있는 것보다 빠르게 성장</b>하고 있다. 이에 대응해 우리는 일부 고객이 부지·전력·데이터센터를 확보하도록 돕는 계약을 맺었다." 고객의 신용이 부족한 만큼을 엔비디아가 메워 주고 있다는 뜻이에요.</p>
+
+   <h3>다섯 가지 장치, 하나씩 뜯어보기</h3>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>장치</th><th>금액</th><th>장부에 있나</th><th>언제 손실이 되나</th></tr></thead>
+    <tbody>
+     <tr><td>지분 투자<small>상장 442억(코어위브·인텔·스페이스X 등) + 비상장 655억(프런티어 랩·인프라 금융사 등)</small></td><td>1,097억$<small>추가 투자 약정 200억</small></td><td>있음<small>공정가치·손상 평가</small></td><td style="text-align:left"><small style="font-size:13.5px">투자처 가치가 떨어지면 바로 손익계산서 "기타손익"에 손실로 잡혀요. 3분기에도 비상장 주식 손상 18억 달러를 반영했어요.</small></td></tr>
+     <tr class="hl"><td>남는 용량 되사주기<small>네오클라우드 약정 320억 + 클라우드 서비스 약정 280억</small></td><td>600억$</td><td>없음</td><td style="text-align:left"><small style="font-size:13.5px">고객이 엔비디아 칩으로 데이터센터를 지으면, 남는 연산 용량을 엔비디아가 보통 6년간 쓰기로 약속해요. 2분기 10-Q에 따르면 고객은 <b>언제든 엔비디아에 대한 제공을 멈추고 더 비싼 값에 다른 고객에게 팔 수 있어요.</b> 수요가 좋을 땐 고객이 가져가고, 나쁠 땐 엔비디아가 사 주는 구조예요.</small></td></tr>
+     <tr class="hl"><td>지급보증<small>SB에너지(오픈AI 데이터센터) 1,050억 + 네오클라우드 부지·전력 35억 + 전력·시스템 95억</small></td><td>1,180억$</td><td>사실상 없음<small>공정가치 "중요하지 않음"</small></td><td style="text-align:left"><small style="font-size:13.5px">고객이 임대료·전력비를 못 내면 엔비디아가 정해진 범위에서 대신 내요. 지금까지 실제로 낸 돈은 0이에요.</small></td></tr>
+     <tr><td>공급 약정<small>주로 다년간 메모리(HBM 등) 구매</small></td><td>3,900억$<small>내년(FY28)에만 2,030억</small></td><td>없음</td><td style="text-align:left"><small style="font-size:13.5px">수요가 꺾여도 사야 해요. 쓸 데 없는 물량은 재고 평가손실이나 "구매약정 손실"로 비용이 돼요.</small></td></tr>
+     <tr><td>데이터센터 임차<small>아직 시작 안 된 최장 20년 임차</small></td><td>740억$<small>2032년 이후 630억</small></td><td>없음<small>임차 개시 때 리스부채로</small></td><td style="text-align:left"><small style="font-size:13.5px">회사는 연구개발용이라고 설명하고, 일부는 제3자에게 넘길 수 있다고 했어요.</small></td></tr>
+    </tbody></table></div>
+   <p class="small mute">여기에 더해 2026년 8월 엔비디아는 대형 자본 제공자들과 5,000억 달러 이상의 AI 인프라 금융 플랫폼을 만드는 양해각서(MOU)를 맺었고, 선택에 따라 일부 프로젝트에 "제한적인 잔존가치 보장"을 할 수 있다고 밝혔어요. 아직 확정 계약은 아니에요.</p>
+   <p>공급 약정 3,900억 달러는 지난 SK하이닉스 글과 이어지는 숫자예요. 하이닉스가 "향후 물량이 사실상 다 팔렸다"고 말할 수 있는 근거가 바로 이런 다년 구매 약정이에요. <b>같은 계약이 하이닉스에게는 "매출 가시성", 엔비디아에게는 "수요가 꺾여도 사야 하는 돈"</b>이에요.</p>
+
+   <div class="fig">
+    <p class="t">장부 밖 약정·보증의 크기</p>
+    <p class="s">2026.10.25 기준, 억 달러. 빨간 선은 재무상태표에 실제로 잡힌 부채 총계예요</p>
+    <div class="scroll"><svg id="off-bar" viewBox="0 0 900 330" role="img" aria-label="공급·생산능력 3,900억, SB에너지 보증 1,050억, 미개시 데이터센터 임차 740억, 네오클라우드 약정 320억, 클라우드 서비스 280억, 지분투자 200억, 기타 보증 130억, 설비투자 60억"></svg></div>
+   </div>
+
+   <h3>가장 큰 숫자, 오픈AI 데이터센터 보증 1,050억 달러를 자세히</h3>
+   <div class="big3">
+    <div><b>4.25GW · 9개 동</b><span>미국 오하이오주 SB에너지 캠퍼스. 오픈AI가 20년간 임차하고, 원칙적으로 엔비디아 장비만 들어가요.</span></div>
+    <div><b>2029 회계연도부터</b><span>건물이 하나씩 완공돼 임대가 시작될 때마다 보증이 단계적으로 발효돼요. 지금 당장은 발효된 금액이 없어요.</span></div>
+    <div><b>최대 1,050억$</b><span>임대료·전력비의 "정해진 일부"만 보증해요. 오픈AI가 임대료를 낼수록 줄어들고, 신용등급이 충분히 오르면 끝나요.</span></div>
+   </div>
+   <p>보증의 대가는 "그 캠퍼스를 엔비디아 장비로만 채운다"는 약속이에요. 즉 엔비디아는 <b>미래 매출을 확보하는 대가로 고객의 신용 위험을 산 셈</b>이에요. 게다가 엔비디아는 같은 캠퍼스에 3.8GW를 더 보증할 수 있는 옵션도 갖고 있어요. 좋게 보면 장기 매출 확보, 나쁘게 보면 위험이 한 고객에게 더 쌓일 수 있는 구조예요.</p>
+
+   <div class="mw"><div class="h">🔍 회계사의 돋보기 · 이 구조에서 회계사가 확인하고 싶은 세 가지</div>
+    <ol>
+     <li><b>되사 주는 돈은 비용일까, 매출 차감일까.</b> 회계기준(미국 ASC 606)에는 "고객에게 지급할 대가"라는 규정이 있어요. 칩을 사 간 고객에게 엔비디아가 다시 돈을 낼 때, 그 대가로 <b>별도의 서비스를 공정한 가격에</b> 받으면 비용이고, 그렇지 않으면 <b>매출에서 빼야</b> 해요. 엔비디아는 사들인 용량을 연구개발에 쓴다고 설명해요. 약정 규모(600억)가 커질수록 이 판단이 매출 숫자에 주는 영향도 커져요.</li>
+     <li><b>보증의 장부 가치는 왜 거의 0일까.</b> 네오클라우드 보증은 "신용파생상품"으로 분류돼 공정가치로 평가하는데, 회사는 그 금액이 "중요하지 않다"고 했어요. 고객이 망할 확률을 낮게 본다는 뜻이에요. 최대 노출액과 장부 금액의 차이가 클수록, 확률에 대한 가정이 바뀌는 순간 손익이 크게 흔들릴 수 있어요.</li>
+     <li><b>투자 이익과 매출이 같은 방향으로 움직여요.</b> 9개월 누적 투자주식 이익 255억 달러는 AI 기업 가치가 오를 때 생겨요. AI 업황이 꺾이면 고객의 주문 감소(매출↓), 투자 주식 손실(기타손익↓), 약정·보증 비용(영업비용↑)이 <b>한꺼번에</b> 와요. 회계사들은 이런 걸 "위험이 서로 상관돼 있다"고 표현해요. 따로 볼 때보다 합쳐서 볼 때 훨씬 커져요.</li>
+    </ol>
+   </div>
+
+   <h3>최악의 경우, 엔비디아는 어떤 입장이 될까</h3>
+   <p>예측이 아니라 <b>"이 정도로 나빠지면 숫자가 이 정도 움직인다"</b>를 보기 위한 스트레스 테스트예요. 가정은 제가 임의로 정한 값이고, 세금 효과는 무시했어요.</p>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>가정: AI 투자 사이클이 크게 꺾인다면</th><th>노출액</th><th>가정</th><th>손실</th></tr></thead>
+    <tbody>
+     <tr><td>투자 주식 가치 하락<small>상장 + 비상장</small></td><td>1,097억</td><td>−50%</td><td>−549억</td></tr>
+     <tr><td>공급 약정 중 남는 물량<small>FY28 이후 3,210억</small></td><td>3,210억</td><td>20% 과잉 × 절반 손실</td><td>−321억</td></tr>
+     <tr><td>되사주기 약정에서 쓸모없는 용량<small>네오클라우드 + 클라우드 서비스</small></td><td>600억</td><td>50%</td><td>−300억</td></tr>
+     <tr><td>매출채권 떼임</td><td>810억</td><td>10%</td><td>−81억</td></tr>
+     <tr><td>지금 발효 가능한 보증 전액 이행<small>네오클라우드 35 + 전력·시스템 95</small></td><td>130억</td><td>100%</td><td>−130억</td></tr>
+     <tr class="hl"><td><b>소계 (1~2년 안에 올 수 있는 손실)</b></td><td></td><td></td><td><b>−1,381억</b></td></tr>
+     <tr><td>오픈AI 데이터센터 보증 최대치<small>2029 회계연도 이후 단계적으로, 정해진 일부 한정</small></td><td>1,050억</td><td>100% (극단)</td><td>−1,050억</td></tr>
+     <tr class="hl"><td><b>합계 (극단적 최악)</b></td><td></td><td></td><td><b>−2,431억</b></td></tr>
+    </tbody></table></div>
+   <div class="fig">
+    <p class="t">손실과 체력 비교</p>
+    <p class="s">억 달러. 손실은 위 스트레스 테스트 가정값</p>
+    <div class="scroll"><svg id="stress" viewBox="0 0 900 250" role="img" aria-label="1~2년 손실 1,381억, 극단적 최악 2,431억, 최근 4개 분기 순이익 2,263억, 자본 2,667억, 현금·채권 535억"></svg></div>
+   </div>
+   <div class="tip"><b class="h">회계사의 한마디: 망하진 않아요. 그런데 "숫자의 질"이 문제예요</b>
+    <p><b>1) 엔비디아가 버티지 못할 수준은 아니에요.</b> 극단적인 가정을 다 합친 2,431억 달러는 최근 1년 순이익(2,263억)과 비슷하고, 자본(2,667억)보다 작아요. 게다가 오픈AI 보증은 2029년 이후 20년에 걸쳐 나뉘어 오는 돈이에요. 엔비디아의 생존이 걸린 문제는 아니에요.</p>
+    <p><b>2) 진짜 위험은 "좋을 때 숫자가 실제보다 좋아 보이고, 나쁠 때 실제보다 나빠 보이는" 구조예요.</b> 업황이 좋을 때 엔비디아는 고객에게 넣은 돈으로 매출을 만들고, 그 고객 주식 가치가 오르면서 투자 이익까지 챙겨요. 꺾일 때는 정확히 반대로 매출 감소, 투자 손실, 약정 비용이 한 분기에 같이 와요. 이익률 67%짜리 회사의 이익이 몇 분기 만에 반토막 날 수 있는 경로예요.</p>
+    <p><b>3) 그래서 주가가 먼저 반응해요.</b> 시장이 엔비디아에 PER 15배를 주는 건 "이 이익이 계속된다"는 믿음 때문이에요. 이 구조가 드러나는 순간 시장은 "고객이 진짜 돈을 내고 산 매출이 얼마인가"를 묻기 시작해요. 실제 손실이 나기 전에 배수(PER)가 먼저 줄 수 있어요.</p>
+    <p><b>그래서 제가 분기마다 볼 숫자는 이거예요.</b> ① 되사주기 약정(600억)과 보증(1,180억)이 매출보다 빨리 느는지 ② 투자 주식 손상이 커지는지 ③ AI 클라우드 매출 비중이 계속 느는지 ④ 고객 매출채권 회수기간(64일)이 길어지는지.</p>
+   </div>
+  </section>
+
+  <!-- 7. VALUATION -->
+  <section id="val">
+   <span class="kicker">7. 밸류에이션</span>
+   <h2>PER 14.8배. 공급사 SK하이닉스(4.7배)의 세 배예요</h2>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>지표</th><th>값</th><th>계산 방법</th></tr></thead>
+    <tbody>
+     <tr><td>주가</td><td>138.81$</td><td><small>2026.12.04 종가, 하루 −7.8% (모틀리풀 보도)</small></td></tr>
+     <tr><td>시가총액</td><td>약 3조 3,460억$</td><td><small>주가 × 3분기 가중평균 기본주식수 241.1억주</small></td></tr>
+     <tr class="hl"><td>PER (최근 4개 분기)</td><td>14.8배</td><td><small>시가총액 ÷ FY26 4분기~FY27 3분기 순이익 2,263억$</small></td></tr>
+     <tr><td>PBR</td><td>12.5배</td><td><small>시가총액 ÷ 자본 2,667억$</small></td></tr>
+     <tr><td>ROE (최근 4개 분기)</td><td>약 107%</td><td><small>순이익 2,263억$ ÷ 평균 자본 (2026.1.25·10.25)</small></td></tr>
+     <tr><td>순현금</td><td>211억$</td><td><small>현금·채권 535억 − 차입금 324억 (투자 주식 1,097억 제외)</small></td></tr>
+     <tr><td>EV (기업가치)</td><td>약 3조 3,250억$</td><td><small>시가총액 − 순현금</small></td></tr>
+     <tr class="hl"><td>EV/EBITDA</td><td>10.6배</td><td><small>3분기 EBITDA 788억 (영업이익 775 + 감가상각 13) × 4로 연환산</small></td></tr>
+     <tr><td>EV/영업이익 (최근 4개 분기)</td><td>13.9배</td><td><small>영업이익 2,391억$</small></td></tr>
+     <tr><td>FCF 수익률 (9개월)</td><td>3.4%</td><td><small>9개월 FCF 1,137억$ ÷ 시가총액 (연환산 안 함)</small></td></tr>
+     <tr><td>배당수익률</td><td>0.72%</td><td><small>분기 0.25$ × 4 ÷ 주가</small></td></tr>
+     <tr><td>부채비율</td><td>39.6%</td><td><small>부채 1,055억 ÷ 자본 2,667억</small></td></tr>
+    </tbody></table></div>
+   <div class="tip"><b class="h">회계사의 한마디</b>
+    <p>재밌는 숫자가 하나 있어요. 이번 분기 영업이익률은 <b>SK하이닉스 79.7%, 엔비디아 66.9%</b>로, 공급사가 고객보다 높아요. 그런데 시장은 엔비디아에 세 배 높은 PER을 줘요. 메모리는 가격이 꺾이면 이익이 같이 꺾이는 "사이클" 사업이고, 엔비디아는 CUDA 생태계와 랙 단위 설계로 고객을 묶어 두는 "플랫폼" 사업이라고 보기 때문이에요.</p>
+    <p>다만 이번 분기에는 할인 요인이 하나 붙었어요. 숫자를 만드는 내부통제가 흔들렸다는 것, 그리고 장부 밖 약정이 매출 성장보다 빨리 커지고 있다는 것. 밸류에이션 배수가 이 두 가지를 어떻게 반영하는지가 앞으로 볼 지점이에요.</p>
+   </div>
+  </section>
+
+  <!-- 8. INDUSTRY -->
+  <section id="comp">
+   <span class="kicker">8. 산업과 경쟁사</span>
+   <h2>경쟁사가 두 배씩 크는데도, 격차는 오히려 벌어졌어요</h2>
+   <p>AI 가속기 시장에서 엔비디아의 경쟁자는 두 갈래예요. 같은 GPU를 파는 <b>AMD</b>, 그리고 구글 TPU처럼 빅테크가 직접 설계하는 맞춤형 칩(ASIC)을 만들어 주는 <b>브로드컴</b>이에요. 둘 다 1년 사이 매출이 두 배 넘게 늘었지만, 절대 금액으로는 엔비디아 데이터센터 매출이 여전히 수 배 커요.</p>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>최근 분기</th><th>AI·데이터센터 매출</th><th>전년 대비</th><th>영업이익률</th></tr></thead>
+    <tbody>
+     <tr class="hl"><td>엔비디아 데이터센터<small>FY27 3분기 (8~10월)</small></td><td>1,076억$</td><td>+110%</td><td>66.9% <small style="display:inline">(회사 전체)</small></td></tr>
+     <tr><td>AMD 데이터센터 부문<small>2026년 3분기 (7~9월)</small></td><td>85억$</td><td>+97%</td><td>약 34% <small style="display:inline">(부문)</small></td></tr>
+     <tr><td>브로드컴 AI 반도체<small>FY26 3분기 (5~7월)</small></td><td>167억$</td><td>+221%</td><td>미공시</td></tr>
+     <tr><td>SK하이닉스 (공급사)<small>2026년 3분기, 메모리 전체</small></td><td>약 718억$ <small style="display:inline">(104.6조원)</small></td><td>+328%</td><td>79.7%</td></tr>
+    </tbody></table></div>
+   <p class="small mute">분기 기간과 회계 기준이 회사마다 달라 단순 비교에는 한계가 있어요. 브로드컴은 다음 분기(8~10월) AI 반도체 매출을 217억 달러로 제시했어요. SK하이닉스 달러 환산은 3분기 평균 환율을 대략 1,457원으로 가정한 참고값이에요.</p>
+   <div class="notes">
+    <div class="note"><div class="h">강점</div>
+     <p><b>풀스택.</b> GPU, 자체 CPU(Vera), 네트워킹(멜라녹스에서 온 InfiniBand·Spectrum-X), 소프트웨어(CUDA)를 한 랙으로 묶어 팔아요. <b>속도.</b> Vera Rubin은 회사 표현으로 "역사상 가장 빠른 제품 램프"예요. <b>공급 확보.</b> 3,900억 달러 공급 약정은 경쟁사가 같은 부품을 구하기 어렵게 만드는 효과도 있어요.</p></div>
+    <div class="note"><div class="h">약점과 위험</div>
+     <p><b>거버넌스.</b> CEO 조사, 내부통제 취약점, 수출통제 조사가 동시에 진행 중이에요. <b>고객 집중.</b> 직접 고객 세 곳이 매출의 36%예요. <b>고객의 자체 칩.</b> 가장 큰 고객인 빅테크가 브로드컴과 자체 칩을 키우고 있어요. <b>중국.</b> 사실상 매출 전망에서 빠졌어요.</p></div>
+   </div>
+  </section>
+
+  <!-- 9. ISSUES -->
+  <section id="issue">
+   <span class="kicker">9. 주요 이슈</span>
+   <h2>회계사가 보는 이번 분기의 핵심: "중대한 취약점"</h2>
+   <div class="mw"><div class="h">🔍 회계사의 돋보기 · NT 10-Q를 쉽게 풀면</div>
+    <p>상장사는 재무제표만 내는 게 아니라, "이 숫자를 만드는 과정(내부통제)이 믿을 만하다"는 경영진의 결론과 감사인의 의견도 함께 내요. 엔비디아가 12월 4일에 밝힌 건 세 가지예요.</p>
+    <ol>
+     <li><b>중대한 취약점(material weakness) 2건.</b> 경영진이 "윗선의 모범(tone at the top)"을 세우지 못했고, 임원들이 이해관계를 회사에 신고하지 않았어요. 그래서 재무보고 담당자에게 정보가 제때 가지 않았고, 내부고발(Speak Up) 신고가 윗선으로 올라가지 않았다는 거예요.</li>
+     <li><b>과거 결론 철회.</b> 2026 회계연도(2026.1.25) 내부통제가 유효했다는 경영진 결론과 PwC의 내부통제 감사의견, 그리고 1·2분기 공시통제 결론을 "더 이상 신뢰하지 말라"고 했어요.</li>
+     <li><b>재무제표 재작성은 아님.</b> 지금까지 낸 재무제표 숫자가 틀렸다는 뜻은 아니에요. 다만 앞으로 틀린 숫자를 걸러내지 못할 "가능성"이 합리적으로 있다는 뜻이에요.</li>
+    </ol>
+    <p style="margin-top:8px">감사 현장에서 보면, 중대한 취약점의 원인이 "회계 처리 실수"가 아니라 <b>"경영진의 태도"</b>라는 점이 무거워요. 시스템이나 절차는 고치면 되지만, 문화는 시간이 걸리기 때문이에요. 다음 10-K에서 내부통제 감사의견이 "부적정"으로 나올 가능성도 열려 있어요.</p>
+   </div>
+   <div class="issues">
+    <div class="issue"><span class="tag neg">거버넌스</span><b>CEO 사임 11일 만의 복귀</b><p>이사회는 정부 고위급 의견을 듣고 "국가안보 위험이 없다"며 만장일치로 복귀시켰어요. 첫 독립 의장, 국가안보·수출통제 위원회, 최고준법책임자 신설로 견제 장치를 붙였어요.</p><span class="src">SEC 8-K 2026.11.12 · 11.23</span></div>
+    <div class="issue"><span class="tag neg">규제</span><b>수출통제 조사와 의회 청문회</b><p>회사는 대만에서의 통제 품목 출하가 규정에 맞았는지 재검토 중이라고 공시했어요. 의회 청문회 이후 공시 내용도 다시 들여다보고 있어요. 위반이 확인되면 벌금이 나올 수 있어요.</p><span class="src">SEC NT 10-Q · 알자지라 2026.12.02</span></div>
+    <div class="issue"><span class="tag pos">제품</span><b>Vera Rubin 출하 시작</b><p>코어위브, 구글 클라우드, 마이크로소프트 애저, 오라클 등에서 랙이 가동 중이에요. 4분기 가이던스는 매출 1,300억 달러 ±3%예요.</p><span class="src">SEC 8-K 실적 보도자료 2026.11.17</span></div>
+    <div class="issue"><span class="tag pos">주주환원</span><b>배당 25배, 자사주 한도 1,500억$ 증액</b><p>분기 배당을 주당 0.25달러로 올렸고, 9월에 자사주 매입 한도를 1,500억 달러 늘렸어요. 남은 한도 2,273억 달러는 FY28까지 쓸 계획이에요.</p><span class="src">CFO 코멘터리</span></div>
+    <div class="issue"><span class="tag neu">투자</span><b>허깅페이스 인수 합의, 그록 기술 라이선스</b><p>오픈소스 AI 플랫폼 허깅페이스 인수에 합의했어요(미완료). 올해 상반기에는 AI 추론칩 회사 그록과의 비독점 라이선스 대가로 29억 달러를 냈어요.</p><span class="src">실적 보도자료 · 2분기 10-Q</span></div>
+    <div class="issue"><span class="tag neu">재무</span><b>장부 밖 약정·보증 6,360억$</b><p>공급 약정 3,900억, 오픈AI 데이터센터 관련 보증 1,050억 등. 수요가 꺾이면 장부 밖 약속이 장부 안의 손실로 들어올 수 있어요.</p><span class="src">CFO 코멘터리</span></div>
+   </div>
+  </section>
+
+  <section>
+   <div class="tip"><b class="h">회계사의 한마디: 이 글의 결론</b>
+    <p>엔비디아의 이번 분기는 "숫자는 역대 최고, 숫자를 지키는 장치는 역대 최대 시험대"로 요약돼요. 매출 두 배, 영업이익률 67%, 분기 FCF 438억 달러는 진짜 체력이에요. 동시에 CEO 리스크, 내부통제, 수출통제, 장부 밖 약정이라는 네 개의 숙제가 한꺼번에 공시에 올라왔어요.</p>
+    <p>다음에 제가 볼 숫자는 세 가지예요. ① <b>12월 9일 10-Q</b>가 나오는지, 그리고 3분기 숫자가 보도자료와 같은지. ② <b>매출채권 회수기간(64일)과 원재료 재고</b>가 계속 늘어나는지. ③ <b>공급 약정·보증</b>이 매출보다 빨리 크는지. 숫자에는 이야기가 있고, 이번 분기 엔비디아의 이야기는 아직 끝나지 않았어요.</p>
+   </div>
+  </section>
+
+  <section id="src">
+   <span class="kicker">출처</span>
+   <h2 style="font-size:24px">이 글에 쓴 자료</h2>
+   <ol class="sources">
+    <li>NVIDIA, Form 8-K: FY27 3분기 실적 보도자료(Ex.99.1), CFO 코멘터리(Ex.99.2), 보충 재무정보(Ex.99.3), SEC, 2026.11.17 — <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">보도자료</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">CFO 코멘터리</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm">보충자료</a></li>
+    <li>NVIDIA, Form 12b-25 (NT 10-Q), SEC, 2026.12.04 — <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm">원문</a></li>
+    <li>NVIDIA, Form 8-K (CEO 사임, 2026.11.12) — <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm">원문</a> · (CEO 복귀, 2026.11.23) — <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm">원문</a></li>
+    <li>NVIDIA, Form 10-Q FY27 2분기 (부문 정보), SEC, 2026.8.26 — <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm">원문</a></li>
+    <li>NVIDIA, Form 10-K FY26 및 Exhibit 21 (종속회사), SEC, 2026.2.25 · SEC XBRL 분기 실적 데이터</li>
+    <li>NVIDIA, 2026 주주총회 안내서 (DEF 14A, 주주 현황), SEC, 2026.5.12 — <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm">원문</a></li>
+    <li>NVIDIA, Form 13F-HR (2026.9.30 보유 상장주식), SEC, 2026.11.16</li>
+    <li>Al Jazeera, "Nvidia's Huang denies sharing secrets: Key takeaways from Congress hearing", 2026.12.02 — <a href="https://www.aljazeera.com/news/2026/12/2/nvidias-huang-denies-sharing-secrets-key-takeaways-from-congress-hearing">링크</a></li>
+    <li>OPB(NPR), "Lawmakers describe 'willful blindness' by Nvidia's Huang about national security", 2026.12.02 — <a href="https://www.opb.org/article/2026/12/02/nvidia-ceo-tells-congress-he-didn-t-compromise-national-security/">링크</a></li>
+    <li>PBS NewsHour, "3 takeaways from Nvidia CEO Jensen Huang's Senate testimony" — <a href="https://www.pbs.org/newshour/politics/3-takeaways-from-nvidia-ceo-jensen-huangs-senate-testimony">링크</a></li>
+    <li>The Motley Fool, "Nvidia Just Admitted Its Financial Controls Failed and Delayed Its 10-Q", 2026.12.04 (주가) — <a href="https://www.fool.com/investing/2026/12/04/nvidia-just-admitted-its-financial-controls-failed-and-delayed-its-10-q-here-s-what-investors-should-do/">링크</a></li>
+    <li>AMD, 2026년 3분기 실적 보도자료 (Form 8-K), 2026.11.03 — <a href="https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm">링크</a> · S&P Global Market Intelligence, AMD 3분기 분석</li>
+    <li>Broadcom, FY26 3분기 실적 보도자료, 2026.9.2 — <a href="https://broadcom.com/company/news/financial-releases/64671">링크</a></li>
+    <li>IDC, 중국 AI 가속기 시장 점유율 (2026년 상반기), TechNode 보도 2026.10.14 — <a href="https://technode.com/2026/10/14/nvidias-china-ai-chip-share-falls-to-34-as-huawei-reaches-28/">링크</a></li>
+   </ol>
+   <div class="disc">
+    <p><b>보유 여부:</b> 미보유. 글쓴이는 작성일(2026.12.06) 현재 엔비디아 주식을 보유하고 있지 않아요.</p>
+    <p>이 글은 공시 자료와 언론 보도를 바탕으로 기업을 이해하기 위해 쓴 분석이며, 특정 종목의 매수·매도를 권유하지 않아요. 투자 판단과 그 결과는 투자자 본인에게 있어요. 3분기 재무 수치는 10-Q 제출 전 실적 보도자료의 미감사 수치이고, 억 달러 단위로 반올림했어요. 밸류에이션 지표는 글쓴이가 직접 계산한 값이며 계산 방법은 표에 적어 두었어요. 진행 중인 조사에 관한 내용은 회사 공시와 보도된 사실만 옮겼고, 결론을 추정하지 않았어요.</p>
+   </div>
+  </section>
+ </div>
+</article>
+<footer class="foot">
+ <p class="fq">“Every story has to have numbers attached to it, and every number has to have a story behind it.” <span>— Aswath Damodaran</span></p>
+ <p>© 2026 비욘드라인 · Beyond the bottom line.</p>
+</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const C={main:'#3E4DA8',main2:'#5A68BC',main3:'#8D97D6',sub:'#C5CBEA',acc:'#F2B33D',acc2:'#B57A0E',tx:'#28283A',mute:'#6E6C80',line:'#EFE5CC',liab:'#D9D6E4',up:'#D2403A'};
+const el=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const f0=v=>Math.round(v).toLocaleString('en-US');
+const f1=v=>(Math.round(v*10)/10).toFixed(1);
+
+/* ---------- quarterly bars + OPM ---------- */
+{
+ const s=document.getElementById('qtr');
+ const Q=[{q:'FY26 3Q',r:570.06,o:360.10},{q:'FY26 4Q',r:681.27,o:442.99},{q:'FY27 1Q',r:816.15,o:535.36},{q:'FY27 2Q',r:962.21,o:637.34},{q:'FY27 3Q',r:1158.44,o:775.20}];
+ const L=60,R=840,T=40,B=280,bw=76,step=(R-L)/Q.length,ky=(B-T)/1300,km=(B-T)/100;
+ [0,25,50,75,100].forEach(g=>{const y=B-g*km;el(s,'line',{x1:L,x2:R,y1:y,y2:y,stroke:C.line});el(s,'text',{x:R+8,y:y+4,'font-size':12,fill:C.acc2},g+'%')});
+ const pts=[];
+ Q.forEach((d,i)=>{const cx=L+step*i+step/2,h=d.r*ky,m=d.o/d.r*100;
+  el(s,'rect',{x:cx-bw/2,y:B-h,width:bw,height:h,rx:6,fill:i===Q.length-1?C.main:C.sub});
+  el(s,'text',{x:cx,y:B-h-8,'text-anchor':'middle','font-size':14,'font-weight':700,fill:C.tx},f0(d.r));
+  el(s,'text',{x:cx,y:B+22,'text-anchor':'middle','font-size':14,fill:C.mute},d.q);
+  pts.push([cx,B-m*km,m]);});
+ el(s,'polyline',{points:pts.map(p=>p[0]+','+p[1]).join(' '),fill:'none',stroke:C.acc,'stroke-width':3});
+ pts.forEach(p=>{el(s,'circle',{cx:p[0],cy:p[1],r:5,fill:'#fff',stroke:C.acc2,'stroke-width':2.5});el(s,'text',{x:p[0]+10,y:p[1]-10,'font-size':13,'font-weight':700,fill:C.acc2},f1(p[2])+'%')});
+ el(s,'text',{x:L,y:18,'font-size':13,fill:C.mute},'매출 (억 달러)');
+ el(s,'text',{x:R+40,y:18,'text-anchor':'end','font-size':13,fill:C.acc2},'영업이익률');
+}
+
+/* ---------- geography stacked bar ---------- */
+{
+ const s=document.getElementById('geo');
+ const G=[['미국',728.99,C.main,'#fff'],['대만',302.95,C.main3,'#fff'],['중국·홍콩',110.50,C.acc,C.tx],['기타',16.00,C.sub,C.tx]];
+ const tot=G.reduce((a,b)=>a+b[1],0),W=880,k=W/tot;let x=10;
+ G.forEach(([n,v,c,tc])=>{const w=v*k;el(s,'rect',{x,y:20,width:w,height:56,fill:c});
+  if(w>90){el(s,'text',{x:x+10,y:44,'font-size':14,'font-weight':700,fill:tc},n);el(s,'text',{x:x+10,y:64,'font-size':13,fill:tc},`${f0(v)}억 · ${f1(v/tot*100)}%`)}
+  else{el(s,'text',{x:x+w/2,y:100,'text-anchor':'middle','font-size':12,fill:C.mute},`${n} ${f0(v)}`)}
+  x+=w;});
+}
+
+/* ---------- sankey ---------- */
+{
+ const s=document.getElementById('sankey');
+ const k=0.27,w=14,top=62,gap=30;
+ const X=[110,268,426,584,742,890];
+ const N={};const add=(id,col,y,v,c)=>N[id]={x:X[col],y,h:v*k,v,c};
+ add('rev',1,top,1158.44,C.main);
+ add('gp',2,top,866.76,C.main); add('cogs',2,top+866.76*k+gap,291.68,C.acc);
+ add('op',3,top,775.20,C.main); add('opex',3,top+775.20*k+gap,91.56,C.acc);
+ add('oth',3,top+775.20*k+gap+91.56*k+gap+52,14.97,C.main3);
+ add('pbt',4,top,790.17,C.main);
+ add('ni',5,top,652.87,C.main); add('tax',5,top+652.87*k+gap,137.30,C.acc2);
+ let y0=top-8;[['dc',1076,C.main],['edge',82.44,C.acc]].forEach(([id,v,c])=>{add(id,0,y0,v,c);y0+=v*k+16});
+ const out={},inn={};
+ const band=(a,b,v,c,op)=>{const A=N[a],B=N[b],h=v*k;const sy=A.y+(out[a]||0),ty=B.y+(inn[b]||0);out[a]=(out[a]||0)+h;inn[b]=(inn[b]||0)+h;
+  const x0=A.x+w,x1=B.x,m=(x0+x1)/2;
+  el(s,'path',{d:`M${x0},${sy}C${m},${sy} ${m},${ty} ${x1},${ty}L${x1},${ty+h}C${m},${ty+h} ${m},${sy+h} ${x0},${sy+h}Z`,fill:c,'fill-opacity':op});};
+ band('dc','rev',1076,C.main,.28);band('edge','rev',82.44,C.acc,.45);
+ band('rev','gp',866.76,C.main,.28);band('rev','cogs',291.68,C.acc,.45);
+ band('gp','op',775.20,C.main,.28);band('gp','opex',91.56,C.acc,.45);
+ band('op','pbt',775.20,C.main,.28);band('oth','pbt',14.97,C.main3,.55);
+ band('pbt','ni',652.87,C.main,.28);band('pbt','tax',137.30,C.acc2,.35);
+ for(const id in N){const n=N[id];el(s,'rect',{x:n.x,y:n.y,width:w,height:Math.max(n.h,2),fill:n.c,rx:2})}
+ const lab=(id,lines,pos)=>{const n=N[id];let x,y,anc='start';
+  if(pos==='top'){x=n.x-2;y=n.y-30}else if(pos==='left'){x=n.x-8;y=n.y+n.h/2-8;anc='end'}else{x=n.x+w+8;y=n.y+Math.min(n.h,40)/2-6}
+  lines.forEach((t,i)=>el(s,'text',{x,y:y+i*17,'text-anchor':anc,'font-size':i?13:14.5,'font-weight':i?400:700,fill:i?C.mute:C.tx},t));};
+ lab('dc',['데이터센터','1,076억 · 92.9%'],'left');lab('edge',['엣지 컴퓨팅','82억 · 7.1%'],'left');
+ lab('rev',['매출','1,158억'],'top');lab('gp',['매출총이익','867억 · 74.8%'],'top');lab('op',['영업이익','775억 · 66.9%'],'top');
+ lab('pbt',['세전이익','790억 · 68.2%'],'top');lab('ni',['순이익','653억 · 56.4%'],'top');
+ lab('cogs',['매출원가','292억 · 25.2%'],'right');lab('opex',['영업비용','92억 · 7.9%','연구개발 75 · 판관비 17'],'right');
+ lab('oth',['기타수익(순)','15억','투자주식 평가이익 등'],'right');lab('tax',['법인세','137억','유효세율 17.4%'],'right');
+}
+
+/* ---------- balance sheet treemap ---------- */
+{
+ const s=document.getElementById('bs-map');
+ const A=[['매출채권',810.33,384.66],['비상장 투자',655.28,222.51],['현금·채권',535.12,496.70],['상장 주식',442.19,128.86],['재고자산',397.24,214.03],['기타 자산',384.38,275.98],['영업권·무형',305.07,241.38],['유형자산',192.27,103.83]];
+ const LE=[['자본',2666.66,1572.93],['미지급·기타유동',332.87,213.52],['장기차입금',323.71,84.68],['기타 장기부채',187.90,98.78],['매입채무',210.74,98.12]];
+ const acol=['#3E4DA8','#4A58B3','#5A68BC','#6A77C4','#7F89CB','#929BD3','#A7AEDC','#BBC1E5'];
+ function squarify(items,x,y,W,H){const tot=items.reduce((a,b)=>a+b.v,0),sc=W*H/tot,res=[];let rest=items.map(i=>({...i,a:i.v*sc}));
+  while(rest.length){const short=Math.min(W,H);let row=[rest[0]],best=worst(row,short),i=1;
+   while(i<rest.length){const nr=row.concat(rest[i]);const wv=worst(nr,short);if(wv<=best){row=nr;best=wv;i++}else break}
+   const ra=row.reduce((a,b)=>a+b.a,0);
+   if(W>=H){const cw=ra/H;let yy=y;row.forEach(r=>{const h=r.a/cw;res.push({...r,x,y:yy,w:cw,h});yy+=h});x+=cw;W-=cw}
+   else{const ch=ra/W;let xx=x;row.forEach(r=>{const w=r.a/ch;res.push({...r,x:xx,y,w,h:ch});xx+=w});y+=ch;H-=ch}
+   rest=rest.slice(row.length);}
+  return res;
+  function worst(r,sd){const sum=r.reduce((a,b)=>a+b.a,0),mx=Math.max(...r.map(z=>z.a)),mn=Math.min(...r.map(z=>z.a));return Math.max(sd*sd*mx/(sum*sum),sum*sum/(sd*sd*mn))}}
+ const draw=(list,x,y,W,H,colorOf,txtOf)=>{squarify(list,x,y,W,H).forEach(r=>{
+  el(s,'rect',{x:r.x+1.5,y:r.y+1.5,width:r.w-3,height:r.h-3,rx:8,fill:colorOf(r)});
+  const tc=txtOf(r),d=r.v-r.p,ds=(d>=0?'+':'−')+f0(Math.abs(d));
+  if(r.w>96&&r.h>60){const big=r.h>110&&r.w>150;el(s,'text',{x:r.x+12,y:r.y+24,'font-size':14.5,'font-weight':700,fill:tc},r.n);
+   el(s,'text',{x:r.x+12,y:r.y+(big?58:46),'font-size':big?26:18,'font-family':'Gowun Dodum,sans-serif',fill:tc},f0(r.v)+'억');
+   el(s,'text',{x:r.x+12,y:r.y+(big?80:64),'font-size':12.5,fill:tc,'fill-opacity':.85},'('+ds+')')}
+  else if(r.w>70&&r.h>36){el(s,'text',{x:r.x+8,y:r.y+18,'font-size':12.5,'font-weight':700,fill:tc},r.n);el(s,'text',{x:r.x+8,y:r.y+33,'font-size':12,fill:tc},f0(r.v)+' ('+ds+')')}
+  else{el(s,'text',{x:r.x+6,y:r.y+16,'font-size':11.5,'font-weight':700,fill:tc},r.n);el(s,'text',{x:r.x+6,y:r.y+30,'font-size':11,fill:tc},f0(r.v))}});};
+ const toItems=l=>l.map(([n,v,p],i)=>({n,v,p,i}));
+ const H=400,W=440,y=48;
+ draw(toItems(A).sort((a,b)=>b.v-a.v),10,y,W,H,r=>acol[r.i],r=>r.i<5?'#fff':C.tx);
+ draw(toItems(LE).sort((a,b)=>b.v-a.v),510,y,W,H,r=>r.n==='자본'?C.acc:['#E4E1EC','#D9D6E4','#CCC8DA','#BFBBCF'][r.i-1],()=>C.tx);
+ el(s,'text',{x:10,y:30,'font-size':16,'font-weight':700,fill:C.tx},'자산 3,722억 달러');
+ el(s,'text',{x:510,y:30,'font-size':16,'font-weight':700,fill:C.tx},'부채 1,055억 + 자본 2,667억');
+ el(s,'text',{x:480,y:y+H/2+6,'text-anchor':'middle','font-size':24,fill:C.mute},'=');
+}
+
+/* ---------- cash waterfall, grouped by activity ---------- */
+{
+ const s=document.getElementById('wf');
+ const D=[['7월 말\n현금',224.43,'b'],['영업활동\n현금흐름',482.53,'o'],['설비\n투자',-44.22,'i'],['채권\n순매도',98.44,'i'],['주식\n투자',-134.43,'i'],['인수\n등',-27.18,'i'],['자사주\n매입',-221.22,'f'],['배당',-60.26,'f'],['기타\n재무',-27.20,'f'],['10월 말\n현금',290.89,'b']];
+ const G={o:['영업활동',482.53,'#E6E9F8',C.main],i:['투자활동',-107.39,'#FFF1D2',C.acc2],f:['재무활동',-308.68,'#EEEDF3',C.tx]};
+ const L=20,R=950,T=92,B=330,k=(B-T)/720,step=(R-L)/D.length,bw=step*0.58;
+ for(const g in G){const idx=D.map((d,i)=>d[2]===g?i:-1).filter(i=>i>=0);
+  const x1=L+step*idx[0]+4,x2=L+step*(idx[idx.length-1]+1)-4,[n,v,bg,tc]=G[g];
+  el(s,'rect',{x:x1,y:8,width:x2-x1,height:B-8+52,rx:12,fill:bg});
+  el(s,'text',{x:(x1+x2)/2,y:32,'text-anchor':'middle','font-size':15,'font-weight':700,fill:tc},n);
+  el(s,'text',{x:(x1+x2)/2,y:52,'text-anchor':'middle','font-size':14,fill:tc},(v>=0?'+':'−')+f0(Math.abs(v))+'억');}
+ el(s,'line',{x1:L,x2:R,y1:B,y2:B,stroke:C.mute,'stroke-opacity':.4});
+ let run=0;
+ D.forEach(([n,v,t],i)=>{const cx=L+step*i+step/2;let y1,y2,c;
+  if(t==='b'){y1=B-v*k;y2=B;c=C.main;run=v}else{const a=run,b=run+v;y1=B-Math.max(a,b)*k;y2=B-Math.min(a,b)*k;c=v>=0?C.main3:C.acc;run=b}
+  el(s,'rect',{x:cx-bw/2,y:y1,width:bw,height:Math.max(y2-y1,1.5),rx:4,fill:c});
+  if(i<D.length-1){const ny=B-run*k;el(s,'line',{x1:cx+bw/2,x2:cx+step-bw/2,y1:ny,y2:ny,stroke:C.mute,'stroke-dasharray':'3 3'})}
+  const lab=t==='b'?f0(v):(v>=0?'+':'−')+f0(Math.abs(v));
+  el(s,'text',{x:cx,y:y1-8,'text-anchor':'middle','font-size':14,'font-weight':700,fill:t==='b'?C.main:(v>=0?C.tx:C.acc2)},lab);
+  n.split('\n').forEach((ln,j)=>el(s,'text',{x:cx,y:B+22+j*17,'text-anchor':'middle','font-size':13,fill:C.mute},ln));});
+}
+
+/* ---------- off-balance-sheet bars ---------- */
+{
+ const s=document.getElementById('off-bar');
+ const D=[['공급·생산능력 약정',3900,C.main,'약정'],['SB에너지 보증 (오픈AI 데이터센터)',1050,'#A2401B','보증'],['미개시 데이터센터 임차',740,C.main2,'약정'],['네오클라우드 약정',320,C.main3,'추가 약정'],['클라우드 서비스 약정',280,C.main3,'약정'],['지분투자 약정',200,C.main3,'약정'],['기타 보증 (네오클라우드·전력 등)',130,'#D9826A','보증'],['설비투자 약정',60,C.sub,'약정']];
+ const L=250,R=810,k=(R-L)/3900,h=26,g=10;
+ D.forEach(([n,v,c,t],i)=>{const y=12+i*(h+g);
+  el(s,'text',{x:L-10,y:y+18,'text-anchor':'end','font-size':13.5,fill:C.tx},n);
+  el(s,'rect',{x:L,y,width:Math.max(v*k,3),height:h,rx:5,fill:c});
+  el(s,'text',{x:L+v*k+8,y:y+18,'font-size':13.5,'font-weight':700,fill:C.tx},f0(v)+'억');});
+ const yl=12+D.length*(h+g)+4;el(s,'line',{x1:L+1055*k,x2:L+1055*k,y1:4,y2:yl-6,stroke:C.up,'stroke-dasharray':'4 4','stroke-width':1.5});
+ el(s,'text',{x:L+1055*k+6,y:yl+10,'font-size':12.5,fill:C.up},'↑ 재무상태표 부채 총계 1,055억');
+}
+
+/* ---------- money loop diagram ---------- */
+{
+ const s=document.getElementById('loop');
+ const d=el(s,'defs');
+ [['ah',C.main],['aa',C.acc2],['ar','#A2401B'],['am',C.mute]].forEach(([id,c])=>{const m=el(d,'marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'});el(m,'path',{d:'M0,0L10,5L0,10z',fill:c})});
+ const box=(x,y,w,h,t,sub,fill,tc,sc)=>{el(s,'rect',{x,y,width:w,height:h,rx:14,fill,stroke:fill==='#fff'?C.sub:'none','stroke-width':1.5});
+  el(s,'text',{x:x+w/2,y:y+h/2-(sub?6:-5),'text-anchor':'middle','font-size':16,'font-weight':700,fill:tc},t);
+  if(sub)sub.split('\n').forEach((l,i)=>el(s,'text',{x:x+w/2,y:y+h/2+16+i*16,'text-anchor':'middle','font-size':12.5,fill:sc},l));};
+ box(300,150,200,120,'NVIDIA','현금·채권 535억\n순이익(최근 1년) 2,263억',C.main,'#fff','#DDE1F6');
+ box(790,150,165,120,'네오클라우드·AI 랩','코어위브·네비우스\n오픈AI 등','#fff',C.tx,C.mute);
+ box(5,160,150,100,'메모리·부품 공급사','SK하이닉스 등','#fff',C.tx,C.mute);
+ box(300,345,200,76,'데이터센터 임대인·대주단','SB에너지 등','#fff',C.tx,C.mute);
+ const arr=(x1,y1,x2,y2,c,mk,lab,lx,ly,anc='middle',dash)=>{el(s,'line',{x1,y1,x2,y2,stroke:c,'stroke-width':2.5,'marker-end':`url(#${mk})`,...(dash?{'stroke-dasharray':'6 4'}:{})});
+  lab.split('\n').forEach((t,i)=>el(s,'text',{x:lx,y:ly+i*15,'text-anchor':anc,'font-size':i?12:13.5,'font-weight':i?400:700,fill:i?C.mute:c},t));};
+ arr(502,170,786,170,C.main,'ah','① 지분 투자 1,097억 (+약정 200억)',644,162);
+ arr(788,210,504,210,C.tx,'am','② 그 돈으로 칩·랙 구매 = 엔비디아 매출',644,202,'middle',true);
+ arr(502,250,786,250,C.acc2,'aa','③ 남는 용량 되사주기 600억',644,242);
+ arr(298,210,159,210,C.acc2,'aa','④ 공급 약정 3,900억',228,202);
+ ['수요가 꺾여도','사야 하는 메모리'].forEach((t,i)=>el(s,'text',{x:228,y:232+i*15,'text-anchor':'middle','font-size':12,fill:C.mute},t));
+ arr(400,272,400,341,'#A2401B','ar','⑤ 지급보증 1,180억',410,300,'start');
+ el(s,'text',{x:410,y:316,'font-size':12,fill:C.mute},'고객이 임대료를 못 내면 대신');
+ el(s,'path',{d:'M502,383 C680,383 872,360 872,274',fill:'none',stroke:C.mute,'stroke-width':2,'stroke-dasharray':'6 4','marker-end':'url(#am)'});
+ el(s,'text',{x:680,y:402,'text-anchor':'middle','font-size':12.5,fill:C.mute},'데이터센터 임대 (20년)');
+ el(s,'text',{x:10,y:90,'font-size':13,fill:C.mute},'실선: 엔비디아가 내거나 약속한 돈 · 점선: 엔비디아로 돌아오거나 고객에게 가는 것');
+}
+
+/* ---------- stress test vs capacity ---------- */
+{
+ const s=document.getElementById('stress');
+ const D=[['1~2년 손실 (가정)',1381,C.acc],['극단적 최악 (가정)',2431,'#A2401B'],['최근 4개 분기 순이익',2263,C.main],['자본 총계',2667,C.main3],['현금·채권',535,C.sub]];
+ const L=200,R=800,k=(R-L)/2700,h=30,g=14;
+ D.forEach(([n,v,c],i)=>{const y=14+i*(h+g);
+  el(s,'text',{x:L-12,y:y+20,'text-anchor':'end','font-size':14,fill:C.tx,'font-weight':i<2?700:400},n);
+  el(s,'rect',{x:L,y,width:v*k,height:h,rx:6,fill:c});
+  el(s,'text',{x:L+v*k+8,y:y+20,'font-size':14,'font-weight':700,fill:C.tx},f0(v)+'억');});
+}
+}
+</script>
+</body>
+</html>
