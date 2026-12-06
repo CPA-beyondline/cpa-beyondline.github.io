@@ -137,3 +137,39 @@ svg text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif}
 .foot .fq{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--main);margin:0 0 6px;max-width:46em}
 .foot .fq span{white-space:nowrap;font-family:Pretendard,sans-serif;font-style:normal;color:var(--mute);font-size:13px}
 .foot p{margin:0 0 4px}
+
+/* phone-first: separate phone and desktop versions of charts */
+.m-only{display:none}
+.mfig svg{display:block;width:100%;height:auto}
+@media(max-width:640px){
+ .m-only{display:block}
+ .d-only{display:none!important}
+ /* tables become stacked cards */
+ .tblwrap .tbl{min-width:0}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl tr{border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:10px 14px;margin:0 0 10px;background:#fff}
+ .tbl tr.hl{background:#F4F5FC}
+ .tbl .hl td{background:none}
+ .tbl td{border:0;padding:4px 0 4px 42%;text-align:right!important;position:relative;font-size:15px}
+ .tbl td:empty{display:none}
+ .tbl td:before{content:attr(data-label);position:absolute;left:0;top:4px;width:40%;text-align:left;color:var(--mute);font-size:13px;line-height:1.5}
+ .tbl td:first-child{padding:0 0 6px;margin-bottom:4px;text-align:left!important;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
+ .tbl td:first-child:before{display:none}
+ .tbl td small{font-size:12.5px}
+}
+/* collapsible sources */
+details.more{margin-top:8px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--main);font-size:15px;padding:8px 0}
+.lede{font-size:clamp(18px,2vw,21px);font-weight:700;color:var(--main);margin:-4px 0 12px;line-height:1.5}
+ol.mloop{margin:4px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6}
+ol.mloop li{margin:6px 0}
+@media(max-width:640px){.own .subs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){
+ .tbl.compact tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 14px;margin-bottom:6px}
+ .tbl.compact td{padding:0!important;border:0;margin:0}
+ .tbl.compact td:before{display:none}
+ .tbl.compact td:first-child{font-size:15px;align-self:center}
+ .tbl.compact td:nth-child(2){font-weight:800;color:var(--main);font-size:16px;align-self:center}
+ .tbl.compact td:nth-child(3){grid-column:1/-1;text-align:left!important;color:var(--mute)}
+}
