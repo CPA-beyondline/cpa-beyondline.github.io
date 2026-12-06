@@ -73,6 +73,15 @@
 .feat .r small{color:var(--mute);font-size:13px}
 .more{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--acc)}
 
+@media(max-width:600px){.feat .kpis b{font-size:17px;white-space:nowrap}.feat .kpis div{padding:10px 8px}}
+.older{margin-top:16px;display:grid;gap:8px}
+.older .k{font-size:13px;font-weight:700;color:var(--acc2)}
+.older a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--tx)}
+.older a:hover{box-shadow:0 0 0 1px var(--sub)}
+.older b{font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:20px;line-height:1.35}
+.older small{grid-column:1;font-size:13.5px;color:var(--mute)}
+.older a>span{grid-row:1/3;grid-column:2;color:var(--acc);font-weight:700;font-size:20px}
+
 /* series */
 .series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:820px){.series{grid-template-columns:minmax(0,1fr)}}
@@ -110,7 +119,7 @@
    <span class="badge"><i>CPA</i>서울대 경영 · Big 4 감사·밸류에이션 출신 공인회계사</span>
    <h1><span class="hl">회계사</span>가<br>말아주는<br><em>기업 분석</em></h1>
    <p class="sub">공시 한 장, 주석 한 줄까지. 감사와 밸류에이션 현장에서 숫자를 뜯어보던 방식 그대로, 회사가 진짜 어떻게 돈을 버는지 쉽게 풀어 드려요.</p>
-   <div class="cta"><a class="btn pri" href="posts/sk-hynix-3q26/">첫 글 읽기 · SK하이닉스 →</a><a class="btn sec" href="#how">어떻게 읽나요?</a></div>
+   <div class="cta"><a class="btn pri" href="posts/nvidia-3q-fy27/">최신 글 · 엔비디아 →</a><a class="btn sec" href="#how">어떻게 읽나요?</a></div>
    <div class="cred"><span><b>DART</b> 공시 원문</span><span><b>주석</b>까지 정독</span><span><b>재무제표 3종</b> 시각화</span><span>투자 권유 <b>없음</b></span></div>
   </div>
 
@@ -154,41 +163,41 @@
 
  <section class="wrap" id="posts">
   <div class="sec-h"><div><span class="kicker">최신 기업 해부</span><h2>이번 글</h2></div></div>
-  <a class="feat" href="posts/sk-hynix-3q26/">
+  <a class="feat" href="posts/nvidia-3q-fy27/">
    <div class="l">
-    <span class="pill" style="align-self:flex-start">기업 해부 · 반도체 · 3Q26</span>
-    <h3>SK하이닉스, 영업이익률 <em>80%</em>인데 순이익은 왜 절반일까</h3>
-    <p>104조원을 팔아 83조원을 남겼는데, 순이익은 40조원. 사라진 43조원을 주석에서 찾았어요.</p>
-    <div class="kpis"><div><b>104.6조</b>3분기 매출</div><div><b>79.7%</b>영업이익률</div><div><b>98.7조</b>순현금</div></div>
+    <span class="pill" style="align-self:flex-start">기업 해부 · 반도체 · FY27 3Q</span>
+    <h3>엔비디아, 사상 최대 실적을 내고도 <em>분기보고서</em>를 못 냈다</h3>
+    <p>석 달 매출 1,158억 달러. 그런데 CEO는 사임했다 복귀했고, 내부통제엔 "중대한 취약점"이 생겼어요. 장부 밖 6,360억 달러 약정과 보증까지 뜯어봤어요.</p>
+    <div class="kpis"><div><b>1,158억$</b>3분기 매출</div><div><b>66.9%</b>영업이익률</div><div><b>6,360억$</b>장부 밖 약정·보증</div></div>
    </div>
    <div class="r">
-    <svg viewBox="0 0 420 220" role="img" aria-label="매출 104.6조에서 순이익 39.8조까지의 흐름 미리보기">
-     <rect x="20" y="20" width="10" height="180" rx="2" fill="#3E4DA8"/>
-     <path d="M30 20C90 20 90 20 150 20L150 163C90 163 90 163 30 163Z" fill="#3E4DA8" fill-opacity=".25"/>
-     <path d="M30 163C90 163 90 182 150 182L150 200C90 200 90 200 30 200Z" fill="#F2B33D" fill-opacity=".5"/>
-     <rect x="150" y="20" width="10" height="143" rx="2" fill="#3E4DA8"/><rect x="150" y="182" width="10" height="36" rx="2" fill="#F2B33D"/>
-     <path d="M160 20C220 20 220 20 280 20L280 107C220 107 220 107 160 107Z" fill="#3E4DA8" fill-opacity=".25"/>
-     <path d="M160 107C220 107 220 128 280 128L280 184C220 184 220 163 160 163Z" fill="#B57A0E" fill-opacity=".35"/>
-     <rect x="280" y="20" width="10" height="87" rx="2" fill="#3E4DA8"/><rect x="280" y="128" width="10" height="56" rx="2" fill="#B57A0E"/>
-     <path d="M290 20C340 20 340 20 380 20L380 88C340 88 340 88 290 88Z" fill="#3E4DA8" fill-opacity=".25"/>
-     <path d="M290 88C340 88 340 104 380 104L380 123C340 123 340 107 290 107Z" fill="#B57A0E" fill-opacity=".35"/>
-     <rect x="380" y="20" width="10" height="68" rx="2" fill="#3E4DA8"/><rect x="380" y="104" width="10" height="19" rx="2" fill="#B57A0E"/>
-     <text x="36" y="14" font-size="12" font-weight="700" fill="#28283A">매출 104.6</text>
-     <text x="166" y="14" font-size="12" font-weight="700" fill="#28283A">영업이익 83.3</text>
-     <text x="296" y="150" font-size="12" fill="#B57A0E">영업외 −32.6</text>
-     <text x="330" y="14" font-size="12" font-weight="700" fill="#28283A">순이익 39.8</text>
+    <svg viewBox="0 0 420 220" role="img" aria-label="재무상태표 부채 1,055억 달러와 장부 밖 약정·보증 6,360억 달러 비교 미리보기">
+     <text x="0" y="22" font-size="13" font-weight="700" fill="#28283A">장부 안 부채</text>
+     <rect x="0" y="32" width="66" height="34" rx="6" fill="#C5CBEA"/>
+     <text x="74" y="55" font-size="14" font-weight="700" fill="#3E4DA8">1,055억$</text>
+     <text x="0" y="104" font-size="13" font-weight="700" fill="#28283A">장부 밖 약정·보증</text>
+     <rect x="0" y="114" width="306" height="34" rx="6" fill="#3E4DA8"/>
+     <rect x="306" y="114" width="94" height="34" rx="6" fill="#A2401B"/>
+     <text x="10" y="137" font-size="13" fill="#fff">약정 5,180억</text>
+     <text x="316" y="137" font-size="13" fill="#fff">보증 1,180</text>
+     <text x="0" y="186" font-size="22" fill="#B57A0E" font-family="Gowun Dodum,sans-serif">6배</text>
+     <text x="44" y="186" font-size="13" fill="#6E6C80">재무상태표에 없는 돈의 크기</text>
     </svg>
-    <small>손익 흐름도 미리보기 · 단위 조원 · DART 3분기보고서</small>
+    <small>미리보기 · 단위 달러 · SEC 8-K CFO 코멘터리 (2026.10.25 기준)</small>
     <span class="more">글 읽기 →</span>
    </div>
   </a>
+  <div class="older">
+   <span class="k">지난 글</span>
+   <a href="posts/sk-hynix-3q26/"><b>SK하이닉스, 영업이익률 80%인데 순이익은 왜 절반일까</b><small>기업 해부 · 반도체 · 3Q26 · 사라진 43조원을 주석에서 찾았어요</small><span>→</span></a>
+  </div>
  </section>
  <div class="gapY"></div>
 
  <section class="wrap" id="series">
   <div class="sec-h"><div><span class="kicker">시리즈</span><h2>이렇게 읽어 드려요</h2></div></div>
   <div class="series">
-   <div class="s"><span class="k">기업 해부</span><b>한 회사를 끝까지</b><p>지분부터 주석까지, 한 기업을 처음부터 끝까지 읽어요. 첫 글: SK하이닉스.</p></div>
+   <div class="s"><span class="k">기업 해부</span><b>한 회사를 끝까지</b><p>지분부터 주석까지, 한 기업을 처음부터 끝까지 읽어요. 지금까지: SK하이닉스, 엔비디아.</p></div>
    <div class="s"><span class="soon">준비 중</span><span class="k">실적 리뷰</span><b>분기마다 숫자 체크</b><p>실적이 나오면 지난 글에서 짚은 숫자가 어떻게 바뀌었는지 확인해요.</p></div>
    <div class="s"><span class="soon">준비 중</span><span class="k">산업 지도</span><b>판을 먼저 보기</b><p>산업 구조와 경쟁사 지도. 한국과 미국 기업을 함께 다뤄요.</p></div>
   </div>
