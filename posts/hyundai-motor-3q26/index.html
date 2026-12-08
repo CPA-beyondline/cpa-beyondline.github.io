@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현대차 3Q26 해부: 덜 팔았는데 왜 더 벌었을까 | 비욘드라인</title>
+<meta name="description" content="DART 3분기보고서와 주석으로 읽은 현대자동차: 재무제표 3종 시각화, 판매보증비, 금융 자회사, 순환출자, 밸류에이션.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="sitebar">
+ <a class="brand" href="../../">
+  <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3E4DA8"/><path d="M7 21h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="21" r="3.2" fill="#F2B33D"/><path d="M7 13h20" stroke="#C5CBEA" stroke-width="3" stroke-linecap="round"/></svg>
+  <span><b>비욘드라인</b><small>Beyond the bottom line.</small></span>
+ </a>
+ <nav><a href="../../">기업 해부</a><a href="../../">실적 리뷰</a><a href="../../">산업 지도</a><a href="../../">소개</a></nav>
+</header>
+
+<article class="article">
+ <div class="hero">
+  <span class="pill">기업 해부 · 자동차 · 3Q26</span>
+  <h1>현대차, 차는 <span style="white-space:nowrap"><em>11%</em> 덜 팔았는데</span><br>영업이익은 왜 늘었을까</h1>
+  <p class="lead">2026년 3분기 현대차는 파업과 휴가로 차를 1년 전보다 11.3% 덜 팔았어요. 그런데 영업이익은 5.5% 늘었어요. 회사는 환율과 하이브리드 덕분이라고 설명해요. 그런데 "환율 덕분"을 뜯어보면 9월 말 원화 강세가 크게 작용했어요. 9월 말 환율이 떨어지자 달러로 잡아 둔 무상 수리 충당금이 원화로 줄었어요. 그 결과 1년 전 1조 2,571억원이던 판매보증비가 343억원으로 줄었어요. 차를 고치는 데 쓴 돈은 평소와 비슷한데, 장부상 비용만 줄어든 거예요. DART 분기보고서와 주석으로 이 회사를 처음부터 끝까지 읽어 볼게요.</p>
+  <div class="byline"><span>글 비욘드라인 · 공인회계사</span><span>2026.12.08 작성</span><span>재무 기준 2026.9.30 (연결)</span><span>주가 기준 2026.12.04 종가</span></div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><span>3분기 도매 판매</span><b class="num">92.1만대</b><small>1년 전보다 <span class="up">−11.3%</span> · 국내 공장 파업 영향</small></div>
+  <div class="stat"><span>3분기 영업이익</span><b class="num">2.68조</b><small>1년 전보다 +5.5% · 영업이익률 5.9%</small></div>
+  <div class="stat"><span>3분기 판매보증비</span><b class="num">343억</b><small>1년 전 1조 2,571억원 · 기말 환율 하락 효과</small></div>
+ </div>
+
+ <div class="body">
+  <figure class="motto">
+   <blockquote lang="en">Every story has to have numbers attached to it, and every number has to have a story behind it.</blockquote>
+   <figcaption>Aswath Damodaran · NYU Stern 교수<span>모든 이야기에는 숫자가, 모든 숫자에는 이야기가 있어야 해요. 비욘드라인이 기업을 읽는 방식이에요.</span></figcaption>
+  </figure>
+
+  <section>
+   <span class="kicker">30초 요약</span>
+   <h2>이 회사는 이렇게 돈을 벌어요</h2>
+   <div class="steps">
+    <div class="step"><i>1</i><b>차를 만들어 팔아요</b><p>매출의 74%가 차량부문이에요. 올해 9개월 동안 약 289만대를 팔았고, 한국·미국·인도·체코·튀르키예·브라질 등 여러 나라 공장에서 만들어요.</p></div>
+    <div class="step"><i>2</i><b>차 살 돈을 빌려줘요</b><p>현대캐피탈·현대카드가 할부·리스·카드로 돈을 벌어요. 9개월 매출의 20%, 영업이익의 22%가 이 금융부문에서 나와요.</p></div>
+    <div class="step"><i>3</i><b>탱크와 기차도 만들어요</b><p>자회사 현대로템이 방산·철도·플랜트를 해요. 매출 비중은 6%지만 수주잔고가 29.1조원 쌓여 있어요.</p></div>
+   </div>
+   <nav class="toc"><b>목차</b><a href="#is">1. 손익계산서</a><a href="#bs">2. 재무상태표</a><a href="#cf">3. 현금흐름표</a><a href="#issue">4. 주요 이슈</a><a href="#own">5. 지분 구조</a><a href="#comp">6. 경쟁사</a><a href="#val">7. 밸류에이션</a><a href="#src">출처</a></nav>
+   <div class="warn"><b>이 글의 숫자에 대해:</b> 분기 재무제표는 감사가 아닌 <b>검토</b>를 받은 숫자예요(감사인 삼정회계법인). 사업부별·분기별 3개월 숫자 일부는 9개월 누적에서 반기 누적을 빼서 제가 계산했어요. 계산한 숫자는 본문에 따로 표시했어요. 회사 IR 실적 발표 자료(2026.10.29)의 숫자는 감사인 검토 전 수치예요. 확인해 보니 DART 분기보고서 숫자와 같았어요.</div>
+  </section>
+
+  <section id="is">
+   <span class="kicker">1. 손익계산서 · 3Q26 (3개월)</span>
+   <h2>45조원어치 팔아 1.9조원이 남기까지</h2>
+   <p class="lede">100원어치 팔면 84원이 원가로 나가고, 순이익은 4원이 남아요.</p>
+   <div class="fig">
+    <p class="t">손익 흐름도</p>
+    <p class="s">연결 기준, 단위 조원. 띠의 굵기가 금액이에요. 왼쪽 사업부 매출은 외부 고객 기준이에요</p>
+    <div class="scroll d-only"><svg id="sankey" viewBox="0 0 1060 480" role="img" aria-label="차량 33.1조, 금융 9.2조, 기타 2.9조를 합친 매출 45.1조에서 매출원가 37.8조, 판관비 4.6조를 빼면 영업이익 2.7조, 영업외 이익 0.2조를 더하고 법인세 1.0조를 빼면 순이익 1.9조"></svg></div>
+    <div class="mfig m-only"><svg id="m-sankey" role="img" aria-label="매출 45.1조에서 매출원가 37.8조, 판관비 4.6조를 빼면 영업이익 2.7조, 영업외 이익 0.2조를 더하고 법인세 1.0조를 빼면 순이익 1.9조"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>매출·이익</span><span><i style="background:#F2B33D"></i>영업비용</span><span><i style="background:#B57A0E"></i>법인세</span><span><i style="background:#8D97D6"></i>영업외 이익(순)</span></div>
+   </div>
+   <p>자동차는 원가가 무거운 사업이에요. 매출원가율이 83.8%라서, 판매가 조금만 줄어도 공장과 인건비 같은 고정비가 이익을 크게 깎아요. 3분기에는 파업과 하계 휴가로 국내 도매 판매가 27.2%나 줄었어요. 그런데도 영업이익률은 5.9%로 1년 전(5.4%)보다 높았어요.</p>
+   <p>회사 IR 자료의 영업이익 증감 분석을 보면, 무엇이 이익을 깎고 무엇이 메웠는지 한눈에 보여요.</p>
+   <div class="tblwrap"><table class="tbl compact">
+    <thead><tr><th>영업이익 증감 요인 (1년 전 대비)</th><th>금액</th><th>내용</th></tr></thead>
+    <tbody>
+     <tr><td>3Q25 영업이익</td><td>2.54조</td><td><small>영업이익률 5.4%</small></td></tr>
+     <tr><td>물량</td><td>−1.11조</td><td><small>파업·휴일로 도매 판매 11.3% 감소</small></td></tr>
+     <tr><td>믹스·인센티브</td><td>−0.57조</td><td><small>좋은 차종 구성(+)과 판매 인센티브(−)의 합</small></td></tr>
+     <tr><td>금융부문</td><td>−0.11조</td><td><small>금융부문 영업이익 0.58조 → 0.47조</small></td></tr>
+     <tr class="hl"><td>환율</td><td>+1.28조</td><td><small>자동차부문 한정. 평균 환율 효과와 판매보증비 환산 효과가 함께 들어 있어요</small></td></tr>
+     <tr><td>기타</td><td>+0.64조</td><td><small>원가 절감 등</small></td></tr>
+     <tr><td>3Q26 영업이익</td><td>2.68조</td><td><small>+0.14조 (+5.5%) · 영업이익률 5.9%</small></td></tr>
+    </tbody></table></div>
+   <p class="small mute">출처: 현대차 2026년 3분기 경영실적 발표 자료 12쪽 (단위 십억원을 조원으로 반올림).</p>
+   <p>하이브리드 판매는 16만 7,414대로 늘어 판매의 18.2%가 됐어요. 미국에서는 하이브리드 비중이 26.8%로 분기 최대였어요. 그런데 가장 큰 플러스인 환율 효과 1.28조원에는 성격이 다른 두 가지가 섞여 있어요. 하나는 평균 환율(1,423원, 1년 전보다 +2.8%)이 올라 수출 차를 원화로 더 비싸게 판 효과예요. 회사는 컨퍼런스콜에서 이 효과를 약 0.5조원으로 설명했어요(보도 기준). 다른 하나는 <b>9월 말 환율이 떨어지면서 판매보증비가 줄어든 효과</b>예요. 앞의 것은 장사를 해서 번 돈이고, 뒤의 것은 장부를 다시 잰 결과예요. IR 자료의 판관비 내역을 보면 1년 전보다 크게 달라진 줄은 판매보증비(1조 2,570억원 → 340억원) 하나뿐이에요. 급여·마케팅·연구비는 거의 그대로였어요.</p>
+   <div class="note"><div class="h">🔍 회계사의 돋보기 · 주석 26 (판매비와관리비)</div>
+    <p>판매보증비는 차를 팔 때 "앞으로 무상 수리에 이만큼 들 것"이라고 미리 잡는 비용이에요. 그 전 네 분기 동안은 분기마다 0.9~1.3조원을 잡았어요. 그런데 이번 3분기에는 <b>343억원</b>이었어요. 1년 전 3분기(1조 2,571억원)보다 <b>1조 2,228억원</b> 적어요. 같은 기간 영업이익 증가분은 1,400억원이에요. 이 비용이 줄지 않았다면 영업이익은 오히려 줄었을 거예요.</p>
+    <p><b>왜 줄었을까요?</b> 회사는 컨퍼런스콜에서 "분기 말 환율 하락"을 이유로 들었어요. 현대차는 해외에서 판 차의 무상 수리 비용을 달러 같은 외화로 추정해 충당부채로 쌓아요. 그리고 분기 말마다 그날 환율로 원화 금액을 다시 계산해요. 9월 말 원·달러 환율이 6월 말보다 크게 떨어지자(언론 보도 기준 약 12%) 이 부채가 원화로 줄었어요. 줄어든 만큼이 3분기 비용에서 빠졌어요.</p>
+    <p><b>공시 숫자도 이 설명과 맞아요.</b> 아래 표처럼 현대차 본사(별도)의 3분기 판매보증비는 <b>−3,061억원</b>이에요. 비용이 마이너스, 즉 이익이 됐어요. 충당부채를 새로 쌓은 금액(설정)도 마이너스예요. 반면 실제 수리에 쓴 돈(사용)은 3분기에 1조 310억원(연결)으로, 상반기 분기 평균(약 1.06조원)과 비슷해요. 품질이 갑자기 좋아진 게 아니라, 같은 부채를 더 낮은 환율로 다시 잰 결과예요. 주석에 나오는 "제3자 변제자산"(부품사 등에서 돌려받을 돈)은 6월 말 1.77조원에서 9월 말 1.74조원으로 거의 그대로라 이유가 아니에요.</p>
+    <p><b>이 효과는 거꾸로도 작동해요.</b> 현대차는 이 환산 차이를 영업외 외환손익이 아니라 영업비용(판매보증비)에 반영해요. 그래서 분기 말 환율 하나가 영업이익을 1조원 단위로 흔들 수 있어요. 12월 말 환율이 다시 오르면 4분기 판매보증비는 평소보다 커질 수 있어요. 품질 비용의 실체를 보려면 손익계산서의 판매보증비보다 충당부채 <b>사용액(실제 수리비)</b>을 보는 게 정확해요.</p>
+   </div>
+   <div class="fig">
+    <p class="t">분기별 판매보증비</p>
+    <p class="s">연결 판관비 중 판매보증비, 3개월, 단위 조원. 4Q25·1Q26은 누적에서 빼서 계산</p>
+    <div class="scroll d-only"><svg id="warr" viewBox="0 0 900 260" role="img" aria-label="판매보증비 3Q25 1.26조, 4Q25 0.98조, 1Q26 0.93조, 2Q26 0.96조, 3Q26 0.03조"></svg></div>
+    <div class="mfig m-only"><svg id="m-warr" role="img" aria-label="판매보증비 3Q25 1.26조, 4Q25 0.98조, 1Q26 0.93조, 2Q26 0.96조, 3Q26 0.03조"></svg></div>
+    <div class="tblwrap"><table class="tbl" style="margin-top:14px">
+     <thead><tr><th>3Q26 (3개월)</th><th>연결</th><th>본사 (별도)</th></tr></thead>
+     <tbody>
+      <tr class="hl"><td>판매보증비<small>손익계산서 판관비</small></td><td>343억</td><td>−3,061억</td></tr>
+      <tr><td>충당부채 설정<small>새로 쌓은 금액 (환율 재측정 포함)</small></td><td>−1,434억</td><td>−4,154억</td></tr>
+      <tr><td>충당부채 사용<small>실제 수리에 쓴 돈</small></td><td>1조 310억</td><td>7,031억</td></tr>
+      <tr><td>9월 말 충당부채 잔액</td><td>8.08조</td><td>6.26조</td></tr>
+     </tbody></table></div>
+    <p class="cap">설정·사용은 3분기 누적에서 반기 누적을 빼서 계산했어요(주석 충당부채 변동표, 별도 재무제표 주석 포함). 판매보증비와 설정액은 집계 범위가 달라 금액이 꼭 같지는 않아요. 연결 기준 3분기에는 해외 종속회사 충당부채의 환산 차이 −2,879억원도 있었는데, 이건 손익이 아니라 기타포괄손익으로 가요. 판매보증충당부채 잔액은 2025년 말 9.53조원에서 9월 말 8.08조원으로 1.45조원 줄었어요. 9개월 동안 새로 쌓은 금액(1.70조원)보다 실제 수리에 쓴 금액(3.14조원)이 더 많았어요 (주석 충당부채 변동표).</p>
+   </div>
+
+   <h3>사업부별로 보면: 차는 6.5%, 금융은 5.1%</h3>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>3Q26 (3개월)</th><th>매출</th><th>영업이익</th><th>영업이익률</th><th>1년 전 영업이익</th></tr></thead>
+    <tbody>
+     <tr class="hl"><td>차량<small>현대차 본사·해외 판매·생산법인</small></td><td>33.06조</td><td>2.14조</td><td>6.5%</td><td>1.71조 (4.7%)</td></tr>
+     <tr><td>금융<small>현대캐피탈·현대카드 등</small></td><td>9.19조</td><td>0.47조</td><td>5.1%</td><td>0.58조 (8.0%)</td></tr>
+     <tr><td>기타<small>현대로템 등 (방산·철도)</small></td><td>2.86조</td><td>0.07조</td><td>2.5%</td><td>0.25조 (8.9%)</td></tr>
+     <tr><td>합계 (연결)</td><td>45.11조</td><td>2.68조</td><td>5.9%</td><td>2.54조 (5.4%)</td></tr>
+    </tbody></table></div>
+   <p class="small mute">외부 고객 매출 기준. 차량부문 영업이익에는 내부거래 조정분이 들어 있어요. 3개월 숫자는 3분기 누적에서 반기 누적을 빼서 계산했고, IR 자료의 부문별 숫자와 같았어요. 1년 전 숫자는 IR 자료(11쪽) 기준이에요. 차량부문 이익은 24.8% 늘었는데 판매보증비 감소가 대부분 이 부문에 들어 있고, 금융부문은 18.2% 줄었어요.</p>
+   <div class="fig">
+    <p class="t">분기 매출과 영업이익률</p>
+    <p class="s">연결 기준, 3개월 실적. 막대는 매출(조원), 선은 영업이익률</p>
+    <div class="scroll d-only"><svg id="qtr" viewBox="0 0 900 330" role="img" aria-label="분기 매출과 영업이익률: 3Q25 46.7조 5.4%, 4Q25 46.8조 3.6%, 1Q26 45.9조 5.5%, 2Q26 49.2조 5.8%, 3Q26 45.1조 5.9%"></svg></div>
+    <div class="mfig m-only"><svg id="m-qtr" role="img" aria-label="분기 매출과 영업이익률 추이"></svg></div>
+    <p class="cap">4Q25는 2025년 사업보고서 연간 실적에서 3분기 누적을 빼서 계산했어요. 매출은 1년 내내 45~49조원으로 거의 그대로예요. 판매가 줄어든 만큼 환율이 메운 모양이에요.</p>
+   </div>
+   <div class="note"><div class="h">🔍 회계사의 돋보기 · 영업이익은 늘었는데 순이익은 24% 줄었어요</div>
+    <p>3분기 순이익은 1조 9,317억원으로 1년 전(2조 5,482억원)보다 24.2% 줄었어요. 이유는 두 가지예요. ① <b>기타비용</b>이 8,827억원으로 1년 전(5,178억원)보다 커져서, 영업이익 아래에서 이익을 깎았어요. ② <b>유효세율</b>이 33.5%로 1년 전(23.4%)보다 높았어요. 지분법이익(기아 등 관계기업 몫) 5,533억원은 1년 전과 비슷했어요.</p>
+   </div>
+  </section>
+
+  <section id="bs">
+   <span class="kicker">2. 재무상태표 · 2026.9.30</span>
+   <h2>자산 365조원 중 187조원은 고객에게 빌려준 돈과 리스 차예요</h2>
+   <p class="lede">자산의 절반이 할부·리스이고, 차입금 173조원도 대부분 금융 자회사 몫이에요.</p>
+   <div class="fig">
+    <p class="s">연결 기준, 단위 조원. 칸의 넓이가 금액이고, 괄호는 2025년 말 대비 변화예요</p>
+    <div class="scroll d-only"><svg id="bs-map" viewBox="0 0 960 470" role="img" aria-label="자산 365.4조: 할부·대출 채권 130.6, 리스 차량 56.4, 유형자산 48.5, 관계기업 39.2, 재고 20.8, 현금성 20.1, 무형 10.7, 기타 39.2. 부채와 자본: 차입금·사채 172.7, 자본 128.8, 매입·미지급 19.6, 충당부채 10.8, 기타 부채 33.6"></svg></div>
+    <div class="mfig m-only"><svg id="m-bs-map" role="img" aria-label="자산 365.4조: 할부·대출 채권 130.6, 리스 차량 56.4, 유형자산 48.5, 관계기업 39.2, 재고 20.8, 현금성 20.1, 무형 10.7, 기타 39.2. 부채와 자본: 차입금·사채 172.7, 자본 128.8, 매입·미지급 19.6, 충당부채 10.8, 기타 부채 33.6"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>자산</span><span><i style="background:#D9D6E4"></i>부채</span><span><i style="background:#F2B33D"></i>자본</span></div>
+    <p class="cap">할부·대출 채권 = 유동·비유동 금융업채권. 리스 차량 = 운용리스 자산. 현금성 = 현금및현금성자산 + 단기·장기금융상품. 차입금·사채 = 단기차입금 + 유동성장기부채 + 사채 + 장기차입금. 관계기업 = 공동기업 및 관계기업투자(기아 지분 등).</p>
+   </div>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>항목 (조원)</th><th>2025.12.31</th><th>2026.9.30</th><th>변화</th></tr></thead>
+    <tbody>
+     <tr><td>자산총계</td><td>368.8</td><td>365.4</td><td>−3.4</td></tr>
+     <tr><td>할부·대출 채권<small>금융업채권</small></td><td>134.4</td><td>130.6</td><td>−3.7</td></tr>
+     <tr><td>리스 차량<small>운용리스 자산</small></td><td>53.9</td><td>56.4</td><td>+2.4</td></tr>
+     <tr><td>현금성 자산</td><td>24.5</td><td>20.1</td><td>−4.4</td></tr>
+     <tr><td>재고자산</td><td>20.7</td><td>20.8</td><td>+0.1</td></tr>
+     <tr><td>차입금·사채</td><td>175.4</td><td>172.7</td><td>−2.7</td></tr>
+     <tr class="hl"><td>자본총계</td><td>127.6</td><td>128.8</td><td>+1.1</td></tr>
+     <tr><td>부채비율</td><td>189.0%</td><td>183.7%</td><td>−5.3%p</td></tr>
+    </tbody></table></div>
+   <p>부채비율 184%, 차입금 173조원. 숫자만 보면 빚이 많은 회사예요. 그런데 이 빚은 대부분 차를 만드는 데 쓴 게 아니라 <b>고객에게 다시 빌려준 돈</b>이에요. 현대캐피탈이 사채를 찍어 돈을 빌리고, 그 돈으로 할부 대출과 리스를 해 주는 구조예요. 은행처럼 빌린 돈과 빌려준 돈이 함께 커져요.</p>
+   <div class="notes" style="margin-top:18px">
+    <div class="note"><div class="h">🔍 회계사의 돋보기 · 주석 37 (부문별 자산·부채)</div>
+     <p>재무상태표를 사업부별로 나눠 보면 그림이 달라져요. <b>금융부문</b>은 자산 213.9조원에 차입금·사채가 175.5조원이에요. <b>차량부문</b>은 차입금·사채가 7.7조원뿐이고, 현금·금융자산은 26.4조원이에요. 차량부문만 보면 <b>약 18.8조원의 순현금</b>을 가진 회사예요.</p>
+     <p class="small mute">부문 숫자는 내부거래를 빼기 전 단순 합산이라 연결 숫자와 합이 맞지 않아요. 순현금 = 현금 8.3 + 유동금융자산 11.5 + 비유동금융자산 6.7 − 차입금·사채 7.7 (글쓴이 계산). 비유동금융자산에는 주식 등 바로 현금이 되기 어려운 자산이 섞여 있을 수 있어요.</p></div>
+    <div class="note"><div class="h">🔍 회계사의 돋보기 · 관계기업 39.2조</div>
+     <p>현대차는 기아의 최대주주예요. 그런데 지분이 절반이 안 돼 기아를 연결하지 않고, 지분만큼의 순자산을 "관계기업투자"로 잡아요. 기아가 번 이익 중 현대차 몫은 매출이 아니라 손익계산서의 <b>지분법이익</b>으로 들어와요. 3분기 지분법이익 5,533억원에는 이 몫이 들어 있어요.</p></div>
+   </div>
+  </section>
+
+  <section id="cf">
+   <span class="kicker">3. 현금흐름표 · 2026년 1~9월 (9개월)</span>
+   <h2>9개월 동안 번 27조원은 어디로 갔을까</h2>
+   <p class="lede">영업으로 번 돈의 절반은 고객에게 빌려준 리스 차와 할부로 다시 나갔어요.</p>
+   <div class="fig">
+    <p class="s">현금및현금성자산 기준, 단위 조원. 9개월 누적</p>
+    <div class="scroll d-only"><svg id="wf" viewBox="0 0 980 420" role="img" aria-label="1월 초 현금 18.4조, 이익과 비현금 조정 +27.4, 리스·할부 자산 증가 −13.5, 충당부채 사용 −4.7, 기타 운전자본 −0.7, 이자·배당·세금 −5.8, 설비·개발 투자 −7.3, 관계사 출자 −1.7, 기타 투자 +0.5, 차입 순증 +5.3, 배당 −2.1, 자사주 −0.4, 기타 재무 +0.1, 환율 −0.7, 9월 말 현금 14.7조"></svg></div>
+    <div class="mfig m-only"><svg id="m-wf" role="img" aria-label="1월 초 현금 18.4조에서 9월 말 현금 14.7조까지의 현금 흐름"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>기초·기말 현금</span><span><i style="background:#8D97D6"></i>들어온 돈</span><span><i style="background:#F2B33D"></i>나간 돈</span></div>
+    <p class="cap">"이익+비현금 조정"은 순이익 7.4조에 감가상각 등 현금이 나가지 않은 비용과 금융업 이자 손익 조정을 더한 값이에요. 리스·할부 자산 증가 = 운용리스자산 증가 11.3조 + 금융업채권 변동 2.2조. 이자 지급 6.4조는 대부분 금융부문이 낸 이자예요. 설비·개발 투자 = 유형자산 5.2조 + 무형자산 2.1조 취득.</p>
+   </div>
+   <p>9개월 영업활동 현금흐름은 <b>2.7조원</b>이에요. 순이익(7.4조원)보다 훨씬 적어요. 그래도 1년 전(−3.9조원)보다는 나아졌어요. 차이를 만든 건 현대캐피탈의 리스·할부 자산이에요. 차를 리스로 내주면 그 차값이 영업활동에서 현금 유출로 잡혀요. 금융 자회사가 커질수록 연결 영업현금흐름은 작아 보여요.</p>
+   <p>그래서 자동차 회사는 <b>사업부별 현금흐름</b>을 따로 봐야 해요. 주석 37에 따르면 9개월 동안 차량부문은 영업으로 11.3조원을 벌었고, 금융부문은 −5.5조원이었어요(내부거래 제거 전). 다만 차량부문 11.3조원에는 본사가 해외 자회사 등에서 받은 배당금 4.4조원이 들어 있어요. 연결로 보면 그룹 안에서 돈이 옮겨 다닌 거예요. 그래서 이 숫자로 차량부문의 잉여현금흐름을 계산하기는 어려워요. 회사는 IR 가이던스에서 올해 <b>금융부문을 뺀 FCF를 −1.0조~+0.5조원</b>으로 제시했어요. 차를 팔아 번 돈이 설비·개발 투자(올해 계획 16조원)에 거의 다 들어간다는 뜻이에요.</p>
+   <div class="note"><div class="h">🔍 회계사의 돋보기 · 충당부채 사용 4.7조</div>
+    <p>9개월 동안 충당부채에서 4.7조원이 현금으로 나갔어요. 이 중 3.1조원이 판매보증(무상 수리)이에요. 손익계산서의 판매보증비는 환율 때문에 줄었지만, 실제로 수리에 쓰는 현금은 계속 나가고 있다는 뜻이에요. 앞의 판매보증비 돋보기와 같이 봐야 하는 숫자예요.</p>
+   </div>
+  </section>
+
+  <section id="issue">
+   <span class="kicker">4. 숫자 뒤의 이야기 · 주요 이슈</span>
+   <h2>지금 이 회사를 둘러싼 여덟 가지</h2>
+   <div class="issues">
+    <div class="issue"><span class="tag neg">생산</span><b>단체교섭 파업으로 국내 공장 생산 차질</b><p>7월 13~15일 부분파업(하루 각 2시간씩), 8월 21일 전면파업. 9월 2일 단체교섭이 최종 타결돼 생산을 재개했어요. 공시상 대상은 울산공장 등 전 사업장으로, 2025년 별도 매출 기준 연결 매출의 42%에 해당해요. 아산공장은 별도로 7월 25일~8월 11일 노후 설비 교체 공사로 멈췄어요.</p><span class="src">DART 생산중단·생산재개 공시 (2026.7.13, 7.24, 8.24, 9.2)</span></div>
+    <div class="issue"><span class="tag neg">가이던스</span><b>올해 판매·이익률 목표를 낮췄어요</b><p>판매 목표 416만대 → 400만대, 연결 영업이익률 6.3~7.3% → 5.5~6.5%, 투자 17.8조원 → 16조원. 1~11월 판매는 355만대(전년 대비 −6.8%)예요.</p><span class="src">DART 장래사업·경영계획 정정 (2026.10.29) · 영업(잠정)실적 (2026.12.1)</span></div>
+    <div class="issue"><span class="tag neu">관세</span><b>미국 관세 15%, 부담은 계속</b><p>한·미 합의로 관세율은 15%가 됐어요. 회사는 컨퍼런스콜에서 올해 관세 부담이 작년(최대 약 4조원)과 비슷한 수준일 거라고 밝혔어요.</p><span class="src">Investing.com 3Q26 컨퍼런스콜 전문 · 허프포스트코리아 2026.10.29</span></div>
+    <div class="issue"><span class="tag neg">주가</span><b>고점 78만 3천원 → 27만원대</b><p>로봇(보스턴다이내믹스) 기대감으로 6월 1일 장중 78만 3천원까지 올랐다가, 본업 부진과 상장 기대 후퇴로 65%가량 내려왔어요. 최근 3개월 증권사 목표주가 보고서 42건 중 41건이 하향이었어요.</p><span class="src">뉴시스 2026.12.4 · 인베스트조선 2026.10.13·26</span></div>
+    <div class="issue"><span class="tag pos">주주환원</span><b>분기배당 2,500원, 자사주 소각</b><p>3분기 배당 주당 2,500원(기준일 11.30). 8월 31일 자사주 보통주 129만주와 우선주 121만주를 소각했어요(이사회 전날 종가 기준 7,891억원).</p><span class="src">DART 배당결정 (2026.10.29) · 주식소각결정 (2026.8.26)</span></div>
+    <div class="issue"><span class="tag neu">노사</span><b>임금협상 결과로 직원에게 자사주 지급</b><p>11월 20일 자사주 91만 5,660주를 직원과 우리사주조합에 지급했어요(이사회 전날 종가 기준 2,710억원). 처분 후 남은 보통주 자사주는 약 13만주예요.</p><span class="src">DART 자기주식처분결과보고서 (2026.11.24)</span></div>
+    <div class="issue"><span class="tag neu">경영진</span><b>각자 대표이사 교체</b><p>최영일 대표이사가 사임하고, 재경본부장 이승조 부사장이 11월 30일 새 대표이사가 됐어요. 정의선·무뇨스 대표이사는 그대로예요.</p><span class="src">DART 대표이사 변경 안내공시 (2026.11.30)</span></div>
+    <div class="issue"><span class="tag neu">투자</span><b>울산공장 재건축, 영남권 투자, SDV</b><p>울산 1공장과 4공장 2라인 재건축 방침을 결정했지만 규모와 시기는 미정이에요. 그룹의 영남권 10년 42조원 투자 방침도 회사별 금액은 미확정이에요. 소프트웨어 자회사 포티투닷 유상증자에 2,852억원을 넣기로 했어요.</p><span class="src">DART 풍문해명 (2026.7.29, 10.30) · 특수관계인에 대한 출자 (2026.10.29)</span></div>
+   </div>
+  </section>
+
+  <section id="own">
+   <span class="kicker">5. 지분 구조</span>
+   <h2>현대모비스 → 현대차 → 기아 → 다시 현대모비스</h2>
+   <p class="lede">국내 대기업 중 순환출자 고리가 남아 있는 거의 유일한 그룹이에요.</p>
+   <p>현대차의 최대주주는 현대모비스(22.50%)예요. 현대차는 기아의 최대주주이고, 기아는 다시 현대모비스의 최대주주예요. 세 회사가 서로를 동그랗게 붙잡고 있는 구조예요. 정몽구 명예회장(5.60%)과 정의선 회장(2.75%)은 현대차 주식을 직접 갖고 있어요.</p>
+   <div class="fig">
+    <p class="t">현대차 지분도</p>
+    <p class="s">현대차 지분은 2026.9.30 분기보고서 기준, 기아·현대모비스 지분은 2026.11.30 현대모비스 대량보유보고서의 "최대주주 지분율" 기준. 보통주 기준</p>
+    <div class="own">
+     <div class="chain">
+      <div class="ent"><b>현대모비스</b><small>부품 · 현대차 최대주주</small></div>
+      <div class="arrow">22.50%</div>
+      <div class="ent core"><b>현대자동차</b><small>완성차 · 유가증권시장 상장</small></div>
+      <div class="arrow">35.17%</div>
+      <div class="ent"><b>기아</b><small>완성차 · 현대차의 관계기업</small></div>
+      <div class="arrow">18.29%</div>
+      <div class="ent"><b>현대모비스 (다시 처음으로)</b><small>기아가 현대모비스의 최대주주</small></div>
+      <div class="arrow">현대차의 주요 종속회사</div>
+      <div class="subs">
+       <div class="ent"><b>현대캐피탈</b><small>할부·리스 (금융부문)</small></div>
+       <div class="ent"><b>현대카드</b><small>신용카드 (금융부문)</small></div>
+       <div class="ent"><b>현대로템</b><small>방산·철도·플랜트 (기타부문)</small></div>
+       <div class="ent"><b>HMA · HMMA · HMGMA</b><small>미국 판매·생산 법인</small></div>
+      </div>
+     </div>
+     <div>
+      <p class="t" style="font-size:16px">누가 현대차를 갖고 있나</p>
+      <div class="stack" role="img" aria-label="주주 구성: 현대모비스 22.50%, 정몽구 5.60%, 정의선 2.75%, 기타 특수관계인 0.01%, 기타 69.14%">
+       <span style="width:22.5%;background:#3E4DA8"></span><span style="width:5.6%;background:#8D97D6"></span><span style="width:2.75%;background:#C5CBEA"></span><span style="width:69.15%;background:#EFE5CC"></span>
+      </div>
+      <ul class="holders">
+       <li><span><i style="background:#3E4DA8"></i>현대모비스 (최대주주)</span><b>22.50%</b></li>
+       <li><span><i style="background:#8D97D6"></i>정몽구 명예회장</span><b>5.60%</b></li>
+       <li><span><i style="background:#C5CBEA"></i>정의선 회장</span><b>2.75%</b></li>
+       <li><span><i style="background:#EFE5CC"></i>기타 (외국인·기관·개인 등)</span><b>69.15%</b></li>
+      </ul>
+      <p class="small mute">최대주주와 특수관계인 합계 30.86%. 보통주 의결권 기준이에요.</p>
+      <div class="note"><div class="h">🔍 회계사의 돋보기 · 정의선 회장의 지배력은 어디서 오나</div>
+       <p>그룹 꼭대기에 있는 회사는 현대모비스예요. 그런데 언론 보도에 따르면 정의선 회장의 현대모비스 직접 지분은 0.33%예요. 그래서 시장은 언젠가 "현대모비스 지분 확보"와 "순환출자 해소"가 함께 일어날 거라고 봐요. 회사는 확정된 계획을 밝힌 적이 없어요. 이 이야기는 <b>그룹 지도</b> 시리즈에서 자세히 다룰게요.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section id="comp">
+   <span class="kicker">6. 산업과 경쟁사</span>
+   <h2>기아, 도요타와 나란히 놓으면</h2>
+   <p class="lede">이익률은 도요타보다 2%p 낮지만, "이익의 22%가 금융"이라는 점은 똑같아요.</p>
+   <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>회사 (기간)</th><th>매출</th><th>영업이익</th><th>영업이익률</th></tr></thead>
+    <tbody>
+     <tr class="hl"><td>현대차<small>2026년 1~9월, K-IFRS 연결</small></td><td>140.3조원</td><td>8.04조원</td><td>5.7%</td></tr>
+     <tr><td>현대차 3분기만<small>2026년 7~9월</small></td><td>45.1조원</td><td>2.68조원</td><td>5.9%</td></tr>
+     <tr><td>기아<small>2026년 1~9월, K-IFRS 연결</small></td><td>94.1조원</td><td>6.65조원</td><td>7.1%</td></tr>
+     <tr><td>기아 3분기만<small>2026년 7~9월</small></td><td>31.6조원</td><td>1.82조원</td><td>5.8%</td></tr>
+     <tr><td>도요타<small>2026년 4~9월 (FY2027 상반기), IFRS</small></td><td>26.96조엔</td><td>2.19조엔</td><td>8.1%</td></tr>
+    </tbody></table></div>
+   <p class="small mute">회계 기준과 기간이 달라 단순 비교에는 한계가 있어요. 도요타는 SEC에 낸 Form 6-K(2026.11.5), 현대차·기아는 DART 3분기보고서 숫자예요.</p>
+   <p>금융부문의 비중은 두 회사가 거의 같아요. 현대차는 9개월 영업이익 8.04조원 중 1.81조원(22%)이 금융부문, 도요타는 상반기 영업이익 2.19조엔 중 0.47조엔(22%)이 금융부문이에요. 자동차 회사가 차를 파는 것만큼 <b>차 살 돈을 빌려주는 것</b>으로 돈을 번다는 뜻이에요.</p>
+   <h3>현대차의 강점과 약점</h3>
+   <div class="notes">
+    <div class="note"><div class="h">강점</div>
+     <p><b>하이브리드.</b> 3분기 하이브리드 판매 비중 18.2%로 1년 새 2.7%p 올랐어요. 전기차 수요가 주춤할 때 이익을 지켜 준 차종이에요. <b>미국 판매.</b> 산업 수요가 줄었는데도 미국 소매 판매는 3.5% 늘었고, 점유율 6.6%로 6개 분기 연속 6%대를 지켰어요(IR 자료). <b>차량부문의 재무 체력.</b> 금융부문을 떼고 보면 순현금이 약 18.8조원이에요(내부거래 제거 전, 글쓴이 계산). <b>현지 생산.</b> 미국 조지아(HMGMA)·앨라배마 공장으로 관세 부담을 일부 줄일 수 있어요.</p></div>
+    <div class="note"><div class="h">약점과 위험</div>
+     <p><b>국내 생산 의존.</b> 파업 한 번에 분기 도매 판매가 11% 빠졌어요. <b>관세.</b> 연간 수조원 규모의 비용이 이어져요. <b>이익의 질.</b> 3분기 영업이익 증가는 9월 말 환율로 줄어든 판매보증비에 기댄 면이 커요. 환율이 되돌아가면 함께 사라질 수 있는 이익이에요.</p></div>
+   </div>
+  </section>
+
+  <section id="val">
+   <span class="kicker">7. 밸류에이션</span>
+   <h2>PBR 0.6배. 장부가치의 60%만 쳐주는 이유</h2>
+   <p class="lede">이익의 크기보다 이익의 "질"과 지배구조 할인이 가격에 반영돼 있어요.</p>
+   <div class="tblwrap"><table class="tbl compact">
+    <thead><tr><th>지표</th><th>값</th><th>계산 방법</th></tr></thead>
+    <tbody>
+     <tr><td>주가 (보통주)</td><td>271,000원</td><td><small>2026.12.04 종가 (중앙이코노미뉴스)</small></td></tr>
+     <tr><td>시가총액 (보통주)</td><td>55.1조</td><td><small>주가 × 보통주 2억 347만주. 우선주 3종(5,942만주)은 빠져 있어요</small></td></tr>
+     <tr class="hl"><td>PER (최근 4개 분기)</td><td>9.4배</td><td><small>주가 ÷ 4Q25~3Q26 보통주 EPS 28,830원 (3Q26 누적 25,022 + 4Q25 3,808)</small></td></tr>
+     <tr class="hl"><td>PBR</td><td>0.61배</td><td><small>주가 ÷ 주당 순자산 44.2만원 (지배주주 자본 116.2조 ÷ 보통주+우선주 2억 6,275만주)</small></td></tr>
+     <tr><td>ROE (최근 4개 분기)</td><td>6.6%</td><td><small>지배주주 순이익 7.59조 ÷ 평균 지배주주 자본 (2025년 말·2026년 9월 말)</small></td></tr>
+     <tr><td>배당수익률</td><td>3.7%</td><td><small>회사가 정한 최소 주당배당금 10,000원 기준 (2025~2027년 주주환원 정책: 총주주환원율 35% 이상, 최소배당 1만원). 2026년은 분기 2,500원씩 3번 결정</small></td></tr>
+     <tr><td>차량부문 순현금</td><td>약 18.8조</td><td><small>주석 37 부문별 자산·부채, 내부거래 제거 전 (글쓴이 계산)</small></td></tr>
+     <tr><td>부채비율 (연결)</td><td>183.7%</td><td><small>부채 236.6조 ÷ 자본 128.8조. 대부분 금융부문 차입</small></td></tr>
+    </tbody></table></div>
+   <div class="tip"><b class="h">회계사의 한마디</b>
+    <p>PBR 0.6배는 "장부상 자본 100원을 60원에 판다"는 뜻이에요. 시장이 이렇게 보는 이유는 대개 ROE에 있어요. 자본으로 1년에 6.6%밖에 못 벌면, 투자자가 기대하는 수익률보다 낮아서 장부가치보다 싸게 거래되는 게 자연스러워요. 여기에 순환출자 같은 지배구조 할인도 붙어요.</p>
+    <p>그래서 이 회사의 주가를 움직일 숫자는 <b>ROE를 올릴 수 있느냐</b>예요. 영업이익률을 회사의 2030년 목표인 "9+α%"로 올리거나, 남는 현금을 배당과 소각으로 돌려 자본을 줄이는 방법이 있어요. 반대로 이번 분기처럼 기말 환율로 줄어든 판매보증비 덕에 지킨 이익은, 시장이 PER을 매길 때 할인해서 볼 가능성이 커요.</p>
+   </div>
+  </section>
+
+  <section>
+   <div class="tip"><b class="h">회계사의 한마디: 이 글의 결론</b>
+    <p>현대차의 3분기는 "덜 팔았지만 환율과 비용으로 버틴 분기"예요. 하이브리드와 평균 환율은 진짜 힘이었어요. 하지만 영업이익 증가분보다 큰 판매보증비 감소는 9월 말 환율이 만든 장부상 효과라서, 숫자를 그대로 받아들이기는 어려워요. 그리고 재무상태표와 현금흐름표는 이 회사가 절반은 자동차 회사, 절반은 금융 회사라는 걸 보여 줘요.</p>
+    <p>그래서 다음 분기에 제가 볼 숫자는 네 가지예요. ① <b>판매보증비와 12월 말 환율</b>. 환율이 9월 말보다 오르면 4분기 판매보증비가 커질 수 있어요. 실제 수리비(충당부채 사용액)가 분기 1조원 안팎에서 유지되는지도 같이 볼게요. ② <b>도매 판매</b>가 회복되는지. 연간 목표 400만대를 채우려면 12월 한 달에 약 45만대가 필요해요(11월 33.1만대, 월별 판매 공시 기준이라 목표 집계 기준과 다를 수 있어요). ③ <b>리스·할부 자산</b>과 금융부문 이익. ④ <b>관세 비용</b>과 환율.</p>
+   </div>
+  </section>
+
+  <section id="src">
+   <span class="kicker">출처</span>
+   <h2 style="font-size:24px">이 글에 쓴 자료</h2>
+   <details class="more"><summary>출처 19개 펼쳐 보기</summary>
+   <ol class="sources">
+    <li>현대자동차 IR, "2026년 3분기 경영실적 발표" 자료 (2026.10.29, 영업이익 증감 분석·판관비 내역·부문별 손익) — <a href="https://www.hyundai.com/content/dam/hyundai/ww/en/images/company/investor-relations/ir-events/pdf/ko/2026/1029/q3-2026-earnings-call-pt-ko.pdf">PDF</a></li>
+    <li>현대자동차 IR, "2026년 연간 가이던스 업데이트" (2026.10.29, 금융 제외 FCF 포함) — <a href="https://www.hyundai.com/content/dam/hyundai/ww/en/images/company/investor-relations/ir-events/pdf/ko/2026/1029/2026-annual-guidance-update-ko.pdf">PDF</a> · 실적 보도자료 — <a href="https://www.hyundai.com/worldwide/en/newsroom/detail/0000001298">링크</a></li>
+    <li>현대자동차 IR, 주주환원 정책 (총주주환원율 35%+, 최소배당금 10,000원, 배당 이력) — <a href="https://www.hyundai.com/worldwide/ko/company/ir/stock-information/shareholder-return-policy">링크</a></li>
+    <li>현대자동차 2026년 3분기보고서 (연결재무제표 및 주석 26·37, 사업의 내용, 주주에 관한 사항), DART, 2026.11.16 제출 — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001437">원문</a></li>
+    <li>현대자동차 2026년 반기보고서 (부문 정보·판매보증비 누적), DART, 2026.8.14 제출 — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003521">원문</a></li>
+    <li>현대자동차 2025년 사업보고서·2025년 3분기보고서·2026년 1분기보고서 (분기 실적·판매보증비·배당), DART — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394">2025 사업보고서</a></li>
+    <li>현대자동차 생산중단 (2026.7.13·7.24), 생산중단 정정 (8.24), 생산재개 (9.2) 공시, DART</li>
+    <li>현대자동차 장래사업·경영계획 정정, 영업실적 등에 대한 전망 정정 (2026.10.29), DART — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800231">원문</a></li>
+    <li>현대자동차 현금·현물배당결정 (2026.10.29), 주식소각결정 (2026.8.26), 자기주식처분결정 (10.29)·처분결과보고서 (11.24), DART</li>
+    <li>현대자동차 대표이사 변경 안내공시, 최대주주등소유주식변동신고서 (2026.11.30), DART — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800361">원문</a></li>
+    <li>현대모비스, 주식등의 대량보유상황보고서 (현대자동차 주식), 2026.11.30 — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001504">원문</a></li>
+    <li>현대자동차 풍문 또는 보도에 대한 해명 (2026.7.29·10.30), 특수관계인에 대한 출자 (2026.10.29), 영업(잠정)실적 (2026.12.1), DART</li>
+    <li>기아 2026년 3분기보고서 (연결 손익), DART</li>
+    <li>Toyota Motor Corporation, Form 6-K (FY2027 Semi-Annual Financial Summary), 2026.11.5 — <a href="https://www.sec.gov/Archives/edgar/data/1094517/000119312526448368/d87505dex992.htm">링크</a></li>
+    <li>Investing.com, "Earnings call transcript: Hyundai Motor Q3 2026 misses estimates, trims outlook" — <a href="https://www.investing.com/news/transcripts/earnings-call-transcript-hyundai-motor-q3-2026-misses-estimates-trims-outlook-93CH-4981603">링크</a></li>
+    <li>허프포스트코리아, "현대차 3분기 판매 11% 줄자 연간 판매 목표 낮췄다", 2026.10.29 · M포스트, 2026.10.29 (영업이익 증감 요인, 부문별 증감) — <a href="https://www.huffingtonpost.kr/article/261662">링크</a></li>
+    <li>브릿지경제, "[컨콜] 현대차 &quot;평균 환율 상승·기말 환율 하락 맞물려 3분기 수익성 방어&quot;", 2026.10.29 (판매보증충당부채 전입액·환율 효과) — <a href="https://www.viva100.com/article/20261029501152">링크</a> · 인베스트조선 2026.10.30 (기말 환율 하락폭) — <a href="https://www.investchosun.com/site/data/html_dir/2026/10/30/2026103080114.html">링크</a></li>
+    <li>카매거진·라이센스뉴스 등 3분기 실적 보도 (평균 환율 1,423원, 하이브리드 16만 7,414대), 2026.10.29 — <a href="https://www.carmgz.kr/news/articleView.html?idxno=23103">링크</a></li>
+    <li>뉴시스, "100만원 꿈꾸던 현대차, 26만원대 '털썩'", 2026.12.4 · 인베스트조선 2026.10.13·26 · 중앙이코노미뉴스 (12.4 종가) · 뉴스웨이 2026.10.6 (정의선 회장 현대모비스 지분) — <a href="https://www.newsis.com/view/NISX20261204_0003895844">링크</a></li>
+   </ol>
+   </details>
+   <div class="disc">
+    <p><b>보유 여부:</b> 미보유. 글쓴이는 작성일(2026.12.08) 현재 현대자동차 주식을 보유하고 있지 않아요.</p>
+    <p>이 글은 공시 자료와 언론 보도를 바탕으로 기업을 이해하기 위해 쓴 분석이며, 특정 종목의 매수·매도를 권유하지 않아요. 투자 판단과 그 결과는 투자자 본인에게 있어요. 숫자는 DART 연결재무제표 원 단위 금액을 조원으로 바꿔 반올림했어요. 밸류에이션 지표와 "글쓴이 계산"으로 표시한 숫자는 글쓴이가 직접 계산한 값이고, 계산 방법은 본문과 표에 적어 두었어요.</p>
+   </div>
+  </section>
+ </div>
+</article>
+<footer class="foot">
+ <p class="fq">“Every story has to have numbers attached to it, and every number has to have a story behind it.” <span>— Aswath Damodaran</span></p>
+ <p>© 2026 비욘드라인 · Beyond the bottom line.</p>
+</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const C={main:'#3E4DA8',main2:'#5A68BC',main3:'#8D97D6',sub:'#C5CBEA',acc:'#F2B33D',acc2:'#B57A0E',tx:'#28283A',mute:'#6E6C80',line:'#EFE5CC',liab:'#D9D6E4',up:'#D2403A'};
+const el=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const f1=v=>(Math.round(v*10)/10).toFixed(1);
+const f2=v=>(Math.round(v*100)/100).toFixed(2);
+
+/* ---------- sankey (income statement) ---------- */
+{
+ const s=document.getElementById('sankey');
+ const k=7.0,w=14,top=70,gap=30;
+ const X=[110,268,426,584,742,890];
+ const N={};
+ const add=(id,col,y,v,c)=>N[id]={x:X[col],y,h:v*k,v,c};
+ add('rev',1,top,45.11,C.main);
+ add('gp',2,top,7.32,C.main); add('cogs',2,top+7.32*k+gap,37.79,C.acc);
+ add('op',3,top,2.68,C.main); add('nonop',3,top+2.68*k+44,0.23,C.main3); add('sga',3,top+2.68*k+130,4.64,C.acc);
+ add('pbt',4,top,2.91,C.main);
+ add('ni',5,top,1.93,C.main); add('tax',5,top+1.93*k+gap,0.97,C.acc2);
+ const segs=[['veh',33.06,C.main],['fin',9.19,C.main3],['etc',2.86,C.sub]];
+ let y0=top-16;
+ segs.forEach(([id,v,c])=>{add(id,0,y0,v,c);y0+=v*k+16});
+ const out={},inn={};
+ const band=(a,b,v,c,op)=>{
+  const A=N[a],B=N[b],h=v*k;
+  const sy=A.y+(out[a]||0),ty=B.y+(inn[b]||0);out[a]=(out[a]||0)+h;inn[b]=(inn[b]||0)+h;
+  const x0=A.x+w,x1=B.x,m=(x0+x1)/2;
+  el(s,'path',{d:`M${x0},${sy}C${m},${sy} ${m},${ty} ${x1},${ty}L${x1},${ty+h}C${m},${ty+h} ${m},${sy+h} ${x0},${sy+h}Z`,fill:c,'fill-opacity':op});
+ };
+ band('veh','rev',33.06,C.main,.28);band('fin','rev',9.19,C.main3,.4);band('etc','rev',2.86,C.sub,.8);
+ band('rev','gp',7.32,C.main,.28);band('rev','cogs',37.79,C.acc,.45);
+ band('gp','op',2.68,C.main,.28);band('gp','sga',4.64,C.acc,.45);
+ band('op','pbt',2.68,C.main,.28);band('nonop','pbt',0.23,C.main3,.6);
+ band('pbt','ni',1.93,C.main,.28);band('pbt','tax',0.97,C.acc2,.35);
+ for(const id in N){const n=N[id];el(s,'rect',{x:n.x,y:n.y,width:w,height:Math.max(n.h,2),fill:n.c,rx:2})}
+ const lab=(id,lines,pos)=>{const n=N[id];let x,y,anc='start';
+  if(pos==='top'){x=n.x-2;y=n.y-30}else if(pos==='left'){x=n.x-8;y=n.y+n.h/2-8;anc='end'}else{x=n.x+w+8;y=n.y+Math.min(n.h,40)/2-6}
+  lines.forEach((t,i)=>el(s,'text',{x,y:y+i*17,'text-anchor':anc,'font-size':i?13:14.5,'font-weight':i?400:700,fill:i?C.mute:C.tx},t));};
+ lab('veh',['차량','33.1조 · 73.3%'],'left');lab('fin',['금융','9.2조 · 20.4%'],'left');lab('etc',['기타(로템 등)','2.9조 · 6.3%'],'left');
+ lab('rev',['매출','45.1조'],'top');lab('gp',['매출총이익','7.3조 · 16.2%'],'top');lab('op',['영업이익','2.68조 · 5.9%'],'top');
+ lab('pbt',['세전이익','2.91조 · 6.4%'],'top');lab('ni',['순이익','1.93조 · 4.3%'],'top');
+ lab('cogs',['매출원가','37.8조 · 83.8%'],'right');lab('sga',['판매비와관리비','4.6조 · 10.3%','판매보증비는 0.03조'],'right');
+ [['영업외 이익(순) +0.23조',700,C.main2],['지분법 +0.55 · 금융 +0.24',400,C.mute],['기타 −0.56',400,C.mute]].forEach(([tt,fw,cc],i)=>el(s,'text',{x:N.nonop.x+22,y:N.nonop.y+24+i*16,'text-anchor':'start','font-size':i?12.5:13.5,'font-weight':fw,fill:cc},tt));lab('tax',['법인세','0.97조','유효세율 33.5%'],'right');
+}
+
+/* ---------- warranty expense ---------- */
+{
+ const s=document.getElementById('warr');
+ const Q=[['3Q25',1.257],['4Q25',0.979],['1Q26',0.932],['2Q26',0.956],['3Q26',0.034]];
+ const L=40,R=880,B=210,k=140/1.3,step=(R-L)/Q.length,bw=90;
+ el(s,'line',{x1:L,x2:R,y1:B,y2:B,stroke:C.mute,'stroke-opacity':.4});
+ Q.forEach(([q,v],i)=>{const cx=L+step*i+step/2,h=Math.max(v*k,3),last=i===Q.length-1;
+  el(s,'rect',{x:cx-bw/2,y:B-h,width:bw,height:h,rx:6,fill:last?C.acc:C.sub});
+  el(s,'text',{x:cx,y:B-h-10,'text-anchor':'middle','font-size':15,'font-weight':700,fill:last?C.acc2:C.tx},last?'343억':f2(v)+'조');
+  el(s,'text',{x:cx,y:B+24,'text-anchor':'middle','font-size':14,fill:C.mute},q);});
+ el(s,'text',{x:L,y:20,'font-size':13,fill:C.mute},'판매보증비 (조원)');
+}
+
+/* ---------- quarterly bars + OPM line ---------- */
+{
+ const s=document.getElementById('qtr');
+ const Q=[{q:'3Q25',r:46.72,m:5.43},{q:'4Q25',r:46.84,m:3.62},{q:'1Q26',r:45.94,m:5.47},{q:'2Q26',r:49.22,m:5.79},{q:'3Q26',r:45.11,m:5.93}];
+ const L=60,R=840,T=40,B=280,bw=76,step=(R-L)/Q.length,ky=(B-T)/60,km=(B-T)/10;
+ [0,2.5,5,7.5,10].forEach(g=>{const y=B-g*km;el(s,'line',{x1:L,x2:R,y1:y,y2:y,stroke:C.line});el(s,'text',{x:R+8,y:y+4,'font-size':12,fill:C.acc2},g+'%')});
+ const pts=[];
+ Q.forEach((d,i)=>{
+  const cx=L+step*i+step/2,h=d.r*ky;
+  el(s,'rect',{x:cx-bw/2,y:B-h,width:bw,height:h,rx:6,fill:i===Q.length-1?C.main:C.sub});
+  el(s,'text',{x:cx,y:B-14,'text-anchor':'middle','font-size':14,'font-weight':700,fill:i===Q.length-1?'#fff':C.tx},f1(d.r)+'조');
+  el(s,'text',{x:cx,y:B+22,'text-anchor':'middle','font-size':14,fill:C.mute},d.q);
+  pts.push([cx,B-d.m*km,d.m]);
+ });
+ el(s,'polyline',{points:pts.map(p=>p[0]+','+p[1]).join(' '),fill:'none',stroke:C.acc,'stroke-width':3});
+ pts.forEach(p=>{el(s,'rect',{x:p[0]+6,y:p[1]-28,width:52,height:20,rx:5,fill:'#fff','fill-opacity':.9});el(s,'circle',{cx:p[0],cy:p[1],r:5,fill:'#fff',stroke:C.acc2,'stroke-width':2.5});
+  el(s,'text',{x:p[0]+10,y:p[1]-13,'font-size':13,'font-weight':700,fill:C.acc2},f1(p[2])+'%')});
+ el(s,'text',{x:L,y:18,'font-size':13,fill:C.mute},'매출 (조원)');
+ el(s,'text',{x:R+40,y:18,'text-anchor':'end','font-size':13,fill:C.acc2},'영업이익률');
+}
+
+/* ---------- balance sheet treemap ---------- */
+{
+ const s=document.getElementById('bs-map');
+ const A=[['할부·대출 채권',130.63,134.35],['리스 차량',56.36,53.94],['유형자산',48.52,48.75],['관계기업',39.22,37.91],['재고자산',20.76,20.66],['현금성 자산',20.07,24.50],['무형자산',10.66,9.27],['기타 자산',39.20,39.46]];
+ const LE=[['차입금·사채',172.65,175.39],['자본',128.80,127.65],['기타 부채',33.57,31.48],['매입·미지급',19.58,22.14],['충당부채',10.81,12.19]];
+ const acol=['#3E4DA8','#4F5DB5','#6470C0','#7F89CB','#9AA2D6','#A9B0DC','#B8BEE3','#C9CEEA'];
+ function squarify(items,x,y,W,H){
+  const tot=items.reduce((a,b)=>a+b.v,0),sc=W*H/tot,res=[];
+  let rest=items.map(i=>({...i,a:i.v*sc}));
+  while(rest.length){
+   const short=Math.min(W,H);let row=[rest[0]],best=worst(row,short),i=1;
+   while(i<rest.length){const nr=row.concat(rest[i]);const wv=worst(nr,short);if(wv<=best){row=nr;best=wv;i++}else break}
+   const ra=row.reduce((a,b)=>a+b.a,0);
+   if(W>=H){const cw=ra/H;let yy=y;row.forEach(r=>{const h=r.a/cw;res.push({...r,x,y:yy,w:cw,h});yy+=h});x+=cw;W-=cw}
+   else{const ch=ra/W;let xx=x;row.forEach(r=>{const w=r.a/ch;res.push({...r,x:xx,y,w,h:ch});xx+=w});y+=ch;H-=ch}
+   rest=rest.slice(row.length);
+  }
+  return res;
+  function worst(r,sd){const sum=r.reduce((a,b)=>a+b.a,0),mx=Math.max(...r.map(z=>z.a)),mn=Math.min(...r.map(z=>z.a));return Math.max(sd*sd*mx/(sum*sum),sum*sum/(sd*sd*mn))}
+ }
+ const draw=(list,x,y,W,H,colorOf,txtOf)=>{
+  squarify(list,x,y,W,H).forEach(r=>{
+   el(s,'rect',{x:r.x+1.5,y:r.y+1.5,width:r.w-3,height:r.h-3,rx:8,fill:colorOf(r)});
+   const tc=txtOf(r),d=r.v-r.p,ds=(d>=0?'+':'−')+f1(Math.abs(d));
+   if(r.w>110&&r.h>60){el(s,'text',{x:r.x+12,y:r.y+24,'font-size':14.5,'font-weight':700,fill:tc},r.n);
+    el(s,'text',{x:r.x+12,y:r.y+(r.h>110&&r.w>150?58:46),'font-size':r.h>110&&r.w>150?26:18,'font-family':'Gowun Dodum,sans-serif',fill:tc},f1(r.v)+'조');
+    el(s,'text',{x:r.x+12,y:r.y+(r.h>110&&r.w>150?80:64),'font-size':12.5,fill:tc,'fill-opacity':.85},'('+ds+')')}
+   else if(r.w>70&&r.h>36){el(s,'text',{x:r.x+8,y:r.y+18,'font-size':12.5,'font-weight':700,fill:tc},r.n);el(s,'text',{x:r.x+8,y:r.y+33,'font-size':12,fill:tc},f1(r.v)+' ('+ds+')')}
+   else{el(s,'text',{x:r.x+6,y:r.y+16,'font-size':11.5,'font-weight':700,fill:tc},r.n);el(s,'text',{x:r.x+6,y:r.y+30,'font-size':11,fill:tc},f1(r.v))}
+  });
+ };
+ const toItems=l=>l.map(([n,v,p],i)=>({n,v,p,i}));
+ const H=400,W=440,y=48;
+ draw(toItems(A).sort((a,b)=>b.v-a.v),10,y,W,H,r=>acol[r.i],r=>r.i<5?'#fff':C.tx);
+ draw(toItems(LE).sort((a,b)=>b.v-a.v),510,y,W,H,r=>r.n==='자본'?C.acc:['#CCC8DA','#E4E1EC','#D9D6E4','#E4E1EC','#D9D6E4'][r.i],()=>C.tx);
+ el(s,'text',{x:10,y:30,'font-size':16,'font-weight':700,fill:C.tx},'자산 365.4조');
+ el(s,'text',{x:510,y:30,'font-size':16,'font-weight':700,fill:C.tx},'부채 236.6조 + 자본 128.8조');
+ el(s,'text',{x:480,y:y+H/2+6,'text-anchor':'middle','font-size':24,fill:C.mute},'=');
+}
+
+/* ---------- cash waterfall, grouped by activity (9M) ---------- */
+{
+ const s=document.getElementById('wf');
+ const D=[['1월 초\n현금',18.36,'b'],['이익+\n비현금 조정',27.37,'o'],['리스·할부\n자산 증가',-13.47,'o'],['충당부채\n사용',-4.69,'o'],['기타\n운전자본',-0.69,'o'],['이자·배당\n·세금',-5.81,'o'],['설비·개발\n투자',-7.25,'i'],['관계사\n출자',-1.70,'i'],['기타\n투자',0.54,'i'],['차입\n순증',5.25,'f'],['배당',-2.13,'f'],['자사주',-0.40,'f'],['기타\n재무',0.05,'f'],['환율',-0.74,'x'],['9월 말\n현금',14.71,'b']];
+ const G={o:['영업활동',2.71,'#E6E9F8',C.main],i:['투자활동',-8.41,'#FFF1D2',C.acc2],f:['재무활동',2.78,'#EEEDF3',C.tx]};
+ const L=10,R=970,T=92,B=350,k=(B-T)/48,step=(R-L)/D.length,bw=step*0.6;
+ for(const g in G){const idx=D.map((d,i)=>d[2]===g?i:-1).filter(i=>i>=0);
+  const x1=L+step*idx[0]+3,x2=L+step*(idx[idx.length-1]+1)-3,[n,v,bg,tc]=G[g];
+  el(s,'rect',{x:x1,y:8,width:x2-x1,height:B-8+56,rx:12,fill:bg});
+  el(s,'text',{x:(x1+x2)/2,y:32,'text-anchor':'middle','font-size':15,'font-weight':700,fill:tc},n);
+  el(s,'text',{x:(x1+x2)/2,y:52,'text-anchor':'middle','font-size':14,fill:tc},(v>=0?'+':'−')+f1(Math.abs(v))+'조');}
+ el(s,'line',{x1:L,x2:R,y1:B,y2:B,stroke:C.mute,'stroke-opacity':.4});
+ let run=0;
+ D.forEach(([n,v,t],i)=>{
+  const cx=L+step*i+step/2;let y1,y2,c;
+  if(t==='b'){y1=B-v*k;y2=B;c=C.main;run=v}else{const a=run,b=run+v;y1=B-Math.max(a,b)*k;y2=B-Math.min(a,b)*k;c=v>=0?C.main3:C.acc;run=b}
+  el(s,'rect',{x:cx-bw/2,y:y1,width:bw,height:Math.max(y2-y1,1.5),rx:4,fill:c});
+  if(i<D.length-1){const ny=B-run*k;el(s,'line',{x1:cx+bw/2,x2:cx+step-bw/2,y1:ny,y2:ny,stroke:C.mute,'stroke-dasharray':'3 3'})}
+  const lab=t==='b'?f1(v):(v>=0?'+':'−')+f1(Math.abs(v));
+  el(s,'text',{x:cx,y:y1-7,'text-anchor':'middle','font-size':13.5,'font-weight':700,fill:t==='b'?C.main:(v>=0?C.tx:C.acc2)},lab);
+  n.split('\n').forEach((ln,j)=>el(s,'text',{x:cx,y:B+20+j*15,'text-anchor':'middle','font-size':12,fill:C.mute},ln));
+ });
+}
+}
+</script>
+<script src="../../assets/mcharts.js"></script>
+<script>
+{
+const f1=v=>(Math.round(v*10)/10).toFixed(1),C=MC.C;
+MC.sankey('m-sankey',{rev:45.11,cogs:37.79,gp:7.32,opex:4.64,op:2.68,adj:0.23,pbt:2.91,tax:0.97,ni:1.93,L:{rev:'45.1조',gp:['7.3조','16.2%'],op:['2.68조','5.9%'],pbt:['2.91조','6.4%'],ni:['1.93조','4.3%'],cogs:['매출원가 37.8조','매출의 83.8%'],opex:['판관비 4.6조','매출의 10.3%'],adj:['+ 영업외 이익 0.23조','지분법 +0.55 · 기타 −0.56'],tax:['법인세 0.97조','유효세율 33.5%']}});
+MC.hbars('m-warr',[{l:'3Q25',v:1.257,t:'1.26조',c:C.sub},{l:'4Q25',v:0.979,t:'0.98조',c:C.sub},{l:'1Q26',v:0.932,t:'0.93조',c:C.sub},{l:'2Q26',v:0.956,t:'0.96조',c:C.sub},{l:'3Q26',v:0.034,t:'343억',c:C.acc}],{max:1.4});
+MC.bars('m-qtr',[{l:'3Q25',v:46.72,m:5.43},{l:'4Q25',v:46.84,m:3.62},{l:'1Q26',v:45.94,m:5.47},{l:'2Q26',v:49.22,m:5.79},{l:'3Q26',v:45.11,m:5.93}],{fmt:f1,unit:'분기 매출 (조원)'});
+MC.treemap('m-bs-map',[['할부·대출 채권',130.63,134.35],['리스 차량',56.36,53.94],['유형자산',48.52,48.75],['관계기업',39.22,37.91],['재고자산',20.76,20.66],['현금성 자산',20.07,24.50],['무형자산',10.66,9.27],['기타 자산',39.20,39.46]],[['차입금·사채',172.65,175.39],['자본',128.80,127.65],['기타 부채',33.57,31.48],['매입·미지급',19.58,22.14],['충당부채',10.81,12.19]],{fmt:f1,left:'자산 365.4조',right:'부채 236.6 + 자본 128.8'});
+MC.waterfall('m-wf',[['b','1월 초 현금',18.36],['h','영업활동','+2.7조','o'],['d','순이익+비현금',27.37],['d','리스·할부 증가',-13.47],['d','충당부채 사용',-4.69],['d','기타 운전자본',-0.69],['d','이자·배당·세금',-5.81],['h','투자활동','−8.4조','i'],['d','설비·개발 투자',-7.25],['d','관계사 출자',-1.70],['d','기타 투자',0.54],['h','재무활동','+2.8조','f'],['d','차입 순증',5.25],['d','배당',-2.13],['d','자사주 매입',-0.40],['d','기타 재무',0.05],['h','환율 효과','−0.7조','x'],['d','환율',-0.74],['b','9월 말 현금',14.71]],{fmt:f1});
+}
+</script>
+</body>
+</html>
