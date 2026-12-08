@@ -17,7 +17,7 @@
       el(s, 'rect', { x: cx - bw / 2, y: B - h, width: bw, height: h, rx: 6, fill: last ? C.main : C.sub });
       el(s, 'text', { x: cx, y: B - h - 8, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.tx }, o.fmt ? o.fmt(d.v) : d.v);
       d.l.split('\n').forEach((t, j) => el(s, 'text', { x: cx, y: B + 18 + j * 15, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': j ? 700 : 400, fill: C.mute }, t));
-      if (d.m != null) { const cy = Math.min(B - h + 26, B - 18); el(s, 'circle', { cx, cy, r: 17, fill: '#fff', stroke: C.acc, 'stroke-width': 2.5 }); el(s, 'text', { x: cx, y: cy + 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: C.acc2 }, Math.round(d.m) + '%'); }
+      if (d.m != null) { const cy = Math.min(B - h + 26, B - 18); el(s, 'circle', { cx, cy, r: 17, fill: '#fff', stroke: C.acc, 'stroke-width': 2.5 }); el(s, 'text', { x: cx, y: cy + 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: C.acc2 }, (o.mfmt ? o.mfmt(d.m) : Math.round(d.m)) + '%'); }
     });
     el(s, 'text', { x: 0, y: 14, 'font-size': 12, fill: C.mute }, o.unit || '');
     if (items[0].m != null) el(s, 'text', { x: W, y: 14, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: C.acc2 }, '○ 영업이익률');
