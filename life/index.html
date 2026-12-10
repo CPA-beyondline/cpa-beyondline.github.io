@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>복리 인생 · 태어나는 건 운, 부자가 되는 건 시간</title>
+<meta name="description" content="랜덤으로 태어나 3분 만에 한 인생을 살아요. 세계 몇 %로 태어나, 몇 %까지 갈 수 있을까요?">
+<meta name="theme-color" content="#FFF4E0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="복리 인생 · 나는 세계 상위 몇 %로 태어났을까?">
+<meta property="og:description" content="태어나는 건 운, 부자가 되는 건 시간. 3분 만에 한 인생을 살아 보세요.">
+<meta property="og:url" content="https://cpa-beyondline.github.io/life/">
+<meta property="og:image" content="https://cpa-beyondline.github.io/life/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<style>
+:root{--bg:#FFF4E0;--card:#fff;--ink:#1F2A24;--mute:#7B7768;--line:#EEE2C8;--green:#1E7A4C;--green2:#E3F3EA;--coral:#FF6B4A;--coral2:#FFE7E0;--gold:#F5B700;--gold2:#FFF1C2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.disp{font-family:"Gowun Dodum",Pretendard,sans-serif;font-weight:400;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#app{max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:0 18px calc(24px + env(safe-area-inset-bottom));position:relative}
+.screen{display:none;animation:in .35s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.big{display:block;width:100%;background:var(--ink);color:#fff;border-radius:18px;padding:18px;font-size:19px;font-weight:700;box-shadow:0 6px 0 #0006;transition:transform .08s}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #0006}
+.big.coral{background:var(--coral);box-shadow:0 6px 0 #C2452B}
+.big.green{background:var(--green);box-shadow:0 6px 0 #135233}
+.ghost{display:block;width:100%;border-radius:16px;padding:14px;font-weight:700;background:#fff;box-shadow:0 0 0 1.5px var(--line)}
+.card{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--line),0 10px 30px #6a4a1014;padding:20px}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+
+/* start */
+#s-start{padding-top:40px;text-align:center}
+.logo{font-size:64px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+#s-start h1{font-size:52px;margin:14px 0 4px;line-height:1.1}
+#s-start h1 em{font-style:normal;color:var(--green)}
+.tag{font-size:19px;margin:0 0 26px;line-height:1.5}
+.tag b{background:linear-gradient(transparent 60%,var(--gold2) 60%)}
+.challenge{background:var(--coral2);color:#A3341C;border-radius:16px;padding:12px 14px;margin:0 0 16px;font-weight:600;font-size:15px}
+.hint{font-size:13px;color:var(--mute);margin:14px 0 30px}
+.dex{text-align:left}
+.dex h3{font-size:18px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.dex h3 span{font-family:Pretendard;font-size:13px;color:var(--mute)}
+#dex-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dx{aspect-ratio:1;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;font-size:26px;position:relative}
+.dx.off{filter:grayscale(1);opacity:.25}
+.dx i{position:absolute;bottom:3px;left:0;right:0;font-style:normal;font-size:9px;color:var(--mute);text-align:center;line-height:1.1}
+.foot{font-size:11.5px;color:var(--mute);margin-top:34px;line-height:1.6;text-align:left}
+.foot a{color:var(--mute)}
+
+/* birth */
+#s-birth{padding-top:46px;text-align:center}
+.roll{font-size:96px;line-height:1;height:120px;display:grid;place-items:center}
+.roll.spin{animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rolltxt{font-size:15px;color:var(--mute);margin:6px 0 0;min-height:24px}
+#birth-card{margin-top:4px}
+#birth-card h2{font-size:28px;margin:4px 0 6px;line-height:1.3}
+#birth-card h2 b{color:var(--green);font-weight:400}
+.pill{display:inline-block;background:var(--gold2);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.fact{background:#FBF6EA;border-radius:14px;padding:10px}
+.fact small{display:block;font-size:12px;color:var(--mute)}
+.fact b{font-size:18px}
+.lot{margin:6px 0 4px}
+.lot .n{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.bar{height:12px;border-radius:99px;background:#EFE7D6;position:relative;margin:12px 4px 4px;overflow:visible}
+.bar i{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 2px 6px #0003;transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar+div{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin:0 2px}
+.owl{display:flex;gap:10px;text-align:left;align-items:flex-start;background:var(--green2);border-radius:16px;padding:12px;margin:16px 0 18px;font-size:14.5px}
+.owl>span{font-size:28px;line-height:1}
+.owl b{display:block;font-size:12px;color:var(--green)}
+
+/* life */
+#s-life{padding-top:14px;user-select:none;-webkit-user-select:none}
+.hud{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0 10px}
+.hud .card{padding:14px 16px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.age{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.age small{font-size:16px;font-weight:600;margin-left:2px}
+.who{font-size:13px;color:var(--mute);margin-bottom:4px}
+.nw{text-align:right}
+.nw small{display:block;font-size:12px;color:var(--mute)}
+.nw b{font-size:22px;letter-spacing:-.02em}
+#spark{display:block;width:100%;height:54px;margin-top:8px}
+.prog{height:5px;background:#EFE7D6;border-radius:9px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+#feed{list-style:none;margin:6px 0 0;padding:0;min-height:52vh}
+#feed li{display:flex;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line);animation:in .25s ease;font-size:15px}
+#feed li .a{flex:none;width:40px;font-weight:700;color:var(--mute);font-size:13px;padding-top:2px}
+#feed li.hl{background:var(--gold2);border-radius:12px;border-color:transparent;padding-left:8px}
+#feed li.bad{background:var(--coral2);border-radius:12px;border-color:transparent;padding-left:8px}
+.speed{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:#1F2A24d9;color:#fff;font-size:13px;padding:7px 14px;border-radius:99px;z-index:2;pointer-events:none;transition:opacity .3s}
+
+/* decision */
+.dec{position:fixed;inset:0;z-index:10;background:#1F2A2499;display:none;align-items:flex-end;justify-content:center;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.dec.on{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.dec .card{width:100%;max-width:440px;animation:up .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.dec .em{font-size:44px;line-height:1}
+.dec .agechip{float:right;background:var(--ink);color:#fff;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.dec h3{font-size:24px;margin:8px 0 4px}
+.dec p{margin:0 0 12px}
+.dec .owl{margin:0 0 14px}
+.opts{display:grid;gap:9px}
+.opts button{text-align:left;background:#FBF6EA;border-radius:16px;padding:14px 16px;font-weight:700;font-size:16.5px;box-shadow:0 0 0 1.5px var(--line);transition:transform .08s,background .15s}
+.opts button:active{transform:scale(.98);background:var(--gold2)}
+
+/* result */
+#s-result{padding-top:26px}
+.type{text-align:center;padding:26px 20px 22px;background:linear-gradient(160deg,#fff 0%,#FFF8E8 100%)}
+.type .em{font-size:84px;line-height:1;animation:pop .6s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:scale(.2) rotate(-20deg)}}
+.type .lbl{font-size:14px;color:var(--mute);margin-top:8px}
+.type h2{font-size:34px;margin:2px 0 8px;line-height:1.2}
+.type p{margin:0;font-size:15.5px}
+.lr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0 0}
+.lr .box{background:#FBF6EA;border-radius:16px;padding:12px 8px;text-align:center}
+.lr .box small{display:block;font-size:12px;color:var(--mute)}
+.lr .box b{font-size:22px;letter-spacing:-.03em}
+.lr .arr{font-size:22px;color:var(--mute)}
+.stars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.stars div{background:#FBF6EA;border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}
+.stars b{display:block;color:var(--gold);font-size:18px;letter-spacing:2px}
+.sec{margin-top:14px}
+.sec h3{font-size:20px;margin:0 0 4px}
+#chart{display:block;width:100%;height:200px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.epi p{margin:0 0 8px}
+.vs{background:var(--coral2);border-radius:16px;padding:12px 14px;font-weight:600;margin-top:14px;text-align:center}
+.btns{display:grid;gap:10px;margin-top:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:20;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main id="app">
+
+<!-- 시작 -->
+<section id="s-start" class="screen on">
+  <div class="logo">🎲</div>
+  <h1>복리 <em>인생</em></h1>
+  <p class="tag">태어나는 건 <b>운</b>,<br>부자가 되는 건 <b>시간</b>.</p>
+  <div id="challenge" class="challenge" hidden></div>
+  <button id="btn-born" class="big coral">🎲 태어나기</button>
+  <p class="hint">3분이면 한 인생이 끝나요 · 가입 없음 · 무료</p>
+  <div class="dex card">
+    <h3>내 인생 도감 <span id="dex-n"></span></h3>
+    <div id="dex-grid"></div>
+  </div>
+  <div class="foot">
+    교육·오락용 시뮬레이션이며 투자 권유가 아니에요. 출생 국가는 인구가 많은 36개국에서 인구 비율대로 뽑고, 1인당 소득과 기대수명은 세계은행·UN의 2023년 무렵 수치를 반올림한 근사치예요. 세계 자산 순위는 UBS 글로벌 자산 보고서의 분포를 단순화한 추정이에요. 금액은 1달러=1,400원으로 환산했어요.<br>
+    만든 곳: <a href="../">비욘드라인</a>
+  </div>
+</section>
+
+<!-- 출생 -->
+<section id="s-birth" class="screen">
+  <div class="roll spin" id="roll">🌍</div>
+  <p class="rolltxt" id="rolltxt">출생 복권 추첨 중…</p>
+  <div id="birth-card" class="card" hidden>
+    <div style="font-size:56px;line-height:1" id="b-flag"></div>
+    <h2>당신은 <b id="b-country"></b>의<br><span id="b-class"></span>에서 태어났어요</h2>
+    <span class="pill">2026년생</span>
+    <div class="facts">
+      <div class="fact"><small>이 나라 1인당 소득</small><b id="b-gdp"></b></div>
+      <div class="fact"><small>평균 기대수명</small><b id="b-life"></b></div>
+    </div>
+    <div class="lot">
+      <div class="small mute">당신의 출발선</div>
+      <div class="n">세계 상위 <span id="b-top"></span></div>
+    </div>
+    <div class="bar"><i id="b-dot" style="left:0%"></i></div>
+    <div><span>가장 가난한 출발</span><span>가장 부유한 출발</span></div>
+    <div class="owl"><span>🦉</span><div><b>부엉이 할아버지</b><span id="b-owl"></span></div></div>
+    <button id="btn-live" class="big green">인생 시작 ▶</button>
+  </div>
+</section>
+
+<!-- 인생 -->
+<section id="s-life" class="screen">
+  <div class="hud">
+    <div class="card">
+      <div class="hrow">
+        <div>
+          <div class="who" id="h-who"></div>
+          <div class="age"><span id="h-age">0</span><small>세</small></div>
+        </div>
+        <div class="nw"><small>내 자산</small><b id="h-nw">0원</b></div>
+      </div>
+      <canvas id="spark"></canvas>
+      <div class="prog"><i id="h-prog"></i></div>
+    </div>
+  </div>
+  <ul id="feed"></ul>
+  <div class="speed" id="speed">화면을 누르고 있으면 빨라져요 ⏩</div>
+</section>
+
+<!-- 결정 -->
+<div class="dec" id="dec">
+  <div class="card">
+    <span class="agechip" id="d-age"></span>
+    <div class="em" id="d-em"></div>
+    <h3 id="d-title"></h3>
+    <p id="d-text"></p>
+    <div class="owl" id="d-owl"><span>🦉</span><div><b>부엉이 할아버지</b><span id="d-owltxt"></span></div></div>
+    <div class="opts" id="d-opts"></div>
+  </div>
+</div>
+
+<!-- 결과 -->
+<section id="s-result" class="screen">
+  <div class="card type">
+    <div class="em" id="r-em"></div>
+    <div class="lbl">나의 인생 유형</div>
+    <h2 id="r-name"></h2>
+    <p id="r-desc"></p>
+    <div class="lr">
+      <div class="box"><small>태어날 때</small><b id="r-start"></b></div>
+      <div class="arr">→</div>
+      <div class="box"><small>인생 최고 자산</small><b id="r-peak"></b></div>
+    </div>
+    <div class="stars">
+      <div>타고난 운<b id="r-luck"></b></div>
+      <div>내 선택<b id="r-skill"></b></div>
+    </div>
+    <div id="r-vs" class="vs" hidden></div>
+  </div>
+
+  <div class="card sec">
+    <h3>📈 내 인생 자산 그래프</h3>
+    <p class="small mute" style="margin:0 0 8px" id="r-sage"></p>
+    <canvas id="chart"></canvas>
+    <div class="legend"><span><i style="background:var(--coral)"></i>나</span><span><i style="background:var(--green)"></i>부엉이 할아버지처럼 살았다면</span></div>
+    <p class="small mute" style="margin:6px 0 0">부엉이 할아버지는 월급의 30%를 인덱스 펀드에 넣고, 폭락 때 더 사고, 65세에 절반을 기부해요.</p>
+  </div>
+
+  <div class="card sec epi">
+    <h3>🕊️ 에필로그</h3>
+    <div id="r-epi"></div>
+  </div>
+
+  <div class="btns">
+    <button class="big coral" id="btn-share">📸 결과 카드 공유하기</button>
+    <button class="big" id="btn-dare">🔗 친구에게 같은 인생 도전장 보내기</button>
+    <div class="row2">
+      <button class="ghost" id="btn-again">🎲 다시 태어나기</button>
+      <button class="ghost" id="btn-same">🔁 같은 인생 다시</button>
+    </div>
+  </div>
+  <div class="foot">교육·오락용 시뮬레이션이며 투자 권유가 아니에요. 숫자는 모두 물가를 뺀 오늘 가치 기준의 추정이에요. 만든 곳: <a href="../">비욘드라인</a></div>
+</section>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const KRW=1400;
+
+/* ---------- 데이터: [이름, 국기, 인구(백만), 1인당 소득(USD), 기대수명] 2023년 무렵 근사치 ---------- */
+const COUNTRIES=[
+['인도','🇮🇳',1428,2500,72],['중국','🇨🇳',1410,12600,78],['미국','🇺🇸',335,81700,77],['인도네시아','🇮🇩',278,4900,71],
+['파키스탄','🇵🇰',240,1400,67],['나이지리아','🇳🇬',224,1600,54],['브라질','🇧🇷',216,10000,76],['방글라데시','🇧🇩',173,2500,73],
+['러시아','🇷🇺',144,13800,73],['멕시코','🇲🇽',128,13900,75],['에티오피아','🇪🇹',127,1300,66],['일본','🇯🇵',124,33800,84],
+['필리핀','🇵🇭',117,3700,72],['이집트','🇪🇬',113,3500,71],['콩고민주공화국','🇨🇩',102,650,61],['베트남','🇻🇳',99,4300,74],
+['이란','🇮🇷',89,4500,74],['튀르키예','🇹🇷',85,13000,77],['독일','🇩🇪',84,52700,81],['태국','🇹🇭',72,7200,79],
+['영국','🇬🇧',68,48900,81],['프랑스','🇫🇷',68,46300,83],['탄자니아','🇹🇿',67,1200,67],['남아프리카공화국','🇿🇦',60,6000,62],
+['이탈리아','🇮🇹',59,38400,83],['케냐','🇰🇪',55,2000,63],['미얀마','🇲🇲',54,1200,67],['한국','🇰🇷',52,33100,83],
+['콜롬비아','🇨🇴',52,6900,77],['우간다','🇺🇬',49,1000,63],['스페인','🇪🇸',48,33500,83],['아르헨티나','🇦🇷',46,13700,77],
+['캐나다','🇨🇦',39,53400,82],['폴란드','🇵🇱',37,18700,78],['말레이시아','🇲🇾',34,11600,76],['호주','🇦🇺',27,64700,83]
+].map(([n,f,p,g,l])=>({n,f,p,g,l}));
+const TOTPOP=COUNTRIES.reduce((s,c)=>s+c.p,0);
+const CLASSES=[
+ {n:'형편이 어려운 집',m:.25,gift:0,inh:0},
+ {n:'넉넉하지 않은 집',m:.5,gift:.05,inh:0},
+ {n:'평범한 집',m:.85,gift:.2,inh:.5},
+ {n:'여유 있는 집',m:1.3,gift:.6,inh:2},
+ {n:'부잣집',m:2.6,gift:3,inh:12}];
+
+/* 출생 분포: 나라 × 가정 형편 5단계, 인구 가중 */
+const BIRTH=(()=>{const a=[];COUNTRIES.forEach((c,ci)=>CLASSES.forEach((k,qi)=>a.push({v:c.g*k.m,w:c.p/5,ci,qi})));
+ a.sort((x,y)=>x.v-y.v);let cum=0;const top={};a.forEach(e=>{top[e.ci+'_'+e.qi]=100-(cum+e.w/2)/TOTPOP*100;cum+=e.w});return{a,top}})();
+function incomeTop(v){let b=0;for(const e of BIRTH.a)if(e.v<v)b+=e.w;return Math.max(.01,100-b/TOTPOP*100)}
+
+/* 세계 성인 자산 분포(누적 % → USD), UBS 보고서 단순화 */
+const WP=[[0,1],[10,250],[25,2000],[50,8600],[75,35000],[90,137000],[99,1.1e6],[99.9,5.5e6],[99.99,3e7],[99.999,2e8]];
+function wealthTop(w){if(w<=1)return 100;for(let i=1;i<WP.length;i++)if(w<=WP[i][1]){const f=(Math.log(w)-Math.log(WP[i-1][1]))/(Math.log(WP[i][1])-Math.log(WP[i-1][1]));return 100-(WP[i-1][0]+f*(WP[i][0]-WP[i-1][0]))}return .0005}
+
+/* ---------- 유틸 ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function won(usd){const k=Math.max(0,usd)*KRW;
+ if(k>=1e12)return(k/1e12).toFixed(k>=1e13?0:1)+'조원';
+ if(k>=1e8)return(k/1e8).toFixed(k>=1e10?0:1).replace(/\.0$/,'')+'억원';
+ if(k>=1e4)return Math.round(k/1e4).toLocaleString('ko-KR')+'만원';
+ return Math.round(k).toLocaleString('ko-KR')+'원'}
+function pct(t){return(t>=10?Math.round(t):t>=1?t.toFixed(1):t>=.1?t.toFixed(2):t>=.01?t.toFixed(2):'0.01').toString().replace(/\.0$/,'')+'%'}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pick=(r,a)=>a[Math.floor(r*a.length)%a.length];
+
+/* ---------- 세계(시드 하나로 출생·시장·사건이 모두 정해짐) ---------- */
+function makeWorld(seed){
+ const rB=rng(seed),rM=rng(seed^0x9e3779b9),rH=rng(seed^0x85ebca6b),rE=rng(seed^0xc2b2ae35);
+ let x=rB()*TOTPOP,ci=0;while(x>COUNTRIES[ci].p&&ci<COUNTRIES.length-1){x-=COUNTRIES[ci].p;ci++}
+ const c=COUNTRIES[ci],qi=Math.floor(rB()*5),k=CLASSES[qi];
+ const death=clamp(Math.round(c.l+2+gauss(rB)*10),38,104);
+ const crash=35+Math.floor(rB()*14),biz=rB(),pro=rB();
+ const mkt=[],hyp=[],ev=[];
+ for(let a=0;a<=112;a++){mkt.push(.06+.17*gauss(rM));hyp.push(Math.exp(-.12+.7*gauss(rH))-1);ev.push(rE())}
+ mkt[crash]=-.42;for(let i=1;i<=4;i++)mkt[crash+i]+=.08;hyp[crash]=-.72;
+ return{seed,ci,qi,c,k,death,crash,biz,pro,mkt,hyp,ev,base:c.g*(.5+.5*k.m),startTop:BIRTH.top[ci+'_'+qi]};
+}
+
+/* ---------- 돈의 흐름 ---------- */
+const nw=st=>st.cash+st.stock+st.hype;
+function spend(st,amt){for(const b of['cash','stock','hype']){const t=Math.min(st[b],amt);st[b]-=t;amt-=t}}
+function invest(st,share){const m=st.cash*share;st.cash-=m;if(st.strat==='hype')st.hype+=m;else st.stock+=m}
+const curve=y=>.7+.9*Math.min(1,y/25)-(y>33?.02*(y-33):0);
+const income=(st,w,a)=>w.base*st.career*curve(a-st.start)*st.promo;
+
+function yearMoney(st,w,a,L){
+ const r=w.mkt[a],h=w.hyp[a],had=st.stock,hadH=st.hype;
+ st.pre=nw(st);
+ st.cash*=1.005;st.stock*=1+r;st.hype*=1+h;
+ if(a===st.start){st.cash+=w.c.g*w.k.gift;L.push(['💼 첫 직장에 들어갔어요! 첫 연봉 '+won(income(st,w,a)),'hl'])}
+ if(a===20&&st.path==='game'&&w.pro<.05){st.career=4;L.push(['🏆 프로게이머로 데뷔했어요! 연봉이 네 배로','hl'])}
+ if(a===35&&st.path==='biz'){
+  if(w.biz<.18){st.cash+=income(st,w,a)*8;L.push(['🏪 열다섯에 시작한 장사가 진짜 가게가 됐어요. 대박!','hl'])}
+  else if(w.biz>.82){st.cash*=.6;L.push(['🏚️ 차린 가게가 문을 닫았어요…','bad'])}}
+ if(a>=st.start&&a<65){const s=income(st,w,a)*st.save;
+  if(st.strat==='index')st.stock+=s;else if(st.strat==='hype')st.hype+=s;else st.cash+=s}
+ if(a>=65)spend(st,w.base*.35);
+ if(a===50&&w.k.inh>0){const v=w.c.g*w.k.inh;st.cash+=v;L.push(['🕯️ 부모님께 '+won(v)+'을 물려받았어요','hl'])}
+ if(a===40&&st.flags.lent)L.push(['🍗 32년 전 용돈 빌려 간 친구가 치킨을 샀어요!','hl']);
+ if(a===w.crash){if(had+hadH>0)L.push(['🚨 시장 대폭락! 주식 -42%'+(hadH>0?', 코인 -72%':''),'bad']);else L.push(['🚨 뉴스마다 "역대급 폭락"이래요','bad'])}
+ else{
+  if(had>w.base*.3&&r>.2)L.push(['📈 주식이 '+Math.round(r*100)+'% 올랐어요']);
+  else if(had>w.base*.3&&r<-.15)L.push(['📉 주식이 '+Math.round(r*100)+'% 떨어졌어요','bad']);
+  if(hadH>w.base*.2&&h>.8)L.push(['🚀 코인이 '+Math.round(h*100)+'% 폭등!','hl']);
+  else if(hadH>w.base*.2&&h<-.5)L.push(['🪦 코인이 '+Math.round(h*100)+'% 폭락…','bad'])}
+ const e=w.ev[a];
+ if(a>=st.start&&a<65&&e<.07){st.promo*=1.15;L.push(['🎖️ 승진했어요! 연봉 +15%','hl'])}
+ if(a>=28&&a<=36&&!st.married&&e>.8){st.married=1;L.push(['💍 결혼했어요'])}
+ else if(a>=31&&a<=40&&st.married&&!st.kid&&e>.72){st.kid=1;L.push(['👶 아이가 태어났어요'])}
+}
+
+/* ---------- 인생의 갈림길 ---------- */
+const DEC=[
+ {id:'d8',at:()=>8,em:'🧧',title:'처음 받은 큰 용돈',owl:'작은 돈을 아끼는 습관이 큰 돈을 만든단다.',
+  text:(st,w)=>'할머니가 용돈 '+won(w.c.g*.01)+'을 주셨어요.',
+  opts:[{t:'🐷 저금통에 넣는다',fx:(st,w)=>{st.flags.piggy=1;st.cash+=w.c.g*.01;return'🐷 저금통이 묵직해졌어요'}},
+        {t:'🍭 과자를 잔뜩 산다',fx:()=>'🍭 세상에서 제일 달콤한 하루였어요'},
+        {t:'🤝 친구에게 빌려준다',fx:st=>{st.flags.lent=1;return'🤝 친구가 꼭 갚겠대요…'}}]},
+ {id:'d15',at:()=>15,em:'🎒',title:'열다섯 살의 방과 후',owl:'가장 좋은 투자는 너 자신에게 하는 투자란다.',
+  text:()=>'방과 후 시간을 어디에 쓸까요?',
+  opts:[{t:'📚 공부에 올인한다',fx:st=>{st.path='study';st.career=1.35;st.start=24;return'📚 밤마다 도서관 불을 껐어요'}},
+        {t:'🍋 장사를 해 본다',fx:st=>{st.path='biz';st.career=1.1;st.start=20;return'🍋 레모네이드 첫 매출 3잔!'}},
+        {t:'🎮 게임만 한다',fx:st=>{st.path='game';st.career=.85;st.start=20;return'🎮 랭킹이 전교 1등이에요'}}]},
+ {id:'job',at:st=>st.start,em:'💸',title:'첫 월급날',owl:'버는 것보다 적게 쓰는 것. 그게 시작이자 전부란다.',
+  text:(st,w)=>'통장에 첫 월급이 찍혔어요. 앞으로 매달 얼마를 모을까요?',
+  opts:[{t:'💪 월급의 30%를 모은다',fx:st=>{st.save=.3;return'💪 자동이체를 걸어 뒀어요'}},
+        {t:'🙂 10%만 모은다',fx:st=>{st.save=.1;return'🙂 적당히 모으고 적당히 쓰기로 했어요'}},
+        {t:'🛍️ 인생은 한 번뿐! 다 쓴다',fx:st=>{st.save=.02;return'🛍️ 택배 기사님과 친해졌어요'}}]},
+ {id:'d30',at:()=>30,em:'📊',title:'서른, 첫 투자',owl:'잘 모르는 건 사지 말거라. 시장 전체를 사는 것도 방법이지.',
+  text:st=>'지금까지 모은 돈은 '+won(nw(st))+'. 앞으로 어디에 넣을까요?',
+  opts:[{t:'🌍 시장 전체(인덱스 펀드)에 꾸준히',fx:st=>{st.strat='index';invest(st,.8);return'🌍 매달 자동으로 사 모으기 시작했어요'}},
+        {t:'🚀 요즘 뜨는 코인에 올인',fx:st=>{st.strat='hype';invest(st,.9);return'🚀 단톡방에 들어갔어요. 가즈아!'}},
+        {t:'🏦 은행 예금이 최고',fx:st=>{st.strat='deposit';return'🏦 마음만은 편안해요'}}]},
+ {id:'crash',after:true,at:(st,w)=>w.crash,em:'🚨',title:'대폭락',owl:'모두가 겁낼 때가 오히려 기회일 수 있단다.',
+  text:st=>st.strat==='deposit'?'주변 사람들 자산이 하룻밤 새 반토막 났어요. 당신은 예금뿐이에요.':'내 자산이 하룻밤 새 '+won(Math.max(0,st.pre-nw(st)))+' 사라졌어요. 뉴스마다 "더 떨어진다"고 해요.',
+  opts:st=>st.strat==='deposit'?[{t:'😌 예금이라 다행이다',fx:st=>{st.flags.calm=1;return'😌 뉴스를 끄고 잤어요'}}]:
+   st.strat==='none'?[{t:'😶 아직 투자를 안 해서 상관없다',fx:()=>'😶 남 일 같았어요'}]:
+   [{t:'🧘 그냥 버틴다',fx:st=>{st.flags.hold=1;return'🧘 앱을 지우고 버텼어요'}},
+    {t:'😱 다 팔고 도망친다',fx:st=>{st.flags.sold=1;st.cash+=st.stock+st.hype;st.stock=st.hype=0;st.strat='deposit';return'😱 전부 팔았어요. 이제 예금만 할 거예요'}},
+    {t:'🛒 오히려 더 산다',fx:st=>{st.flags.buy=1;invest(st,.8);return'🛒 남들이 팔 때 샀어요'}}]},
+ {id:'d45',at:()=>45,em:'🚗',title:'마흔다섯, 차 바꿀 때',owl:'남과 비교하는 순간 지갑이 열린단다.',
+  text:()=>'입사 동기가 새 외제차를 뽑았어요. 주차장에서 마주쳤어요.',
+  opts:[{t:'🏎️ 나도 외제차!',fx:(st,w)=>{st.flags.car=1;spend(st,income(st,w,45)*1.2);return'🏎️ 새 차 냄새가 좋아요'}},
+        {t:'🚙 타던 차 계속 탄다',fx:st=>{st.flags.frugal=1;return'🚙 15년째 함께하는 내 차'}}]},
+ {id:'d55',at:()=>55,em:'🏥',title:'가족의 병원비',owl:'돈은 수단이지 목적이 아니란다.',
+  text:(st,w)=>'가족이 큰 수술을 받아야 해요. 병원비는 '+won(w.base*1.5)+'.',
+  opts:[{t:'❤️ 당연히 낸다',fx:(st,w)=>{st.flags.help=1;spend(st,w.base*1.5);return'❤️ 수술이 잘 끝났어요'}},
+        {t:'🙈 형편이 어렵다고 한다',fx:st=>{st.flags.cold=1;return'🙈 전화를 받지 않았어요'}}]},
+ {id:'d65',at:()=>65,em:'🌅',title:'은퇴, 그다음',owl:'얼마를 모았는지보다 무엇을 남겼는지가 중요하단다.',
+  text:st=>'평생 모은 자산은 '+won(nw(st))+'. 무엇을 남길까요?',
+  opts:[{t:'🎓 절반을 장학금으로 기부한다',fx:st=>{st.flags.donate=1;st.donated=nw(st)/2;spend(st,st.donated);return'🎓 내 이름을 딴 장학재단이 생겼어요'}},
+        {t:'👨‍👧 자녀에게 물려준다',fx:st=>{st.flags.kids=1;return'👨‍👧 유언장을 써 뒀어요'}},
+        {t:'📈 끝까지 굴린다',fx:st=>{st.flags.keep=1;return'📈 아직 복리는 끝나지 않았어요'}}]}
+];
+const optsOf=(d,st)=>typeof d.opts==='function'?d.opts(st):d.opts;
+
+const MILE={0:'👶 응애! 세상에 태어났어요',1:'🚼 첫걸음마를 뗐어요',3:'🗣️ "돈"이라는 말을 처음 배웠어요',7:'🎒 학교에 들어갔어요',
+ 12:'📱 친구들이 다 가진 걸 사 달라고 졸랐어요',18:'🎉 성인이 됐어요',30:'🎂 서른 잔치를 했어요',40:'🎂 마흔. 거울 속 흰머리를 발견했어요',
+ 60:'🎂 환갑이에요',65:'🏖️ 은퇴했어요',70:'👵 손주에게 용돈을 줬어요',80:'🎂 팔순 잔치를 했어요',90:'🌳 동네에서 가장 오래 산 사람이 됐어요'};
+const FILL=['☕ 평범한 한 해였어요','🍜 라면이 유난히 맛있던 해','🌧️ 비가 많이 온 해였어요','📺 드라마를 정주행했어요','🏃 운동을 시작했다가 그만뒀어요',
+ '🎮 주말마다 게임을 했어요','🌸 꽃구경을 다녀왔어요','🐈 길고양이에게 밥을 줬어요','📚 책을 한 권 끝까지 읽었어요','🎤 노래방에서 목이 쉬었어요'];
+const FILLW=['🧾 연말정산을 했어요','😮‍💨 월요병이 심한 한 해였어요','☕ 커피값이 또 올랐어요','📞 "확실한 정보"라며 지인이 투자를 권했지만 넘겼어요','🏖️ 휴가를 다녀왔어요'];
+
+/* ---------- 한 인생 ---------- */
+async function live(w,choose,onYear){
+ const st={cash:0,stock:0,hype:0,save:0,strat:'none',career:1,start:22,promo:1,path:null,flags:{},peak:0,series:[],donated:0,pre:0};
+ for(let a=0;a<=w.death;a++){
+  const L=[];
+  for(const d of DEC)if(!d.after&&d.at(st,w)===a&&a<=w.death){const o=await choose(d,st,w,a);L.push([o.fx(st,w),'hl'])}
+  yearMoney(st,w,a,L);
+  for(const d of DEC)if(d.after&&d.at(st,w)===a){const o=await choose(d,st,w,a);L.push([o.fx(st,w),'hl'])}
+  if(MILE[a]&&!(a===65&&a>w.death))L.unshift([MILE[a]]);
+  if(!L.length)L.push([a>=st.start&&a<65&&w.ev[a]<.5?pick(w.ev[a]*2,FILLW):pick(w.ev[a],FILL)]);
+  if(a===w.death)L.push(['🕊️ '+a+'세, 조용히 눈을 감았어요','hl']);
+  const v=nw(st);st.peak=Math.max(st.peak,v);st.series.push(v);
+  if(onYear)await onYear(a,st,L,v);
+ }
+ return st;
+}
+const SAGE={d8:0,d15:0,job:0,d30:0,crash:2,d45:1,d55:0,d65:0};
+async function sageLife(w){return live(w,(d,st)=>{const o=optsOf(d,st);return o[Math.min(SAGE[d.id],o.length-1)]})}
+
+/* ---------- 결과 유형 ---------- */
+const TYPES=[
+ {e:'🦉',n:'부엉이의 제자',d:'꾸준히 모으고, 폭락에 사고, 나누며 살았어요. 할아버지가 흐뭇해하세요.'},
+ {e:'😱',n:'공포의 손절러',d:'바닥에서 팔고 반등을 구경했어요. 다음 생엔 앱을 지워 봐요.'},
+ {e:'🚀',n:'로켓 탄 불나방',d:'코인 올인이 진짜로 터졌어요. 운도 실력…일까요?'},
+ {e:'🦋',n:'영끌 불나방',d:'뜨거운 곳으로 날아갔다가 날개가 좀 탔어요.'},
+ {e:'🍜',n:'금수저 탕진러',d:'좋은 집에서 태어났지만 출발선을 다 쓰고 갔어요.'},
+ {e:'🌱',n:'흙수저 복리왕',d:'낮은 출발선에서 시간과 복리로 끝까지 올라갔어요.'},
+ {e:'🦗',n:'욜로 베짱이',d:'모은 건 없지만 추억은 꽉 찼어요. 겨울이 좀 추웠을 뿐.'},
+ {e:'🐿️',n:'안전제일 다람쥐',d:'잃지는 않았지만 키우지도 못했어요. 도토리는 은행에.'},
+ {e:'💝',n:'따뜻한 부자',d:'돈보다 사람을 먼저 챙긴 인생이었어요.'},
+ {e:'🐢',n:'존버형 거북이',d:'느리지만 멈추지 않았어요. 복리는 거북이 편이에요.'}];
+function typeOf(st,w,peakTop){const f=st.flags;
+ if(st.strat==='index'&&st.save>=.3&&f.buy&&f.help&&f.donate)return 0;
+ if(f.sold)return 1;
+ if(w.startTop<=25&&peakTop>w.startTop&&(st.save<=.02||f.car||st.strat==='hype'))return 4;
+ if(st.strat==='hype')return peakTop<=1.5?2:3;
+ if(w.startTop>=50&&peakTop<=15)return 5;
+ if(st.save<=.02)return 6;
+ if(st.strat==='deposit')return 7;
+ if(f.help&&(f.donate||f.kids))return 8;
+ return 9}
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+
+/* ---------- 저장(도감) ---------- */
+const KEY='compoundLife.v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{lives:0,types:[]}}catch(e){return{lives:0,types:[]}}};
+const save=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+function renderDex(){const s=load();$('#dex-n').textContent=s.lives?`${s.lives}번 살았어요 · ${s.types.length}/${TYPES.length}`:`0/${TYPES.length}`;
+ $('#dex-grid').innerHTML=TYPES.map((t,i)=>`<div class="dx ${s.types.includes(i)?'':'off'}" title="${t.n}">${t.e}<i>${s.types.includes(i)?t.n:'?'}</i></div>`).join('')}
+
+/* ---------- 화면 ---------- */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+
+let W=null,FRIEND=null,fast=false,result=null;
+const params=new URLSearchParams(location.search);
+if(params.get('s')){const s=parseInt(params.get('s'),36);if(s>0){FRIEND={seed:s,top:parseFloat(params.get('t')),type:parseInt(params.get('y'))};
+ const ft=TYPES[FRIEND.type];
+ $('#challenge').hidden=false;
+ $('#challenge').textContent=`👀 친구가 보낸 인생이에요. 친구는 이 인생에서 ${ft?ft.e+' '+ft.n+', ':''}${isFinite(FRIEND.top)?'세계 상위 '+pct(FRIEND.top)+'까지 갔어요.':'살아 봤어요.'} 같은 출발선에서 이길 수 있을까요?`;
+ $('#btn-born').textContent='🎲 같은 인생으로 태어나기'}}
+
+function newSeed(){return(Math.floor(Math.random()*2**31)>>>0)||1}
+
+async function born(seed){
+ W=makeWorld(seed);show('s-birth');
+ $('#birth-card').hidden=true;$('#roll').classList.add('spin');
+ const T=['🌍','🌎','🌏'];let i=0;const txt=['출생 복권 추첨 중…','나라를 고르는 중…','가정 형편을 고르는 중…'];
+ for(;i<12;i++){$('#roll').textContent=i<8?T[i%3]:COUNTRIES[Math.floor(Math.random()*COUNTRIES.length)].f;$('#rolltxt').textContent=txt[Math.min(2,Math.floor(i/4))];await sleep(110+i*12)}
+ $('#roll').classList.remove('spin');$('#roll').textContent='👶';$('#rolltxt').textContent='';
+ $('#b-flag').textContent=W.c.f;$('#b-country').textContent=W.c.n;$('#b-class').textContent=W.k.n;
+ $('#b-gdp').textContent=won(W.c.g)+'/년';$('#b-life').textContent=W.c.l+'세';
+ $('#b-top').textContent=pct(W.startTop);
+ $('#b-owl').textContent=W.startTop<=10?'운 좋게 태어났구나. 하지만 출발선은 출발선일 뿐이란다.':W.startTop>=60?'출발은 늦어도 괜찮다. 복리는 시간이 길수록 강하단다.':'평범한 출발이구나. 이제부터는 네 선택이란다.';
+ $('#b-dot').style.left='0%';$('#birth-card').hidden=false;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$('#b-dot').style.left=(100-W.startTop)+'%'));
+}
+
+function ask(d,st,w,a){return new Promise(res=>{
+ $('#d-age').textContent=a+'세';$('#d-em').textContent=d.em;$('#d-title').textContent=d.title;$('#d-text').textContent=d.text(st,w);
+ $('#d-owltxt').textContent=d.owl;
+ const box=$('#d-opts');box.innerHTML='';
+ optsOf(d,st).forEach(o=>{const b=document.createElement('button');b.textContent=o.t;b.onclick=()=>{$('#dec').classList.remove('on');fast=false;setTimeout(()=>res(o),180)};box.appendChild(b)});
+ $('#dec').classList.add('on')})}
+
+function drawSpark(cv,series,max){const r=devicePixelRatio||1,W2=cv.clientWidth,H=cv.clientHeight;cv.width=W2*r;cv.height=H*r;const g=cv.getContext('2d');g.scale(r,r);
+ const n=Math.max(series.length,60),m=Math.max(max,1);g.beginPath();series.forEach((v,i)=>{const x=i/(n-1)*W2,y=H-2-(v/m)*(H-6);i?g.lineTo(x,y):g.moveTo(x,y)});
+ g.lineWidth=2.5;g.strokeStyle='#1E7A4C';g.lineJoin='round';g.stroke();g.lineTo((series.length-1)/(n-1)*W2,H);g.lineTo(0,H);g.closePath();g.fillStyle='#1E7A4C1f';g.fill()}
+
+async function startLife(){
+ show('s-life');const feed=$('#feed');feed.innerHTML='';fast=false;
+ $('#h-who').textContent=W.c.f+' '+W.c.n+' · '+W.k.n;$('#speed').style.opacity=1;
+ const st=await live(W,ask,async(a,st,L,v)=>{
+  $('#h-age').textContent=a;$('#h-nw').textContent=won(v);$('#h-prog').style.width=Math.min(100,a/Math.max(W.death,1)*100)+'%';
+  drawSpark($('#spark'),st.series,st.peak);
+  L.slice().reverse().forEach(([t,c],j)=>{const li=document.createElement('li');if(c)li.className=c;li.innerHTML=`<span class="a">${j===L.length-1?a+'세':''}</span><span></span>`;li.lastChild.textContent=t;feed.prepend(li)});
+  while(feed.children.length>14)feed.lastChild.remove();
+  if(a>3)$('#speed').style.opacity=0;
+  await sleep(fast?60:(L.some(x=>x[1])?650:300));
+ });
+ await sleep(700);finish(st);
+}
+
+async function finish(st){
+ const sage=await sageLife(W);
+ const peakTop=wealthTop(st.peak),sageTop=wealthTop(sage.peak),endV=nw(st);
+ const ti=typeOf(st,W,peakTop),T=TYPES[ti];
+ const luck=W.startTop<=5?5:W.startTop<=20?4:W.startTop<=45?3:W.startTop<=70?2:1;
+ const ratio=st.peak/Math.max(sage.peak,1);
+ const skill=ratio>=.9?5:ratio>=.6?4:ratio>=.35?3:ratio>=.15?2:1;
+ result={st,sage,peakTop,sageTop,ti,luck,skill,ratio};
+ const s=load();s.lives++;if(!s.types.includes(ti))s.types.push(ti);save(s);
+ $('#r-em').textContent=T.e;$('#r-name').textContent=T.n;$('#r-desc').textContent=T.d;
+ $('#r-start').textContent='상위 '+pct(W.startTop);$('#r-peak').textContent='상위 '+pct(peakTop);
+ $('#r-luck').textContent=stars(luck);$('#r-skill').textContent=stars(skill);
+ $('#r-sage').textContent=ratio>1.15?`부엉이 할아버지(${won(sage.peak)})보다 더 많이 모았어요! 이번엔 운이 실력을 이겼네요.`:
+  `같은 출발선에서 부엉이 할아버지처럼 살았다면 최고 자산 ${won(sage.peak)}, 세계 상위 ${pct(sageTop)}까지 갔을 거예요. 나는 ${won(st.peak)}.`;
+ const vs=$('#r-vs');
+ if(FRIEND&&FRIEND.seed===W.seed&&isFinite(FRIEND.top)){vs.hidden=false;vs.textContent=peakTop<FRIEND.top?`🏆 친구(상위 ${pct(FRIEND.top)})를 이겼어요!`:peakTop>FRIEND.top?`😭 친구(상위 ${pct(FRIEND.top)})에게 졌어요. 한 번 더?`:'🤝 친구와 비겼어요!'}else vs.hidden=true;
+ // 에필로그
+ const f=st.flags,E=[];
+ E.push(`${W.c.f} ${W.c.n}의 ${W.k.n}에서 태어나 ${W.death}세까지 살았어요.`);
+ if(W.death<65)E.push('은퇴를 앞두고 인생이 끝났어요. 모은 돈을 다 써 보지 못했어요.');
+ if(f.help)E.push('55세에 낸 병원비 덕분에, 가족과 더 많은 저녁을 함께했어요.');
+ if(f.cold)E.push('통장은 지켰지만, 그 해 이후 가족 단톡방이 조용해졌어요.');
+ if(f.car)E.push('외제차는 10년 뒤 중고로 '+won(income(st,W,45)*.2)+'에 팔렸어요.');
+ if(f.donate){const n=Math.max(1,Math.floor(st.donated*.04/(W.c.g*.5)));E.push(`당신 이름의 장학금으로 매년 ${n.toLocaleString('ko-KR')}명이 공부하고 있어요.`)}
+ if(f.kids){const t=incomeTop(W.base*st.career+endV*.04);E.push(`당신이 남긴 ${won(endV)} 덕분에, 다음 세대는 세계 상위 ${pct(t)}에서 출발해요. 출생 복권을 당신이 바꿨어요.`)}
+ if(f.keep)E.push(`마지막까지 굴린 자산은 ${won(endV)}. 쓰지 못한 돈은 은행 서류 속에 남았어요.`);
+ if(!f.help&&!f.cold&&!f.donate&&!f.kids&&!f.keep)E.push(`남긴 자산은 ${won(endV)}이에요.`);
+ $('#r-epi').innerHTML=E.map(x=>'<p></p>').join('');[...$('#r-epi').children].forEach((p,i)=>p.textContent=E[i]);
+ show('s-result');drawChart();
+}
+
+function drawChart(){const cv=$('#chart'),r=devicePixelRatio||1,Wd=cv.clientWidth,H=cv.clientHeight;cv.width=Wd*r;cv.height=H*r;const g=cv.getContext('2d');g.scale(r,r);
+ const a=result.st.series,b=result.sage.series,m=Math.max(...a,...b,1),n=a.length,pl=4,pb=18;
+ g.strokeStyle='#EEE2C8';g.lineWidth=1;g.fillStyle='#7B7768';g.font='11px Pretendard,sans-serif';
+ [0,30,60].filter(x=>x<n).concat(n-1).forEach(x=>{const X=pl+x/(n-1)*(Wd-pl*2);g.beginPath();g.moveTo(X,0);g.lineTo(X,H-pb);g.stroke();g.textAlign=x===0?'left':x===n-1?'right':'center';g.fillText(x+'세',X,H-4)});
+ const line=(s,c,d)=>{g.beginPath();s.forEach((v,i)=>{const X=pl+i/(n-1)*(Wd-pl*2),Y=H-pb-(v/m)*(H-pb-8);i?g.lineTo(X,Y):g.moveTo(X,Y)});g.setLineDash(d||[]);g.strokeStyle=c;g.lineWidth=3;g.lineJoin='round';g.stroke();g.setLineDash([])};
+ line(b,'#1E7A4C',[6,5]);line(a,'#FF6B4A');
+ g.fillStyle='#1F2A24';g.textAlign='left';g.font='bold 11px Pretendard,sans-serif';g.fillText('최고 '+won(m),pl+2,12)}
+
+/* ---------- 공유 ---------- */
+function shareURL(){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('s',W.seed.toString(36));u.searchParams.set('t',result.peakTop.toPrecision(3));u.searchParams.set('y',result.ti);return u.toString()}
+function cardCanvas(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d'),T=TYPES[result.ti],F='Pretendard,"Apple SD Gothic Neo",sans-serif';
+ g.fillStyle='#FFF4E0';g.fillRect(0,0,1080,1350);
+ g.fillStyle='#fff';rr(g,60,60,960,1230,56);g.fill();
+ g.textAlign='center';g.fillStyle='#7B7768';g.font='600 36px '+F;g.fillText('🎲 복리 인생 · 나의 인생 유형',540,150);
+ g.font='190px '+F;g.fillText(T.e,540,370);
+ g.fillStyle='#1F2A24';g.font='800 84px '+F;g.fillText(T.n,540,490);
+ g.fillStyle='#7B7768';g.font='500 34px '+F;wrap(g,T.d,540,555,820,48);
+ const bx=(x,l,v,col)=>{g.fillStyle='#FBF6EA';rr(g,x,650,400,190,36);g.fill();g.fillStyle='#7B7768';g.font='600 32px '+F;g.fillText(l,x+200,712);g.fillStyle=col;g.font='800 64px '+F;g.fillText(v,x+200,800)};
+ bx(120,'태어날 때','상위 '+pct(W.startTop),'#1F2A24');bx(560,'인생 최고 자산','상위 '+pct(result.peakTop),'#FF6B4A');
+ g.fillStyle='#C9BFA8';g.font='700 56px '+F;g.fillText('→',540,770);
+ const st2=(l,n,y)=>{g.font='600 38px '+F;g.textAlign='right';g.fillStyle='#1F2A24';g.fillText(l,500,y);g.textAlign='left';g.fillStyle='#F5B700';g.fillText('★'.repeat(n),530,y);const w=g.measureText('★'.repeat(n)).width;g.fillStyle='#E6DDC8';g.fillText('★'.repeat(5-n),530+w,y);g.textAlign='center'};
+ st2('타고난 운',result.luck,920);st2('내 선택',result.skill,985);
+ g.fillStyle='#7B7768';g.font='500 34px '+F;g.fillText(`${W.c.f} ${W.c.n} · ${W.k.n} · ${W.death}세`,540,1070);
+ g.fillStyle='#1E7A4C';g.font='800 44px '+F;g.fillText('너는 몇 %로 태어날까? 👇',540,1160);g.font='600 34px '+F;g.fillStyle='#7B7768';g.fillText('cpa-beyondline.github.io/life',540,1215);
+ return c}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrap(g,t,x,y,mw,lh){let line='';for(const wd of t.split(' ')){const tr=line?line+' '+wd:wd;if(g.measureText(tr).width>mw&&line){g.fillText(line,x,y);line=wd;y+=lh}else line=tr}g.fillText(line,x,y)}
+function shareText(){return`나는 ${W.c.f}${W.c.n}에서 세계 상위 ${pct(W.startTop)}로 태어나, 상위 ${pct(result.peakTop)}까지 갔어요. 내 인생 유형은 ${TYPES[result.ti].e} ${TYPES[result.ti].n}!`}
+
+$('#btn-share').onclick=()=>{cardCanvas().toBlob(async b=>{const file=new File([b],'compound-life.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:shareText()+'\n'+shareURL()});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='compound-life.png';a.click();toast('결과 카드를 저장했어요 📸')},'image/png')};
+$('#btn-dare').onclick=async()=>{const url=shareURL(),text=shareText()+' 같은 인생, 너라면? 👇';
+ if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+'\n'+url);toast('도전장 링크를 복사했어요 🔗')}catch(e){prompt('이 링크를 복사해서 보내세요',url)}};
+$('#btn-again').onclick=()=>{FRIEND=null;history.replaceState(null,'',location.pathname);born(newSeed())};
+$('#btn-same').onclick=()=>born(W.seed);
+$('#btn-born').onclick=()=>born(FRIEND?FRIEND.seed:newSeed());
+$('#btn-live').onclick=startLife;
+
+/* 누르고 있으면 빨리 감기 */
+const life=$('#s-life');
+['pointerdown'].forEach(e=>life.addEventListener(e,()=>fast=true));
+['pointerup','pointercancel','pointerleave'].forEach(e=>life.addEventListener(e,()=>fast=false));
+addEventListener('resize',()=>{if(result&&$('#s-result').classList.contains('on'))drawChart()});
+renderDex();
+</script>
+</body>
+</html>
