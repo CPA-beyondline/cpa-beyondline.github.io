@@ -98,6 +98,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #feed li .a{flex:none;width:40px;font-weight:700;color:var(--mute);font-size:13px;padding-top:2px}
 #feed li.hl{background:var(--gold2);border-radius:12px;border-color:transparent;padding-left:8px}
 #feed li.bad{background:var(--coral2);border-radius:12px;border-color:transparent;padding-left:8px}
+.spd{display:flex;gap:6px;margin-top:10px}
+.spd button{flex:1;background:#FBF6EA;border-radius:12px;padding:8px 4px;font-size:13.5px;font-weight:700;box-shadow:0 0 0 1.5px var(--line)}
+.spd button.on{background:var(--ink);color:#fff;box-shadow:none}
+#feed li.now{font-size:17px;font-weight:600}
+#feed li:not(.now){opacity:.6}
+#h-loc{display:block;font-size:12px;color:var(--mute)}
 .speed{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:#1F2A24d9;color:#fff;font-size:13px;padding:7px 14px;border-radius:99px;z-index:2;pointer-events:none;transition:opacity .3s}
 
 /* decision */
@@ -160,7 +166,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     <div id="dex-grid"></div>
   </div>
   <div class="foot">
-    교육·오락용 시뮬레이션이며 투자 권유가 아니에요. 출생 국가는 인구가 많은 36개국에서 인구 비율대로 뽑고, 1인당 소득과 기대수명은 세계은행·UN의 2023년 무렵 수치를 반올림한 근사치예요. 세계 자산 순위는 UBS 글로벌 자산 보고서의 분포를 단순화한 추정이에요. 금액은 1달러=1,400원으로 환산했어요.<br>
+    교육·오락용 시뮬레이션이며 투자 권유가 아니에요. 출생 국가는 인구가 많은 36개국에서 인구 비율대로 뽑고, 1인당 소득과 기대수명은 세계은행·UN의 2023년 무렵 수치를 반올림한 근사치예요. 세계 자산 순위는 UBS 글로벌 자산 보고서의 분포를 단순화한 추정이에요. 금액은 1달러=1,400원으로 환산했어요. 나라별 장면 속 현지 물가와 환율은 2025년 무렵의 대략적인 값이에요.<br>
     만든 곳: <a href="../">비욘드라인</a>
   </div>
 </section>
@@ -197,15 +203,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
           <div class="who" id="h-who"></div>
           <div class="age"><span id="h-age">0</span><small>세</small></div>
         </div>
-        <div class="nw"><small>내 자산</small><b id="h-nw">0원</b></div>
+        <div class="nw"><small>내 자산</small><b id="h-nw">0원</b><span id="h-loc"></span></div>
       </div>
       <canvas id="spark"></canvas>
       <div class="prog"><i id="h-prog"></i></div>
+      <div class="spd" id="spd"><button data-s="0">⏸ 멈춤</button><button data-s="1">🐢 느리게</button><button data-s="2">▶ 보통</button><button data-s="3">⏩ 빠르게</button></div>
     </div>
   </div>
   <ul id="feed"></ul>
-  <div class="speed" id="speed">화면을 누르고 있으면 빨라져요 ⏩</div>
-</section>
+  </section>
 
 <!-- 결정 -->
 <div class="dec" id="dec">
@@ -265,6 +271,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 </main>
 <div class="toast" id="toast"></div>
 
+<script src="stories.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -307,7 +314,7 @@ function won(usd){const k=Math.max(0,usd)*KRW;
  if(k>=1e12)return(k/1e12).toFixed(k>=1e13?0:1)+'조원';
  if(k>=1e8)return(k/1e8).toFixed(k>=1e10?0:1).replace(/\.0$/,'')+'억원';
  if(k>=1e4)return Math.round(k/1e4).toLocaleString('ko-KR')+'만원';
- return Math.round(k).toLocaleString('ko-KR')+'원'}
+ return (k>=100?Math.round(k/10)*10:Math.round(k)).toLocaleString('ko-KR')+'원'}
 function pct(t){return(t>=10?Math.round(t):t>=1?t.toFixed(1):t>=.1?t.toFixed(2):t>=.01?t.toFixed(2):'0.01').toString().replace(/\.0$/,'')+'%'}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const pick=(r,a)=>a[Math.floor(r*a.length)%a.length];
@@ -318,11 +325,37 @@ function makeWorld(seed){
  let x=rB()*TOTPOP,ci=0;while(x>COUNTRIES[ci].p&&ci<COUNTRIES.length-1){x-=COUNTRIES[ci].p;ci++}
  const c=COUNTRIES[ci],qi=Math.floor(rB()*5),k=CLASSES[qi];
  const death=clamp(Math.round(c.l+2+gauss(rB)*10),38,104);
- const crash=35+Math.floor(rB()*14),biz=rB(),pro=rB();
- const mkt=[],hyp=[],ev=[];
- for(let a=0;a<=112;a++){mkt.push(.06+.17*gauss(rM));hyp.push(Math.exp(-.12+.7*gauss(rH))-1);ev.push(rE())}
+ const crash=35+Math.floor(rB()*14),biz=rB(),pro=rB(),rF=rng(seed^0x27d4eb2f);
+ const mkt=[],hyp=[],ev=[],fa=[],fb=[];
+ for(let a=0;a<=112;a++){mkt.push(.06+.17*gauss(rM));hyp.push(Math.exp(-.12+.7*gauss(rH))-1);ev.push(rE());fa.push(rF());fb.push(rF())}
  mkt[crash]=-.42;for(let i=1;i<=4;i++)mkt[crash+i]+=.08;hyp[crash]=-.72;
- return{seed,ci,qi,c,k,death,crash,biz,pro,mkt,hyp,ev,base:c.g*(.5+.5*k.m),startTop:BIRTH.top[ci+'_'+qi]};
+ return{seed,ci,qi,c,k,death,crash,biz,pro,mkt,hyp,ev,fa,fb,S:STORY[c.n],tier:qi<=1?'L':qi===2?'M':'H',base:c.g*(.5+.5*k.m),startTop:BIRTH.top[ci+'_'+qi]};
+}
+
+/* ---------- 현지 통화와 나라별 장면 ---------- */
+function sig2(n){if(n<100)return n;const p=10**(Math.floor(Math.log10(n))-1);return Math.round(n/p)*p}
+function loc(w,n){const S=w.S;if(S.cur==='원')return won(n/S.r);return sig2(n).toLocaleString('ko-KR')+S.cur+'(약 '+won(n/S.r)+')'}
+const money=(w,usd)=>loc(w,usd*w.S.r);
+const fillL=(w,t)=>t.replace(/\{L:([\d.]+)\}/g,(m,n)=>loc(w,+n));
+function josa(word,a,b){const c=word.charCodeAt(word.length-1);if(c<0xAC00||c>0xD7A3)return word+b;return word+((c-0xAC00)%28?a:b)}
+const UNIF=['📚 시험 기간에 도서관에서 밤을 새웠어요','💔 첫 연애가 끝났어요','🧾 학비를 벌려고 아르바이트를 했어요','🍜 학교 식당 메뉴를 다 외웠어요','🎒 졸업 사진을 찍었어요'];
+const BUY=/(샀어요|지었어요|이사했어요|마련했어요|계약금)/,HOME=/(집|아파트|별장|포도밭|콘도|주택|계약금)/;
+function parseLine(w,st,t){let m=t.match(/^([LMH]+):/);if(m){if(!m[1].includes(w.tier))return null;t=t.slice(m[0].length)}
+ let at=null;m=t.match(/^@(\d+) /);if(m){at=+m[1];t=t.slice(m[0].length)}
+ if(st.used.has(t))return null;
+ if(/손주|자녀|딸 /.test(t)&&!st.kid)return null;
+ if(/결혼하려면|있어야 결혼/.test(t)&&st.married)return null;
+ if(BUY.test(t)&&HOME.test(t)){const am=t.match(/\{L:([\d.]+)\}/),need=am?(+am[1]/w.S.r)*.3:w.base*3;if(nw(st)<need)return null}
+ return{t,at}}
+function storyLine(w,st,a){const S=w.S;if(!S||a<3)return null;
+ const all=['kid','teen','uni','adult','old'].flatMap(k=>S[k]||[]).map(x=>parseLine(w,st,x)).filter(x=>x&&x.at===a);
+ if(all.length){st.used.add(all[0].t);return fillL(w,all[0].t)}
+ const tEnd=Math.min(18,st.start-1);
+ const stg=a<13?'kid':a<=tEnd?'teen':a<st.start?'uni':a<60?'adult':'old',end={kid:12,teen:tEnd,uni:st.start-1,adult:59,old:w.death}[stg];
+ const src=stg==='uni'?(st.path==='study'?(S.uni||[]).concat(UNIF):[]):(S[stg]||[]);
+ const pool=src.map(x=>parseLine(w,st,x)).filter(x=>x&&x.at===null);
+ if(!pool.length||w.fa[a]>=Math.min(1,pool.length/Math.max(1,end-a+1)*1.3))return null;
+ const t=pool[Math.floor(w.fb[a]*pool.length)].t;st.used.add(t);return fillL(w,t)
 }
 
 /* ---------- 돈의 흐름 ---------- */
@@ -334,9 +367,10 @@ const income=(st,w,a)=>w.base*st.career*curve(a-st.start)*st.promo;
 
 function yearMoney(st,w,a,L){
  const r=w.mkt[a],h=w.hyp[a],had=st.stock,hadH=st.hype;
+ if(a===w.crash)st.loss=had*.42+hadH*.72;
  st.pre=nw(st);
  st.cash*=1.005;st.stock*=1+r;st.hype*=1+h;
- if(a===st.start){st.cash+=w.c.g*w.k.gift;L.push(['💼 첫 직장에 들어갔어요! 첫 연봉 '+won(income(st,w,a)),'hl'])}
+ if(a===st.start){st.cash+=w.c.g*w.k.gift;const J=w.S.job;L.push(['💼 첫 직장: '+(st.path==='study'?J.s:st.path==='biz'?J.b:J.w)+' · 첫 월급 '+money(w,income(st,w,a)/12),'hl'])}
  if(a===20&&st.path==='game'&&w.pro<.05){st.career=4;L.push(['🏆 프로게이머로 데뷔했어요! 연봉이 네 배로','hl'])}
  if(a===35&&st.path==='biz'){
   if(w.biz<.18){st.cash+=income(st,w,a)*8;L.push(['🏪 열다섯에 시작한 장사가 진짜 가게가 됐어요. 대박!','hl'])}
@@ -344,8 +378,8 @@ function yearMoney(st,w,a,L){
  if(a>=st.start&&a<65){const s=income(st,w,a)*st.save;
   if(st.strat==='index')st.stock+=s;else if(st.strat==='hype')st.hype+=s;else st.cash+=s}
  if(a>=65)spend(st,w.base*.35);
- if(a===50&&w.k.inh>0){const v=w.c.g*w.k.inh;st.cash+=v;L.push(['🕯️ 부모님께 '+won(v)+'을 물려받았어요','hl'])}
- if(a===40&&st.flags.lent)L.push(['🍗 32년 전 용돈 빌려 간 친구가 치킨을 샀어요!','hl']);
+ if(a===50&&w.k.inh>0){const v=w.c.g*w.k.inh;st.cash+=v;L.push(['🕯️ 부모님을 떠나보냈어요. 유산 '+money(w,v)+'을 남겨 주셨어요','hl'])}
+ if(a===40&&st.flags.lent)L.push(['🍽️ 32년 전 용돈 빌려 간 친구가 밥을 샀어요!','hl']);
  if(a===w.crash){if(had+hadH>0)L.push(['🚨 시장 대폭락! 주식 -42%'+(hadH>0?', 코인 -72%':''),'bad']);else L.push(['🚨 뉴스마다 "역대급 폭락"이래요','bad'])}
  else{
   if(had>w.base*.3&&r>.2)L.push(['📈 주식이 '+Math.round(r*100)+'% 올랐어요']);
@@ -354,20 +388,20 @@ function yearMoney(st,w,a,L){
   else if(hadH>w.base*.2&&h<-.5)L.push(['🪦 코인이 '+Math.round(h*100)+'% 폭락…','bad'])}
  const e=w.ev[a];
  if(a>=st.start&&a<65&&e<.07){st.promo*=1.15;L.push(['🎖️ 승진했어요! 연봉 +15%','hl'])}
- if(a>=28&&a<=36&&!st.married&&e>.8){st.married=1;L.push(['💍 결혼했어요'])}
- else if(a>=31&&a<=40&&st.married&&!st.kid&&e>.72){st.kid=1;L.push(['👶 아이가 태어났어요'])}
+ if(a>=26&&a<=36&&!st.married&&e>.78){st.married=1;const wc=w.base*w.S.wc;spend(st,wc);L.push(['💍 결혼했어요! '+w.S.wed+' · 비용 '+money(w,wc),'hl'])}
+ else if(a>=29&&a<=40&&st.married&&!st.kid&&e>.72){st.kid=1;st.kidAt=a;L.push(['👶 아이가 태어났어요','hl'])}
 }
 
 /* ---------- 인생의 갈림길 ---------- */
 const DEC=[
  {id:'d8',at:()=>8,em:'🧧',title:'처음 받은 큰 용돈',owl:'작은 돈을 아끼는 습관이 큰 돈을 만든단다.',
-  text:(st,w)=>'할머니가 용돈 '+won(w.c.g*.01)+'을 주셨어요.',
+  text:(st,w)=>w.S.gift+'. 모두 '+money(w,w.c.g*.01)+'!',
   opts:[{t:'🐷 저금통에 넣는다',fx:(st,w)=>{st.flags.piggy=1;st.cash+=w.c.g*.01;return'🐷 저금통이 묵직해졌어요'}},
         {t:'🍭 과자를 잔뜩 산다',fx:()=>'🍭 세상에서 제일 달콤한 하루였어요'},
         {t:'🤝 친구에게 빌려준다',fx:st=>{st.flags.lent=1;return'🤝 친구가 꼭 갚겠대요…'}}]},
  {id:'d15',at:()=>15,em:'🎒',title:'열다섯 살의 방과 후',owl:'가장 좋은 투자는 너 자신에게 하는 투자란다.',
   text:()=>'방과 후 시간을 어디에 쓸까요?',
-  opts:[{t:'📚 공부에 올인한다',fx:st=>{st.path='study';st.career=1.35;st.start=24;return'📚 밤마다 도서관 불을 껐어요'}},
+  opts:[{t:(st,w)=>'📚 '+w.S.exam+' 준비에 올인',fx:st=>{st.path='study';st.career=1.35;st.start=24;return'📚 밤마다 도서관 불을 껐어요'}},
         {t:'🍋 장사를 해 본다',fx:st=>{st.path='biz';st.career=1.1;st.start=20;return'🍋 레모네이드 첫 매출 3잔!'}},
         {t:'🎮 게임만 한다',fx:st=>{st.path='game';st.career=.85;st.start=20;return'🎮 랭킹이 전교 1등이에요'}}]},
  {id:'job',at:st=>st.start,em:'💸',title:'첫 월급날',owl:'버는 것보다 적게 쓰는 것. 그게 시작이자 전부란다.',
@@ -376,50 +410,71 @@ const DEC=[
         {t:'🙂 10%만 모은다',fx:st=>{st.save=.1;return'🙂 적당히 모으고 적당히 쓰기로 했어요'}},
         {t:'🛍️ 인생은 한 번뿐! 다 쓴다',fx:st=>{st.save=.02;return'🛍️ 택배 기사님과 친해졌어요'}}]},
  {id:'d30',at:()=>30,em:'📊',title:'서른, 첫 투자',owl:'잘 모르는 건 사지 말거라. 시장 전체를 사는 것도 방법이지.',
-  text:st=>'지금까지 모은 돈은 '+won(nw(st))+'. 앞으로 어디에 넣을까요?',
+  text:(st,w)=>'지금까지 모은 돈은 '+money(w,nw(st))+'. 앞으로 어디에 넣을까요?',
   opts:[{t:'🌍 시장 전체(인덱스 펀드)에 꾸준히',fx:st=>{st.strat='index';invest(st,.8);return'🌍 매달 자동으로 사 모으기 시작했어요'}},
         {t:'🚀 요즘 뜨는 코인에 올인',fx:st=>{st.strat='hype';invest(st,.9);return'🚀 단톡방에 들어갔어요. 가즈아!'}},
         {t:'🏦 은행 예금이 최고',fx:st=>{st.strat='deposit';return'🏦 마음만은 편안해요'}}]},
  {id:'crash',after:true,at:(st,w)=>w.crash,em:'🚨',title:'대폭락',owl:'모두가 겁낼 때가 오히려 기회일 수 있단다.',
-  text:st=>st.strat==='deposit'?'주변 사람들 자산이 하룻밤 새 반토막 났어요. 당신은 예금뿐이에요.':'내 자산이 하룻밤 새 '+won(Math.max(0,st.pre-nw(st)))+' 사라졌어요. 뉴스마다 "더 떨어진다"고 해요.',
+  text:(st,w)=>st.strat==='deposit'?'주변 사람들 자산이 하룻밤 새 반토막 났어요. 당신은 예금뿐이에요.':(st.loss||0)<w.base*.05?'시장이 폭락했어요. 마침 투자해 둔 돈이 거의 없었어요. 뉴스마다 "더 떨어진다"고 해요.':'내 자산이 하룻밤 새 '+money(w,st.loss)+' 사라졌어요. 뉴스마다 "더 떨어진다"고 해요.',
   opts:st=>st.strat==='deposit'?[{t:'😌 예금이라 다행이다',fx:st=>{st.flags.calm=1;return'😌 뉴스를 끄고 잤어요'}}]:
    st.strat==='none'?[{t:'😶 아직 투자를 안 해서 상관없다',fx:()=>'😶 남 일 같았어요'}]:
    [{t:'🧘 그냥 버틴다',fx:st=>{st.flags.hold=1;return'🧘 앱을 지우고 버텼어요'}},
     {t:'😱 다 팔고 도망친다',fx:st=>{st.flags.sold=1;st.cash+=st.stock+st.hype;st.stock=st.hype=0;st.strat='deposit';return'😱 전부 팔았어요. 이제 예금만 할 거예요'}},
     {t:'🛒 오히려 더 산다',fx:st=>{st.flags.buy=1;invest(st,.8);return'🛒 남들이 팔 때 샀어요'}}]},
  {id:'d45',at:()=>45,em:'🚗',title:'마흔다섯, 차 바꿀 때',owl:'남과 비교하는 순간 지갑이 열린단다.',
-  text:()=>'입사 동기가 새 외제차를 뽑았어요. 주차장에서 마주쳤어요.',
-  opts:[{t:'🏎️ 나도 외제차!',fx:(st,w)=>{st.flags.car=1;spend(st,income(st,w,45)*1.2);return'🏎️ 새 차 냄새가 좋아요'}},
+  text:(st,w)=>'입사 동기가 '+josa(w.S.car,'을','를')+' 뽑았어요. 가격은 '+money(w,carCost(st,w))+'. 주차장에서 마주쳤어요.',
+  opts:[{t:'🏎️ 나도 산다!',fx:(st,w)=>{st.flags.car=1;spend(st,carCost(st,w));return'🏎️ 새 차 냄새가 좋아요'}},
         {t:'🚙 타던 차 계속 탄다',fx:st=>{st.flags.frugal=1;return'🚙 15년째 함께하는 내 차'}}]},
  {id:'d55',at:()=>55,em:'🏥',title:'가족의 병원비',owl:'돈은 수단이지 목적이 아니란다.',
-  text:(st,w)=>'가족이 큰 수술을 받아야 해요. 병원비는 '+won(w.base*1.5)+'.',
-  opts:[{t:'❤️ 당연히 낸다',fx:(st,w)=>{st.flags.help=1;spend(st,w.base*1.5);return'❤️ 수술이 잘 끝났어요'}},
+  text:(st,w)=>['가족이 큰 수술을 받아야 해요.',(HOSP[w.c.n]||[])[1],'내가 낼 돈은'].filter(Boolean).join(' ')+' '+money(w,hospCost(w))+'.',
+  opts:[{t:'❤️ 당연히 낸다',fx:(st,w)=>{st.flags.help=1;spend(st,hospCost(w));return'❤️ 수술이 잘 끝났어요'}},
         {t:'🙈 형편이 어렵다고 한다',fx:st=>{st.flags.cold=1;return'🙈 전화를 받지 않았어요'}}]},
  {id:'d65',at:()=>65,em:'🌅',title:'은퇴, 그다음',owl:'얼마를 모았는지보다 무엇을 남겼는지가 중요하단다.',
-  text:st=>'평생 모은 자산은 '+won(nw(st))+'. 무엇을 남길까요?',
+  text:(st,w)=>'평생 모은 자산은 '+money(w,nw(st))+'. 무엇을 남길까요?',
   opts:[{t:'🎓 절반을 장학금으로 기부한다',fx:st=>{st.flags.donate=1;st.donated=nw(st)/2;spend(st,st.donated);return'🎓 내 이름을 딴 장학재단이 생겼어요'}},
         {t:'👨‍👧 자녀에게 물려준다',fx:st=>{st.flags.kids=1;return'👨‍👧 유언장을 써 뒀어요'}},
         {t:'📈 끝까지 굴린다',fx:st=>{st.flags.keep=1;return'📈 아직 복리는 끝나지 않았어요'}}]}
 ];
+const carCost=(st,w)=>Math.max(income(st,w,45)*.6,4000);
+const hospCost=w=>w.base*((HOSP[w.c.n]||[1])[0]);
 const optsOf=(d,st)=>typeof d.opts==='function'?d.opts(st):d.opts;
 
 const MILE={0:'👶 응애! 세상에 태어났어요',1:'🚼 첫걸음마를 뗐어요',3:'🗣️ "돈"이라는 말을 처음 배웠어요',7:'🎒 학교에 들어갔어요',
  12:'📱 친구들이 다 가진 걸 사 달라고 졸랐어요',18:'🎉 성인이 됐어요',30:'🎂 서른 잔치를 했어요',40:'🎂 마흔. 거울 속 흰머리를 발견했어요',
  60:'🎂 환갑이에요',65:'🏖️ 은퇴했어요',70:'👵 손주에게 용돈을 줬어요',80:'🎂 팔순 잔치를 했어요',90:'🌳 동네에서 가장 오래 산 사람이 됐어요'};
-const FILL=['☕ 평범한 한 해였어요','🍜 라면이 유난히 맛있던 해','🌧️ 비가 많이 온 해였어요','📺 드라마를 정주행했어요','🏃 운동을 시작했다가 그만뒀어요',
- '🎮 주말마다 게임을 했어요','🌸 꽃구경을 다녀왔어요','🐈 길고양이에게 밥을 줬어요','📚 책을 한 권 끝까지 읽었어요','🎤 노래방에서 목이 쉬었어요'];
-const FILLW=['🧾 연말정산을 했어요','😮‍💨 월요병이 심한 한 해였어요','☕ 커피값이 또 올랐어요','📞 "확실한 정보"라며 지인이 투자를 권했지만 넘겼어요','🏖️ 휴가를 다녀왔어요'];
+const KIDF=['🧸 인형을 끌어안고 잤어요','🌧️ 비 오는 날 물웅덩이에서 첨벙첨벙','🐈 길고양이에게 이름을 지어 줬어요','🤒 감기로 일주일을 앓았어요','🎨 크레파스로 가족 그림을 그렸어요','🏃 운동회 달리기에서 꼴찌를 했어요','🍉 여름 내내 수박을 실컷 먹었어요','🌟 별을 보며 커서 부자가 되겠다고 다짐했어요','🦷 앞니가 빠졌어요','🧃 친구와 처음으로 크게 싸우고 화해했어요'];
+const FILL=['📺 드라마를 정주행했어요','🏃 운동을 시작했다가 석 달 만에 그만뒀어요','🌸 꽃구경을 다녀왔어요','🐈 길고양이에게 밥을 챙겨 줬어요','📚 책을 한 권 끝까지 읽었어요','🎤 친구들과 밤새 노래를 불렀어요','🤧 독감으로 일주일을 누워 있었어요','📱 휴대폰을 바꿨어요'];
+const OLDF=['🌳 공원 벤치에서 하루를 보냈어요','🎗️ 친구의 장례식에 다녀왔어요. 이제 남은 동창이 몇 없어요','🌱 화분에 물 주는 게 하루의 시작이에요','🚶 매일 같은 길을 산책해요','🏥 병원 가는 날이 달력에 늘었어요','🍵 창가에서 차를 마시며 오후를 보냈어요','✉️ 옛 친구에게 손편지를 썼어요','🎶 젊을 때 듣던 노래가 라디오에서 나왔어요','💊 약 봉투가 하나 더 늘었어요','📷 옛날 사진첩을 꺼내 봤어요','📞 오랜 친구에게서 전화가 왔어요','🍲 이웃과 반찬을 나눠 먹었어요','👓 돋보기 안경을 새로 맞췄어요'];
+const FILLW=['🧾 세금 신고를 했어요','😮‍💨 월요병이 심한 한 해였어요','☕ 커피값이 또 올랐어요','📞 "확실한 정보"라며 지인이 투자를 권했지만 넘겼어요','🏖️ 휴가를 다녀왔어요'];
+
+function lifeLine(w,st,a,L){
+ if(st.kid){const K={1:'👣 아이가 첫걸음마를 뗐어요',7:'🎒 아이가 학교에 들어갔어요',14:'🚪 사춘기 아이가 방문을 닫고 나오질 않아요',20:'🧳 아이가 집을 떠나 독립했어요',31:'💍 아이가 결혼했어요'}[a-st.kidAt];if(K)L.push([K])}
+ if(a===19&&st.path==='study')L.push(['🎓 대학에 들어갔어요']);
+ if(a===42)L.push(['📞 전화 속 부모님 목소리가 부쩍 작아지셨어요']);
+ if(a===50&&!(w.k.inh>0))L.push(['🕯️ 부모님을 떠나보냈어요. 남겨 주신 건 낡은 사진첩 한 권','hl']);
+ if(a===53)L.push(['🩺 건강검진에서 혈압 경고를 받았어요']);
+}
+function filler(w,st,a){
+ const work=a>=st.start&&a<65,m=work?income(st,w,a)/12:0;
+ const sv=()=>st.save<=.02?'💸 월급 '+money(w,m)+'이 통장을 스쳐 지나갔어요':'💰 월급 '+money(w,m)+' 중 '+money(w,m*st.save)+'씩 모았어요';
+ if(work&&w.ev[a]<.55)return sv();
+ if(a>=65&&(a-65)%6===1)return '🌅 모아 둔 돈에서 생활비 '+money(w,w.base*.35)+'을 꺼내 썼어요';
+ const P=(a<13?KIDF:a>=65?OLDF:work?FILLW.concat(FILL):FILL).filter(t=>!st.used.has(t));
+ if(P.length){const t=P[Math.floor(w.fb[a]*P.length)];st.used.add(t);return t}
+ return work?sv():'🍃 조용히 한 해가 지나갔어요'}
 
 /* ---------- 한 인생 ---------- */
 async function live(w,choose,onYear){
- const st={cash:0,stock:0,hype:0,save:0,strat:'none',career:1,start:22,promo:1,path:null,flags:{},peak:0,series:[],donated:0,pre:0};
+ const st={used:new Set(),cash:0,stock:0,hype:0,save:0,strat:'none',career:1,start:22,promo:1,path:null,flags:{},peak:0,series:[],donated:0,pre:0};
  for(let a=0;a<=w.death;a++){
   const L=[];
   for(const d of DEC)if(!d.after&&d.at(st,w)===a&&a<=w.death){const o=await choose(d,st,w,a);L.push([o.fx(st,w),'hl'])}
   yearMoney(st,w,a,L);
+  lifeLine(w,st,a,L);
+  const sl=storyLine(w,st,a);if(sl)L.push([sl]);
   for(const d of DEC)if(d.after&&d.at(st,w)===a){const o=await choose(d,st,w,a);L.push([o.fx(st,w),'hl'])}
-  if(MILE[a]&&!(a===65&&a>w.death))L.unshift([MILE[a]]);
-  if(!L.length)L.push([a>=st.start&&a<65&&w.ev[a]<.5?pick(w.ev[a]*2,FILLW):pick(w.ev[a],FILL)]);
+  if(MILE[a])L.unshift([a===70&&!st.kid?'🍬 동네 꼬마들에게 사탕을 나눠 줬어요':MILE[a]]);
+  if(!L.length&&a!==w.death)L.push([filler(w,st,a)]);
   if(a===w.death)L.push(['🕊️ '+a+'세, 조용히 눈을 감았어요','hl']);
   const v=nw(st);st.peak=Math.max(st.peak,v);st.series.push(v);
   if(onYear)await onYear(a,st,L,v);
@@ -464,7 +519,11 @@ function renderDex(){const s=load();$('#dex-n').textContent=s.lives?`${s.lives}�
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
 
-let W=null,FRIEND=null,fast=false,result=null;
+let W=null,FRIEND=null,result=null;
+const SPEEDS=[0,2400,1300,380];
+let SPD=+(localStorage.getItem('compoundLife.speed')||2)||2;
+function setSpd(n){SPD=n;if(n)try{localStorage.setItem('compoundLife.speed',n)}catch(e){}document.querySelectorAll('#spd button').forEach(b=>b.classList.toggle('on',+b.dataset.s===n))}
+async function pace(big){let t=0;for(;;){if(!SPD){await sleep(100);continue}if(t>=SPEEDS[SPD]*(big?1.5:1))break;await sleep(50);t+=50}}
 const params=new URLSearchParams(location.search);
 if(params.get('s')){const s=parseInt(params.get('s'),36);if(s>0){FRIEND={seed:s,top:parseFloat(params.get('t')),type:parseInt(params.get('y'))};
  const ft=TYPES[FRIEND.type];
@@ -492,7 +551,7 @@ function ask(d,st,w,a){return new Promise(res=>{
  $('#d-age').textContent=a+'세';$('#d-em').textContent=d.em;$('#d-title').textContent=d.title;$('#d-text').textContent=d.text(st,w);
  $('#d-owltxt').textContent=d.owl;
  const box=$('#d-opts');box.innerHTML='';
- optsOf(d,st).forEach(o=>{const b=document.createElement('button');b.textContent=o.t;b.onclick=()=>{$('#dec').classList.remove('on');fast=false;setTimeout(()=>res(o),180)};box.appendChild(b)});
+ optsOf(d,st).forEach(o=>{const b=document.createElement('button');b.textContent=typeof o.t==='function'?o.t(st,w):o.t;b.onclick=()=>{$('#dec').classList.remove('on');setTimeout(()=>res(o),180)};box.appendChild(b)});
  $('#dec').classList.add('on')})}
 
 function drawSpark(cv,series,max){const r=devicePixelRatio||1,W2=cv.clientWidth,H=cv.clientHeight;cv.width=W2*r;cv.height=H*r;const g=cv.getContext('2d');g.scale(r,r);
@@ -500,15 +559,15 @@ function drawSpark(cv,series,max){const r=devicePixelRatio||1,W2=cv.clientWidth,
  g.lineWidth=2.5;g.strokeStyle='#1E7A4C';g.lineJoin='round';g.stroke();g.lineTo((series.length-1)/(n-1)*W2,H);g.lineTo(0,H);g.closePath();g.fillStyle='#1E7A4C1f';g.fill()}
 
 async function startLife(){
- show('s-life');const feed=$('#feed');feed.innerHTML='';fast=false;
- $('#h-who').textContent=W.c.f+' '+W.c.n+' · '+W.k.n;$('#speed').style.opacity=1;
+ show('s-life');const feed=$('#feed');feed.innerHTML='';setSpd(SPD||2);
+ $('#h-who').textContent=W.c.f+' '+W.c.n+' · '+W.k.n;
  const st=await live(W,ask,async(a,st,L,v)=>{
-  $('#h-age').textContent=a;$('#h-nw').textContent=won(v);$('#h-prog').style.width=Math.min(100,a/Math.max(W.death,1)*100)+'%';
+  $('#h-age').textContent=a;$('#h-nw').textContent=won(v);$('#h-loc').textContent=W.S.cur==='원'?'':sig2(Math.round(v*W.S.r)).toLocaleString('ko-KR')+W.S.cur;
+  feed.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));$('#h-prog').style.width=Math.min(100,a/Math.max(W.death,1)*100)+'%';
   drawSpark($('#spark'),st.series,st.peak);
-  L.slice().reverse().forEach(([t,c],j)=>{const li=document.createElement('li');if(c)li.className=c;li.innerHTML=`<span class="a">${j===L.length-1?a+'세':''}</span><span></span>`;li.lastChild.textContent=t;feed.prepend(li)});
+  L.slice().reverse().forEach(([t,c],j)=>{const li=document.createElement('li');li.className='now'+(c?' '+c:'');li.innerHTML=`<span class="a">${j===L.length-1?a+'세':''}</span><span></span>`;li.lastChild.textContent=t;feed.prepend(li)});
   while(feed.children.length>14)feed.lastChild.remove();
-  if(a>3)$('#speed').style.opacity=0;
-  await sleep(fast?60:(L.some(x=>x[1])?650:300));
+  await pace(L.some(x=>x[1])||L.length>1);
  });
  await sleep(700);finish(st);
 }
@@ -535,7 +594,7 @@ async function finish(st){
  if(W.death<65)E.push('은퇴를 앞두고 인생이 끝났어요. 모은 돈을 다 써 보지 못했어요.');
  if(f.help)E.push('55세에 낸 병원비 덕분에, 가족과 더 많은 저녁을 함께했어요.');
  if(f.cold)E.push('통장은 지켰지만, 그 해 이후 가족 단톡방이 조용해졌어요.');
- if(f.car)E.push('외제차는 10년 뒤 중고로 '+won(income(st,W,45)*.2)+'에 팔렸어요.');
+ if(f.car)E.push('45세에 산 차는 10년 뒤 중고로 '+money(W,income(st,W,45)*.15)+'에 팔렸어요.');
  if(f.donate){const n=Math.max(1,Math.floor(st.donated*.04/(W.c.g*.5)));E.push(`당신 이름의 장학금으로 매년 ${n.toLocaleString('ko-KR')}명이 공부하고 있어요.`)}
  if(f.kids){const t=incomeTop(W.base*st.career+endV*.04);E.push(`당신이 남긴 ${won(endV)} 덕분에, 다음 세대는 세계 상위 ${pct(t)}에서 출발해요. 출생 복권을 당신이 바꿨어요.`)}
  if(f.keep)E.push(`마지막까지 굴린 자산은 ${won(endV)}. 쓰지 못한 돈은 은행 서류 속에 남았어요.`);
@@ -584,10 +643,8 @@ $('#btn-same').onclick=()=>born(W.seed);
 $('#btn-born').onclick=()=>born(FRIEND?FRIEND.seed:newSeed());
 $('#btn-live').onclick=startLife;
 
-/* 누르고 있으면 빨리 감기 */
-const life=$('#s-life');
-['pointerdown'].forEach(e=>life.addEventListener(e,()=>fast=true));
-['pointerup','pointercancel','pointerleave'].forEach(e=>life.addEventListener(e,()=>fast=false));
+/* 속도 조절 */
+document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>setSpd(+b.dataset.s));
 addEventListener('resize',()=>{if(result&&$('#s-result').classList.contains('on'))drawChart()});
 renderDex();
 </script>
