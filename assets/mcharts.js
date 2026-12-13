@@ -65,7 +65,8 @@
     node(X, R[0], d.rev, C.main); node(X, R[1], d.gp, C.main); node(c1, R[1], d.cogs, C.acc); node(X, R[2], d.op, C.main); node(c2, R[2], d.opex, C.acc);
     node(X, R[3], d.pbt, C.main); if (c3) node(c3, R[3], -d.adj, C.acc2); node(X, R[4], d.ni, C.main); node(c4, R[4], d.tax, C.acc2);
     const L = d.L;
-    ml(R[0], '매출', L.rev); ml(R[1], '매출총이익', L.gp[0], L.gp[1]); ml(R[2], '영업이익', L.op[0], L.op[1]); ml(R[3], '세전이익', L.pbt[0], L.pbt[1]); ml(R[4], '순이익', L.ni[0], L.ni[1]);
+    const NM = d.N || ['매출', '매출총이익', '영업이익', '세전이익', '순이익'];
+    ml(R[0], NM[0], L.rev); ml(R[1], NM[1], L.gp[0], L.gp[1]); ml(R[2], NM[2], L.op[0], L.op[1]); ml(R[3], NM[3], L.pbt[0], L.pbt[1]); ml(R[4], NM[4], L.ni[0], L.ni[1]);
     cl(c1, R[1], L.cogs); cl(c2, R[2], L.opex);
     if (c3) cl(c3, R[3], L.adj, C.red); else L.adj.forEach((t, i) => el(s, 'text', { x: X + d.pbt * k + 8, y: R[3] + 9 + i * 15, 'font-size': i ? 11.5 : 12.5, 'font-weight': i ? 400 : 700, fill: i ? C.mute : C.main2 }, t));
     cl(c4, R[4], L.tax);
