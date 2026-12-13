@@ -74,7 +74,7 @@ def main():
         for k in rows[0][2]:
             t=[x for x in rows if x[2][k]!=0]; hit=sum(1 for x in t if np.sign(x[2][k])==np.sign(x[1]))
             L.append(f'| {k} | {won(tot[k])} | {hit}/{len(t)} |')
-    if nxt<=END:
+    if START<=nxt<=END:
         sig,p=signals(F,r,nxt)
         L+=['',f'## 다음 일봉 {nxt.date()} 포지션 (AI 상승 확률 {p:.0%})','']+[f'- {k}: {arrow(v)}' for k,v in sig.items()]
     open(os.path.join(HERE,'log.md'),'w').write('\n'.join(L)+'\n'); print('\n'.join(L))
