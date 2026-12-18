@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠팡 3Q26 해부: 사고가 두 번 지나간 쿠팡, 적자인데 현금이 도는 이유 | 비욘드라인</title>
+<meta name="description" content="SEC 10-Q와 쿠팡 실적 발표문으로 읽은 쿠팡: 3분기 영업손실 4.5억 달러의 원인(화재·개인정보 사고 여파), 현금보다 큰 매입채무 75억 달러, 자본이 줄어든 이유와 PSR 0.76배.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.take{font-size:clamp(18px,2vw,21px);font-weight:800;color:var(--tx);line-height:1.45;margin:18px 0 10px;padding-left:14px;border-left:5px solid var(--acc)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 6px}
+.chip{background:#F4F5FC;border-radius:14px;padding:12px 14px}
+.chip b{display:block;font-family:'Gowun Dodum',sans-serif;font-size:26px;font-weight:400;color:var(--main);line-height:1.2}
+.chip span{font-size:13px;color:var(--mute)}
+.chip.warm{background:var(--soft)}.chip.warm b{color:var(--acc2)}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:820px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.qa{grid-template-columns:minmax(0,1fr)}}
+.q{border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:14px 16px;background:#fff}
+.q span{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.q b{display:block;font-size:20px;color:var(--main);margin:6px 0 4px;line-height:1.3}
+.q p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
+.q.warm{background:var(--soft);box-shadow:none}.q.warm b{color:var(--acc2)}
+details.deep{background:var(--soft);border-radius:16px;padding:10px 18px;margin:14px 0}
+details.deep summary{cursor:pointer;font-weight:700;color:var(--acc2);font-size:15px;padding:4px 0}
+details.deep[open]{padding-bottom:14px}
+details.deep p{font-size:15px}
+.issue b{margin-bottom:6px}
+.narrow{max-width:520px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="sitebar">
+ <a class="brand" href="../../">
+  <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3E4DA8"/><path d="M7 21h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="21" r="3.2" fill="#F2B33D"/><path d="M7 13h20" stroke="#C5CBEA" stroke-width="3" stroke-linecap="round"/></svg>
+  <span><b>비욘드라인</b><small>Beyond the bottom line.</small></span>
+ </a>
+ <nav><a href="../../">기업 해부</a><a href="../../">실적 리뷰</a><a href="../../">산업 지도</a><a href="../../">소개</a></nav>
+</header>
+
+<article class="article">
+ <div class="hero">
+  <span class="pill">기업 해부 · 이커머스 · 3Q26</span>
+  <h1>사고가 두 번 지나간 쿠팡,<br><span style="white-space:nowrap">적자인데 <em>현금</em>이 도는 이유</span></h1>
+  <p class="lead">2025년 11월 개인정보 사고, 2026년 7월 인천 물류센터 화재. 쿠팡의 3분기는 영업손실 4.5억 달러로 끝났어요. 그런데 9개월 영업현금흐름은 +7.6억 달러예요. 손실과 현금이 반대로 가는 이유를 재무제표 3장으로 따라가 볼게요.</p>
+  <div class="byline"><span>글 비욘드라인 · 공인회계사</span><span>2026.12.18 작성</span><span>재무 기준 2026.9.30 (연결, US GAAP)</span><span>주가 기준 2026년 9월 자사주 평균 매입가</span></div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><span>3분기 매출</span><b class="num">99.6억$</b><small>+7% · 환율 빼면 +11%</small></div>
+  <div class="stat"><span>3분기 영업손실</span><b class="num">−4.5억$</b><small>1년 전엔 +1.6억 달러 흑자</small></div>
+  <div class="stat"><span>9개월 영업현금흐름</span><b class="num">+7.6억$</b><small>9개월 순손실은 −13.4억 달러</small></div>
+ </div>
+
+ <div class="body">
+  <figure class="motto">
+   <blockquote lang="en">Every story has to have numbers attached to it, and every number has to have a story behind it.</blockquote>
+   <figcaption>Aswath Damodaran · NYU Stern 교수<span>모든 이야기에는 숫자가, 모든 숫자에는 이야기가 있어야 해요. 비욘드라인이 기업을 읽는 방식이에요.</span></figcaption>
+  </figure>
+
+  <section>
+   <span class="kicker">30초 요약</span>
+   <h2>이 회사는 이렇게 돈을 벌어요</h2>
+   <div class="steps">
+    <div class="step"><i>1</i><b>매출의 84%는 로켓배송</b><p>직접 사서 파는 상품과 마켓플레이스, 로켓프레시, 광고. 한국 고객 2,520만 명이 1인당 분기 332달러를 써요.</p></div>
+    <div class="step"><i>2</i><b>16%는 키우는 중</b><p>쿠팡이츠, 대만, 쿠팡플레이, 일본 로켓나우, 파페치. 매출은 23% 늘었고 아직 적자예요.</p></div>
+    <div class="step"><i>3</i><b>물건값은 나중에 줘요</b><p>손님에게 먼저 받고 납품업체엔 나중에 줘요. 그래서 적자여도 현금이 돌아요.</p></div>
+   </div>
+   <nav class="toc"><b>목차</b><a href="#intro">0. 두 번의 사고</a><a href="#is">1. 손익</a><a href="#bs">2. 재무상태</a><a href="#cf">3. 현금흐름</a><a href="#own">4. 지분</a><a href="#val">5. 밸류에이션</a><a href="#src">출처</a></nav>
+   <div class="warn"><b>숫자 기준:</b> 재무 숫자는 쿠팡이 SEC에 낸 2026년 3분기 10-Q(연결, 미국 회계기준)예요. 부문 실적과 조정 지표는 회사 실적 발표문(8-K 첨부 99.1, 2026.11.3)에서 가져왔어요. 단위는 달러예요.</div>
+  </section>
+
+  <section id="intro">
+   <span class="kicker">0. 먼저 읽기</span>
+   <h2>숫자에 남은 두 번의 사고</h2>
+   <div class="qa">
+    <div class="q"><span>2025.11 · 개인정보 사고</span><b>보상 쿠폰 약 12억 달러</b><p>전 직원이 고객 계정에 무단 접근한 사고. 2026년 1월~4월 중순 쓰인 보상 쿠폰은 비용이 아니라 <b style="display:inline;font-size:inherit;color:inherit">매출 차감</b>으로 잡혔어요.</p></div>
+    <div class="q warm"><span>2026.6 · 과징금</span><b>4.1억 달러</b><p>개인정보보호위원회 과징금 2.78억(사고 관련) + 1.32억(광고 프로그램 관련). 2분기 비용 처리, 9월 말까지 미납, 2년 6회 분납 승인. 회사는 행정소송을 냈어요.</p></div>
+    <div class="q"><span>2026.7 · 인천 물류센터 화재</span><b>손실 2.48억 달러</b><p>재고 손실 0.95억(매출원가) + 설비 손상 1.53억(운영비). 보험금은 아직 하나도 반영하지 않았어요.</p></div>
+   </div>
+   <p class="take">세 숫자가 손익계산서의 서로 다른 줄에 숨어 있어요. 회계사 눈엔 이게 이번 분기의 진짜 재미예요.</p>
+  </section>
+
+  <section id="is">
+   <span class="kicker">1. 손익계산서 · 3Q26 (3개월)</span>
+   <h2>매출 99.6억 달러, 비용이 104.1억 달러</h2>
+   <div class="fig">
+    <p class="s">연결 기준, 단위 억 달러. 띠의 굵기가 금액이에요. 빨간 띠가 손실이에요</p>
+    <div class="scroll d-only"><svg id="sankey" viewBox="0 0 1060 470" role="img" aria-label="매출 99.6억 달러에서 매출원가 74.0을 빼면 매출총이익 25.6. 운영비 30.1이 매출총이익보다 커서 영업손실 4.5. 영업외 손실 0.6을 더하면 세전손실 5.1, 법인세 혜택 0.1을 빼면 순손실 5.0"></svg></div>
+    <div class="mfig m-only"><svg id="m-is" role="img" aria-label="매출 100달러당 매출원가 74.3, 운영비 30.2, 영업손실 4.5"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>매출·이익</span><span><i style="background:#F2B33D"></i>매출원가·운영비</span><span><i style="background:#A2401B"></i>손실</span></div>
+   </div>
+   <p class="take">100달러어치 팔면 원가 74.3달러, 운영비 30.2달러. 4.5달러가 모자라요.</p>
+   <div class="fig">
+    <p class="t">1년 만에 흑자 1.6억이 적자 4.5억으로</p>
+    <p class="s">3분기 영업이익 변화, 단위 억 달러. 화재 손실은 회사 공시, 나머지는 글쓴이 계산(차이)</p>
+    <div class="narrow"><svg id="bridge" role="img" aria-label="3Q25 영업이익 +1.62, 화재 손실 −2.48, 나머지 −3.64, 3Q26 영업손실 −4.50"></svg></div>
+   </div>
+   <div class="chips">
+    <div class="chip"><b>25.7%</b><span>매출총이익률 (1년 전 29.4%)</span></div>
+    <div class="chip warm"><b>−2.0억$</b><span>화재를 빼도 영업손실</span></div>
+    <div class="chip"><b>+23%</b><span>키우는 사업 매출</span></div>
+    <div class="chip"><b>1.2억$</b><span>조정 EBITDA (마진 1.2%)</span></div>
+   </div>
+   <details class="deep" open><summary>회계사의 돋보기 · 화재를 빼도 적자인 이유</summary>
+    <p><b>회사 설명은 '사고의 여파'예요.</b> 로켓배송 부문 매출원가율이 67.9%에서 71.6%로 올랐어요. 회사는 개인정보 사고 이후 공급망 관리 비용과 고객 할인율이 높아졌다고 설명해요. 화재 재고 손실은 이 중 1.1%p예요.</p>
+    <p><b>운영비도 커졌어요.</b> 매출의 27.6%에서 30.2%로. 물류·기술·마케팅 비용 증가에 화재 설비 손상 1.53억 달러가 더해졌어요.</p>
+    <p><b>회사는 당분간 원가율이 높을 거라고 봐요.</b> 10-Q에 '가까운 기간 동안 로켓배송 원가율이 높은 수준을 유지할 것'이라고 적었어요.</p>
+    <p><b>세금도 이상해요.</b> 9개월 세전손실 13억 달러인데 법인세는 0.35억 달러를 냈어요. 손실이 난 나라에선 세금 혜택을 못 받고, 과징금은 비용으로 인정되지 않거든요.</p>
+   </details>
+  </section>
+
+  <section id="bs">
+   <span class="kicker">2. 재무상태표 · 2026.9.30</span>
+   <h2>가장 큰 빚은 은행이 아니라 납품업체에</h2>
+   <div class="fig">
+    <p class="s">연결 기준, 단위 억 달러. 칸의 넓이가 금액, 괄호는 2025년 말 대비 변화</p>
+    <div class="scroll d-only"><svg id="bs-map" viewBox="0 0 960 470" role="img" aria-label="자산 182.9억 달러: 현금 55.4, 유형자산 42.3, 리스 사용권자산 29.9, 재고 24.2, 기타 31.2. 부채와 자본: 매입채무 75.3, 리스부채 33.0, 차입금 17.6, 기타 부채 28.7, 자본 28.4"></svg></div>
+    <div class="mfig m-only"><svg id="m-bs-map" role="img" aria-label="매입채무 75.3억 달러가 현금 55.4억 달러보다 커요. 자본은 28.4억 달러"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>자산</span><span><i style="background:#D9D6E4"></i>부채</span><span><i style="background:#F2B33D"></i>자본</span></div>
+   </div>
+   <p class="take">와, 매입채무 75억 달러가 현금 55억 달러보다 커요. 납품업체 돈으로 가게를 돌리는 구조예요.</p>
+   <div class="chips">
+    <div class="chip warm"><b>75.3억$</b><span>매입채무 (연초 63.0)</span></div>
+    <div class="chip"><b>55.4억$</b><span>현금 (연초 64.1)</span></div>
+    <div class="chip"><b>28.4억$</b><span>자본 (연초 46.2)</span></div>
+   </div>
+   <details class="deep"><summary>회계사의 돋보기 · 자본이 9개월 만에 39% 줄었어요</summary>
+    <p><b>46.2억 → 28.4억 달러.</b> 순손실 −13.4억, 자사주 매입 약 −10.5억이 빠지고, 주식보상 +4.5억과 환율 효과(기타포괄손익) +1.6억이 더해졌어요 (글쓴이 묶음).</p>
+    <p><b>적자인데 자사주를 샀어요.</b> 9개월 동안 5,640만 주를 11억 달러에 샀고, 남은 한도는 7.06억 달러예요.</p>
+    <p><b>이연법인세자산 8.45억 달러.</b> 미래에 낼 세금을 줄여 줄 자산이에요. 회사는 미국 쪽 실적에 따라 12개월 안에 평가충당금을 더 쌓을 수 있다고 적었어요. 그러면 이 자산이 줄고 손실이 커져요.</p>
+   </details>
+  </section>
+
+  <section id="cf">
+   <span class="kicker">3. 현금흐름표 · 2026년 1~9월</span>
+   <h2>순손실 13.4억 달러, 영업현금은 +7.6억 달러</h2>
+   <div class="fig">
+    <p class="s">현금·제한현금 기준, 단위 억 달러. 9개월 누적</p>
+    <div class="scroll d-only"><svg id="wf" viewBox="0 0 980 420" role="img" aria-label="1월 초 현금 64.1, 순손실 −13.4, 비현금 비용 +18.1, 매입채무 증가 +9.5, 기타 운전자본 −6.6, 설비 투자 −8.9, 기타 투자 −0.3, 자사주 매입 −10.5, 차입 순증 +1.3, 환율 +2.1, 9월 말 현금 55.4"></svg></div>
+    <div class="mfig m-only"><svg id="m-wf" role="img" aria-label="1월 초 현금 64.1억 달러에서 9월 말 55.4억 달러까지의 현금 흐름"></svg></div>
+    <div class="legend"><span><i style="background:#3E4DA8"></i>기초·기말 현금</span><span><i style="background:#8D97D6"></i>들어온 돈</span><span><i style="background:#F2B33D"></i>나간 돈</span></div>
+    <p class="cap">비현금 비용 = 감가상각 4.4 + 주식보상 4.5 + 리스 비용 4.4 + 퇴직급여 2.0 + 기타 5.0 − 이연법인세 2.2. 기타 운전자본 = 재고 −1.4 + 기타 자산 −3.9 + 기타 부채 −1.5 + 매출채권·미지급비용 +0.3 (글쓴이 묶음).</p>
+   </div>
+   <p class="take">순손실을 메운 건 아직 안 나간 비용과 납품업체에 줄 돈이에요.</p>
+   <details class="deep" open><summary>회계사의 돋보기 · 영업현금 7.6억 달러, 다 좋은 현금일까?</summary>
+    <p><b>과징금 4.1억 달러는 아직 안 냈어요.</b> 손익에선 비용이지만 9월 말까지 현금은 안 나갔어요. 2년 동안 6번에 나눠 내기로 해서, 앞으로 영업현금에서 빠져나가요.</p>
+    <p><b>매입채무가 9.5억 달러 늘었어요.</b> 물건값을 늦게 줄수록 현금이 늘어요. 반대로 매출이 줄면 이 현금이 거꾸로 빠져나가요.</p>
+    <p><b>그래서 잉여현금흐름은 마이너스예요.</b> 최근 12개월 영업현금 8.45억 달러에서 설비 투자 12.6억 달러를 빼면 −4.09억 달러 (회사 발표문).</p>
+   </details>
+  </section>
+
+  <section id="own">
+   <span class="kicker">4. 지분 구조</span>
+   <h2>지분 9%로 의결권 74%</h2>
+   <div class="fig">
+    <p class="s">의결권은 2026년 주주총회 위임장 설명서(DEF 14A). 경제적 지분은 2026.10.29 발행주식 17.92억 주로 글쓴이 계산</p>
+    <div class="two">
+     <div>
+      <p class="t" style="font-size:16px">의결권</p>
+      <div class="stack" role="img" aria-label="김범석 의장 74.3%, SVF 4.6%, 그 밖의 주주 21.1%"><span style="width:74.3%;background:#3E4DA8"></span><span style="width:4.6%;background:#8D97D6"></span><span style="width:21.1%;background:#EFE5CC"></span></div>
+      <ul class="holders"><li><span><i style="background:#3E4DA8"></i>김범석 의장 (클래스 B 전부)</span><b>74.3%</b></li><li><span><i style="background:#8D97D6"></i>소프트뱅크 비전펀드(SVF)</span><b>4.6%</b></li><li><span><i style="background:#EFE5CC"></i>그 밖의 주주</span><b>21.1%</b></li></ul>
+     </div>
+     <div>
+      <p class="t" style="font-size:16px">경제적 지분 (글쓴이 계산)</p>
+      <div class="stack" role="img" aria-label="SVF 16.2%, 김범석 의장 8.8%, 베일리 기퍼드 8.4%, 그 밖의 주주 66.6%"><span style="width:16.2%;background:#8D97D6"></span><span style="width:8.8%;background:#3E4DA8"></span><span style="width:8.4%;background:#C5CBEA"></span><span style="width:66.6%;background:#EFE5CC"></span></div>
+      <ul class="holders"><li><span><i style="background:#8D97D6"></i>소프트뱅크 비전펀드(SVF)</span><b>16.2%</b></li><li><span><i style="background:#3E4DA8"></i>김범석 의장</span><b>8.8%</b></li><li><span><i style="background:#C5CBEA"></i>베일리 기퍼드</span><b>8.4%</b></li><li><span><i style="background:#EFE5CC"></i>그 밖의 주주</span><b>66.6%</b></li></ul>
+     </div>
+    </div>
+   </div>
+   <p class="take">클래스 B 주식은 1주에 29표예요. 창업자가 회사를 지배하는 미국식 차등의결권 구조예요.</p>
+  </section>
+
+  <section id="val">
+   <span class="kicker">5. 밸류에이션</span>
+   <h2>매출로는 싸고, 자본으로는 비싸요</h2>
+   <div class="chips">
+    <div class="chip"><b>약 274억$</b><span>시가총액</span></div>
+    <div class="chip warm"><b>0.76배</b><span>PSR (최근 4개 분기)</span></div>
+    <div class="chip"><b>9.6배</b><span>PBR</span></div>
+    <div class="chip"><b>약 41배</b><span>EV/조정 EBITDA</span></div>
+   </div>
+   <p class="take">적자라 PER은 없어요. 매출 1달러를 시장이 0.76달러로 봐요.</p>
+   <div class="qa" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="q"><span>걱정하는 사람의 이야기</span><b>사고 비용이 끝나지 않았어요</b><p>원가율은 당분간 높고, 과징금 소송과 공정위 조사 여러 건의 결론이 아직이에요. 이연법인세자산 평가충당금 가능성도 있어요.</p></div>
+    <div class="q warm"><span>믿는 사람의 이야기</span><b>손님은 떠나지 않았어요</b><p>활성 고객은 그래도 2% 늘었고, 환율을 빼면 매출 +11%, 1인당 매출 +6%. 화재 보험금은 아직 반영 전이에요.</p></div>
+   </div>
+   <details class="deep"><summary>계산 기준 전체 보기</summary>
+   <div class="tblwrap"><table class="tbl compact">
+    <thead><tr><th>지표</th><th>값</th><th>계산 방법</th></tr></thead>
+    <tbody>
+     <tr><td>주가</td><td>15.26달러</td><td><small>2026년 9월 회사 자사주 평균 매입가 (10-Q). 최신 종가가 아니에요</small></td></tr>
+     <tr><td>시가총액</td><td>273.5억$</td><td><small>2026.10.29 클래스 A 16.34억 주 + 클래스 B 1.58억 주</small></td></tr>
+     <tr><td>PSR</td><td>0.76배</td><td><small>최근 12개월 매출 361.6억 달러 (회사 발표문)</small></td></tr>
+     <tr><td>PBR</td><td>9.6배</td><td><small>9월 말 자본 28.4억 달러</small></td></tr>
+     <tr><td>EV/조정 EBITDA</td><td>약 41배</td><td><small>EV = 시가총액 − 현금 54.4 + 차입금 17.6 ≈ 236.7억 달러. 최근 12개월 조정 EBITDA 5.75억 달러 (회사 정의, 주식보상·과징금·화재 손실 제외)</small></td></tr>
+    </tbody></table></div>
+   </details>
+  </section>
+
+  <section>
+   <span class="kicker">다음 분기에 볼 숫자</span>
+   <h2>체크리스트 네 개</h2>
+   <div class="qa" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="q"><span>원가율</span><b>로켓배송 71.6%</b><p>사고 전 68% 수준으로 돌아오는지.</p></div>
+    <div class="q"><span>보험금</span><b>화재 보험 회수</b><p>들어오면 손실이 일부 되돌려져요.</p></div>
+    <div class="q"><span>과징금</span><b>분납과 소송</b><p>4.1억 달러가 언제, 얼마나 현금으로 나가는지.</p></div>
+    <div class="q"><span>매입채무</span><b>75억 달러의 방향</b><p>영업현금의 엔진이자 위험이에요.</p></div>
+   </div>
+  </section>
+
+  <section id="src">
+   <span class="kicker">출처</span>
+   <h2 style="font-size:24px">이 글에 쓴 자료</h2>
+   <details class="more"><summary>출처 6개 펼쳐 보기</summary>
+   <ol class="sources">
+    <li>Coupang, Inc. 2026년 3분기 실적 발표문 (Coupang Announces Results for Third Quarter 2026, 8-K 첨부 99.1), 2026.11.3 — <a href="https://www.sec.gov/Archives/edgar/data/1834584/000183458426000084/cpng-09302026ex991.htm">원문</a></li>
+    <li>Coupang, Inc. Form 10-Q (2026년 3분기), SEC, 2026.11.3 제출 — <a href="https://www.sec.gov/Archives/edgar/data/1834584/000183458426000086/cpng-20260930.htm">원문</a></li>
+    <li>Coupang, Inc. 2026년 주주총회 위임장 설명서 (DEF 14A, 지분·의결권), 2026.4.27 — <a href="https://www.sec.gov/Archives/edgar/data/1834584/000114036126017102/ny20063059x1_def14a.htm">원문</a></li>
+    <li>Coupang, Inc. Form 10-K (2025년), SEC, 2026.2.26 제출 (비교 숫자)</li>
+    <li>Coupang, Inc. 8-K (2026.6.11, 2026.6.12), SEC</li>
+    <li>쿠팡 IR 사이트(ir.aboutcoupang.com)의 3분기 실적 발표 슬라이드는 자동 접속이 막혀 있어 이 글에는 쓰지 못했어요. 같은 날 회사가 SEC에 낸 실적 발표문을 썼어요</li>
+   </ol>
+   </details>
+   <div class="disc">
+    <p><b>보유 여부:</b> 미보유. 글쓴이는 작성일(2026.12.18) 현재 쿠팡 주식을 보유하고 있지 않아요.</p>
+    <p>이 글은 공시 자료와 회사 IR 자료를 바탕으로 기업을 이해하기 위해 쓴 분석이며, 특정 종목의 매수·매도를 권유하지 않아요. 투자 판단과 그 결과는 투자자 본인에게 있어요. 숫자는 SEC 공시의 백만 달러 금액을 억 달러로 바꿔 반올림했어요. 사고·과징금·소송 관련 내용은 회사 공시에 적힌 사실만 옮겼고, 진행 중인 사안은 결론이 나지 않았어요. 밸류에이션 지표와 글쓴이 계산으로 표시한 숫자는 글쓴이가 직접 계산한 값이고, 주가는 최신 종가가 아니라 회사가 공시한 자사주 평균 매입가예요.</p>
+   </div>
+  </section>
+ </div>
+</article>
+<footer class="foot">
+ <p class="fq">“Every story has to have numbers attached to it, and every number has to have a story behind it.” <span>— Aswath Damodaran</span></p>
+ <p>© 2026 비욘드라인 · Beyond the bottom line.</p>
+</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const C={main:'#3E4DA8',main2:'#5A68BC',main3:'#8D97D6',sub:'#C5CBEA',acc:'#F2B33D',acc2:'#B57A0E',tx:'#28283A',mute:'#6E6C80',line:'#EFE5CC',liab:'#D9D6E4',red:'#A2401B'};
+const el=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const f2=v=>(Math.round(v*100)/100).toFixed(2);
+const f1=v=>(Math.round(v*10)/10).toFixed(1);
+
+/* ---------- loss sankey ---------- */
+{
+ const s=document.getElementById('sankey');
+ const k=3.6,w=14;
+ const N={};
+ const add=(id,x,y,v,c)=>N[id]={x,y,h:v*k,v,c};
+ add('rev',90,60,99.62,C.main);
+ add('gp',310,60,25.61,C.main); add('cogs',310,60+25.61*k+34,74.01,C.acc);
+ add('oga',540,60,30.11,C.acc);
+ add('nonop',540,60+30.11*k+70,0.64,C.red);
+ add('pbt',770,60+25.61*k+40,5.14,C.red);
+ add('ni',960,60+25.61*k+40,5.01,C.red); add('tax',960,60+25.61*k+40+5.01*k+40,0.13,C.main3);
+ const out={},inn={};
+ const band=(a,b,v,c,op,sy0,ty0)=>{
+  const A=N[a],B=N[b],h=v*k;
+  const sy=sy0!=null?sy0:A.y+(out[a]||0),ty=ty0!=null?ty0:B.y+(inn[b]||0);if(sy0==null)out[a]=(out[a]||0)+h;if(ty0==null)inn[b]=(inn[b]||0)+h;
+  const x0=A.x+w,x1=B.x,m=(x0+x1)/2;
+  el(s,'path',{d:`M${x0},${sy}C${m},${sy} ${m},${ty} ${x1},${ty}L${x1},${ty+h}C${m},${ty+h} ${m},${sy+h} ${x0},${sy+h}Z`,fill:c,'fill-opacity':op});
+ };
+ band('rev','gp',25.61,C.main,.28);band('rev','cogs',74.01,C.acc,.45);
+ band('gp','oga',25.61,C.main,.28);
+ // shortfall: bottom 4.5 of OGA flows to pre-tax loss
+ band('oga','pbt',4.50,C.red,.4,N.oga.y+25.61*k);
+ band('nonop','pbt',0.64,C.red,.4);
+ band('pbt','ni',5.01,C.red,.35);band('pbt','tax',0.13,C.main3,.5);
+ for(const id in N){const n=N[id];el(s,'rect',{x:n.x,y:n.y,width:w,height:Math.max(n.h,3),fill:n.c,rx:2})}
+ el(s,'rect',{x:N.oga.x,y:N.oga.y+25.61*k,width:w,height:4.5*k,fill:C.red,rx:2});
+ const lab=(id,lines,pos,col)=>{const n=N[id];let x,y,anc='start';
+  if(pos==='top'){x=n.x-2;y=n.y-30}else{x=n.x+w+8;y=n.y+Math.min(n.h,40)/2-6}
+  lines.forEach((t,i)=>el(s,'text',{x,y:y+i*17,'text-anchor':anc,'font-size':i?13:14.5,'font-weight':i?400:700,fill:i?C.mute:(col||C.tx)},t));};
+ lab('rev',['매출','99.6억$'],'top');lab('gp',['매출총이익','25.6 · 25.7%'],'top');lab('oga',['운영비','30.1 · 30.2%'],'top');
+ lab('cogs',['매출원가','74.0 · 74.3%','화재 재고 손실 0.95 포함'],'right');
+ el(s,'text',{x:N.oga.x+w+8,y:N.oga.y+40,'font-size':13,fill:C.mute},'물류·기술·마케팅');
+ el(s,'text',{x:N.oga.x+w+8,y:N.oga.y+57,'font-size':13,fill:C.mute},'화재 설비 손상 1.53 포함');
+ el(s,'text',{x:N.oga.x+w+8,y:N.oga.y+25.61*k+12,'font-size':14.5,'font-weight':700,fill:C.red},'영업손실 −4.5');
+ lab('nonop',['영업외 손실 −0.6','이자 +0.2 · 기타 −0.9'],'right',C.red);
+ lab('pbt',['세전손실','−5.1'],'top',C.red);lab('ni',['순손실','−5.0억$'],'top',C.red);
+ lab('tax',['법인세 혜택','+0.1'],'right');
+}
+
+/* ---------- balance sheet treemap ---------- */
+{
+ const s=document.getElementById('bs-map');
+ const A=[['현금',55.40,64.12],['유형자산',42.27,37.22],['리스 사용권',29.89,27.65],['재고자산',24.23,22.56],['기타 자산',31.15,26.32]];
+ const LE=[['매입채무',75.32,62.98],['리스부채',32.96,30.27],['기타 부채',28.68,22.31],['자본',28.37,46.23],['차입금',17.61,16.08]];
+ const acol=['#3E4DA8','#4F5DB5','#6470C0','#7F89CB','#9AA2D6','#B2B8E0','#C5CBEA'];
+ function squarify(items,x,y,W,H){
+  const tot=items.reduce((a,b)=>a+b.v,0),sc=W*H/tot,res=[];
+  let rest=items.map(i=>({...i,a:i.v*sc}));
+  while(rest.length){
+   const short=Math.min(W,H);let row=[rest[0]],best=worst(row,short),i=1;
+   while(i<rest.length){const nr=row.concat(rest[i]);const wv=worst(nr,short);if(wv<=best){row=nr;best=wv;i++}else break}
+   const ra=row.reduce((a,b)=>a+b.a,0);
+   if(W>=H){const cw=ra/H;let yy=y;row.forEach(r=>{const h=r.a/cw;res.push({...r,x,y:yy,w:cw,h});yy+=h});x+=cw;W-=cw}
+   else{const ch=ra/W;let xx=x;row.forEach(r=>{const w=r.a/ch;res.push({...r,x:xx,y,w,h:ch});xx+=w});y+=ch;H-=ch}
+   rest=rest.slice(row.length);
+  }
+  return res;
+  function worst(r,sd){const sum=r.reduce((a,b)=>a+b.a,0),mx=Math.max(...r.map(z=>z.a)),mn=Math.min(...r.map(z=>z.a));return Math.max(sd*sd*mx/(sum*sum),sum*sum/(sd*sd*mn))}
+ }
+ const draw=(list,x,y,W,H,colorOf,txtOf)=>{
+  squarify(list,x,y,W,H).forEach(r=>{
+   el(s,'rect',{x:r.x+1.5,y:r.y+1.5,width:r.w-3,height:r.h-3,rx:8,fill:colorOf(r)});
+   const tc=txtOf(r),d=r.v-r.p,ds=(d>=0?'+':'−')+f1(Math.abs(d));
+   if(r.w>96&&r.h>60){el(s,'text',{x:r.x+12,y:r.y+24,'font-size':14.5,'font-weight':700,fill:tc},r.n);
+    el(s,'text',{x:r.x+12,y:r.y+(r.h>110&&r.w>150?58:46),'font-size':r.h>110&&r.w>150?26:18,'font-family':'Gowun Dodum,sans-serif',fill:tc},f1(r.v)+'억$');
+    el(s,'text',{x:r.x+12,y:r.y+(r.h>110&&r.w>150?80:64),'font-size':12.5,fill:tc,'fill-opacity':.85},'('+ds+')')}
+   else if(r.w>70&&r.h>36){el(s,'text',{x:r.x+8,y:r.y+18,'font-size':12.5,'font-weight':700,fill:tc},r.n);el(s,'text',{x:r.x+8,y:r.y+33,'font-size':12,fill:tc},f1(r.v)+' ('+ds+')')}
+   else{el(s,'text',{x:r.x+6,y:r.y+16,'font-size':11.5,'font-weight':700,fill:tc},r.n);el(s,'text',{x:r.x+6,y:r.y+30,'font-size':11,fill:tc},f1(r.v))}
+  });
+ };
+ const toItems=l=>l.map(([n,v,p],i)=>({n,v,p,i}));
+ const H=400,W=440,y=48;
+ draw(toItems(A).sort((a,b)=>b.v-a.v),10,y,W,H,r=>acol[r.i],r=>r.i<4?'#fff':C.tx);
+ draw(toItems(LE).sort((a,b)=>b.v-a.v),510,y,W,H,r=>r.n==='자본'?C.acc:(r.n==='매입채무'?'#CCC8DA':(['#E4E1EC','#D9D6E4','#CCC8DA','#E4E1EC','#D9D6E4'][r.i]||'#E4E1EC')),()=>C.tx);
+ el(s,'text',{x:10,y:30,'font-size':16,'font-weight':700,fill:C.tx},'자산 182.9억$');
+ el(s,'text',{x:510,y:30,'font-size':16,'font-weight':700,fill:C.tx},'부채 154.6 + 자본 28.4');
+ el(s,'text',{x:480,y:y+H/2+6,'text-anchor':'middle','font-size':24,fill:C.mute},'=');
+}
+
+/* ---------- cash waterfall (9M) ---------- */
+{
+ const s=document.getElementById('wf');
+ const D=[['1월 초\n현금',64.12,'b'],['순손실',-13.37,'o'],['비현금\n비용',18.14,'o'],['매입채무\n증가',9.45,'o'],['기타\n운전자본',-6.59,'o'],['설비\n투자',-8.94,'i'],['기타\n투자',-0.31,'i'],['자사주\n매입',-10.51,'f'],['차입\n순증',1.31,'f'],['환율',2.10,'x'],['9월 말\n현금',55.40,'b']];
+ const G={o:['영업활동',7.63,'#E6E9F8',C.main],i:['투자활동',-9.25,'#FFF1D2',C.acc2],f:['재무활동',-9.20,'#EEEDF3',C.tx]};
+ const L=10,R=970,T=92,B=350,k=(B-T)/75,step=(R-L)/D.length,bw=step*0.6;
+ for(const g in G){const idx=D.map((d,i)=>d[2]===g?i:-1).filter(i=>i>=0);
+  const x1=L+step*idx[0]+3,x2=L+step*(idx[idx.length-1]+1)-3,[n,v,bg,tc]=G[g];
+  el(s,'rect',{x:x1,y:8,width:x2-x1,height:B-8+56,rx:12,fill:bg});
+  el(s,'text',{x:(x1+x2)/2,y:32,'text-anchor':'middle','font-size':15,'font-weight':700,fill:tc},n);
+  el(s,'text',{x:(x1+x2)/2,y:52,'text-anchor':'middle','font-size':14,fill:tc},(v>=0?'+':'−')+f1(Math.abs(v))+'억$');}
+ el(s,'line',{x1:L,x2:R,y1:B,y2:B,stroke:C.mute,'stroke-opacity':.4});
+ let run=0;
+ D.forEach(([n,v,t],i)=>{
+  const cx=L+step*i+step/2;let y1,y2,c;
+  if(t==='b'){y1=B-v*k;y2=B;c=C.main;run=v}else{const a=run,b=run+v;y1=B-Math.max(a,b)*k;y2=B-Math.min(a,b)*k;c=v>=0?C.main3:C.acc;run=b}
+  el(s,'rect',{x:cx-bw/2,y:y1,width:bw,height:Math.max(y2-y1,1.5),rx:4,fill:c});
+  if(i<D.length-1){const ny=B-run*k;el(s,'line',{x1:cx+bw/2,x2:cx+step-bw/2,y1:ny,y2:ny,stroke:C.mute,'stroke-dasharray':'3 3'})}
+  const lab=t==='b'?f1(v):(v>=0?'+':'−')+f1(Math.abs(v));
+  el(s,'text',{x:cx,y:y1-7,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:t==='b'?C.main:(v>=0?C.tx:C.acc2)},lab);
+  n.split('\n').forEach((ln,j)=>el(s,'text',{x:cx,y:B+20+j*15,'text-anchor':'middle','font-size':12,fill:C.mute},ln));
+ });
+}
+}
+</script>
+<script src="../../assets/mcharts.js"></script>
+<script>
+{
+const f2=v=>(Math.round(v*100)/100).toFixed(2),f1=v=>(Math.round(v*10)/10).toFixed(1),C=MC.C,RED='#A2401B';
+MC.hbars('m-is',[{l:'매출원가',v:74.3,t:'74.3달러',c:C.acc},{l:'운영비',v:30.2,t:'30.2달러',c:C.acc},{l:'영업손실',v:4.5,t:'−4.5달러',c:RED}],{max:100});
+MC.hbars('bridge',[{l:'3Q25 영업이익',v:1.62,t:'+1.62',c:C.main},{l:'인천 물류센터 화재',v:2.48,t:'−2.48',c:C.acc},{l:'나머지 (사고 여파·비용 증가)',v:3.64,t:'−3.64',c:C.acc},{l:'3Q26 영업손실',v:4.50,t:'−4.50',c:RED}],{max:5.6});
+MC.treemap('m-bs-map',[['현금',55.40,64.12],['유형자산',42.27,37.22],['리스 사용권',29.89,27.65],['재고자산',24.23,22.56],['기타 자산',31.15,26.32]],[['매입채무',75.32,62.98],['리스부채',32.96,30.27],['기타 부채',28.68,22.31],['자본',28.37,46.23],['차입금',17.61,16.08]],{fmt:f1,left:'자산 182.9억$',right:'부채 154.6 + 자본 28.4'});
+MC.waterfall('m-wf',[['b','1월 초 현금',64.12],['h','영업활동','+7.63억$','o'],['d','순손실',-13.37],['d','비현금 비용',18.14],['d','매입채무 증가',9.45],['d','기타 운전자본',-6.59],['h','투자활동','−9.25억$','i'],['d','설비 투자',-8.94],['d','기타 투자',-0.31],['h','재무활동','−9.20억$','f'],['d','자사주 매입',-10.51],['d','차입 순증',1.31],['h','환율 효과','+2.10억$','x'],['d','환율',2.10],['b','9월 말 현금',55.40]],{fmt:f1});
+}
+</script>
+</body>
+</html>
