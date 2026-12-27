@@ -173,3 +173,17 @@ ol.mloop li{margin:6px 0}
  .tbl.compact td:nth-child(2){font-weight:800;color:var(--main);font-size:16px;align-self:center}
  .tbl.compact td:nth-child(3){grid-column:1/-1;text-align:left!important;color:var(--mute)}
 }
+
+/* related posts — injected by scripts/build_seo.py before the footer */
+.related{max-width:1080px;margin:8px auto 36px;padding:0 max(4vw,16px)}
+.related .in{background:#fff;border:1px solid var(--line,#EFE5CC);border-radius:22px;padding:24px clamp(16px,3vw,32px)}
+.related .k{display:block;font-size:13px;font-weight:700;color:var(--acc2,#B57A0E);margin-bottom:12px}
+.related .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.related .cards a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;background:var(--bg,#FFF7E3);color:var(--tx,#28283A);text-decoration:none;transition:transform .15s}
+.related .cards a:hover{transform:translateY(-2px)}
+.related .cards span{font-size:12px;font-weight:700;color:var(--main,#3E4DA8)}
+.related .cards b{font-size:16px;line-height:1.45;word-break:keep-all}
+.related .cards small{font-size:13px;color:var(--mute,#6E6C80)}
+.related .cards i{font-style:normal;font-size:13px;font-weight:700;color:var(--main,#3E4DA8);margin-top:auto}
+.related .more{margin:14px 0 0;font-size:14px}
+.related .more a{color:var(--main,#3E4DA8);font-weight:700;text-decoration:none}
