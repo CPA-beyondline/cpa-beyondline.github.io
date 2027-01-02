@@ -2,6 +2,10 @@
  "site": "https://cpa-beyondline.github.io",
  "name": "비욘드라인",
  "posts": [
+  {"slug":"hd-hyundai-heavy-3q26","date":"2027-01-02","company":"HD현대중공업","tag":"조선",
+   "title":"HD현대중공업 3분기 실적 분석: 영업이익 61% 늘고 순이익 줄어든 이유(환율), 재무제표 해부",
+   "display":"HD현대중공업, 영업이익은 61% 늘었는데 순이익은 왜 줄었을까","sub":"환율로 빠진 4,006억 원, 선주가 미리 낸 돈 11.4조 원",
+   "og":["배는 잘 지었는데","순이익은 왜 줄었나"],"ogstat":"HD현대중공업 · 3분기 실적","related":["korean-air-3q26","hyundai-motor-3q26"]},
   {"slug":"strategy-3q26","date":"2026-12-27","company":"Strategy","tag":"비트코인",
    "title":"Strategy(마이크로스트래티지) 3분기 실적 분석: 비트코인 평가이익과 재무제표 해부",
    "display":"한 분기에 195억 달러를 번 Strategy, 9개월로 보면 적자인 이유","sub":"비트코인 평가이익 209억$, 자산의 92%가 비트코인",
